@@ -1001,6 +1001,8 @@ body.en-pizarra #cont>*{animation:none}
 .acceso{background:radial-gradient(ellipse at 50% 0%,rgba(255,212,0,.12),transparent 55%),linear-gradient(180deg,#10120F 0,#0B0C0A 100%);margin:-24px -32px;padding:40px 16px!important;position:relative;overflow:hidden}
 .acceso::before{content:"";position:absolute;inset:-10% -10% auto;height:70%;background:no-repeat center/min(980px,120%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 105 68' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='.4'%3E%3Crect x='1' y='1' width='103' height='66'/%3E%3Cpath d='M52.5 1v66'/%3E%3Ccircle cx='52.5' cy='34' r='9.15'/%3E%3Crect x='1' y='13.85' width='16.5' height='40.3'/%3E%3Crect x='87.5' y='13.85' width='16.5' height='40.3'/%3E%3C/svg%3E");transform:perspective(900px) rotateX(48deg);transform-origin:50% 0;pointer-events:none}
 .acceso>*{position:relative}
+body.sin-menu main{padding-bottom:0!important}body.sin-menu .acceso{min-height:calc(100dvh + 24px)}
+@media (orientation:portrait){.acceso::before{inset:7% 6%;height:auto;transform:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 105' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='.4'%3E%3Crect x='1' y='1' width='66' height='103'/%3E%3Cpath d='M1 52.5h66'/%3E%3Ccircle cx='34' cy='52.5' r='9.15'/%3E%3Crect x='13.85' y='1' width='40.3' height='16.5'/%3E%3Crect x='13.85' y='87.5' width='40.3' height='16.5'/%3E%3C/svg%3E")}}
 .acc-caja{box-shadow:0 24px 60px rgba(0,0,0,.45);border-color:rgba(255,255,255,.08)!important}
 /* gráficos más modernos */
 .graf rect[rx="4"]{rx:6px}
@@ -1429,6 +1431,7 @@ body[data-nav=abajo][data-ruta=pizarra] .pz-tabs{position:sticky;top:0;z-index:3
 .mh-op svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mh-op input{width:20px;height:20px}
 .mh-op:has(input:disabled){opacity:.6}
+body.solo-lectura::before{content:'Solo lectura: podés ver todo lo de tus categorías, pero los cambios no se guardan';display:block;position:sticky;top:0;z-index:60;background:#5F5A50;color:#fff;text-align:center;font-size:13px;font-weight:600;padding:6px 10px}
 </style>
 
 <div class="app">
@@ -1519,7 +1522,7 @@ const DIM_EVAL=[['tecnica','Técnica'],['tactica','Táctica'],['conPelota','Con 
 let S=null;
 /* versión de los módulos: cambia en cada actualización para que el navegador no muestre una copia vieja */
 const MOD_V='2026-11-16a';
-function guardar(){try{asignarCatsNuevos()}catch(e){}if(typeof MODO!=='undefined'){if(MODO==='nube'){programarSync();try{if(navigator.onLine===false){clearTimeout(window.__rescOff);window.__rescOff=setTimeout(()=>{if(typeof guardarRescate==='function')guardarRescate()},800)}}catch(e){}return}if(MODO==='demo')return}try{localStorage.setItem(CLAVE,JSON.stringify(S))}catch(e){}}
+function guardar(){try{asignarCatsNuevos()}catch(e){}if(typeof MODO!=='undefined'){if(MODO==='nube'){if(FMT>=3&&!puedeEditar()){avisoSoloLectura();return}programarSync();try{if(navigator.onLine===false){clearTimeout(window.__rescOff);window.__rescOff=setTimeout(()=>{if(typeof guardarRescate==='function')guardarRescate()},800)}}catch(e){}return}if(MODO==='demo')return}try{localStorage.setItem(CLAVE,JSON.stringify(S))}catch(e){}}
 function cargar(){try{const t=localStorage.getItem(CLAVE);if(t)return JSON.parse(t)}catch(e){}return null}
 
 /* Palabras según la rama del club */
@@ -1539,8 +1542,8 @@ function asegurarCats(){if(!S||!S.club)return false;let cambio=false;if(!S.club.
   const d=S.club.categorias[0].id;['jugadores','sesiones','partidos','microciclos'].forEach(k=>(S[k]||[]).forEach(x=>{if(!x.cat){x.cat=d;cambio=true}}));return cambio}
 function miUid(){return (typeof USR!=='undefined'&&USR)?USR.uid:''}
 let VER_COMO=null; // vista previa: {rol, cats}
-function miRol(){if(VER_COMO)return VER_COMO.rol;if(typeof MODO==='undefined'||MODO!=='nube')return 'coord';if((typeof esAdmin==='function'&&esAdmin())||(typeof esDuenia==='function'&&esDuenia()))return 'coord';const e=((S.club&&S.club.equipo)||{})[miUid()];return (e&&ROLES[e.rol]&&e.rol)||'dt'}
-function misCats(){const t=cats();if(miRol()==='coord')return t;if(VER_COMO){const l=t.filter(c=>(VER_COMO.cats||[]).includes(c.id));return l.length?l:t}const e=((S.club&&S.club.equipo)||{})[miUid()];const ids=e&&Array.isArray(e.cats)&&e.cats.length?e.cats:null;const l=ids?t.filter(c=>ids.includes(c.id)):t;return l.length?l:t}
+function miRol(){if(VER_COMO)return VER_COMO.rol;if(typeof MODO==='undefined'||MODO!=='nube')return 'coord';if(typeof esAdmin==='function'&&esAdmin())return 'coord';const e=((S.club&&S.club.equipo)||{})[miUid()];return (e&&ROLES[e.rol]&&e.rol)||'dt'}
+function misCats(){const t=cats();if(typeof MODO!=='undefined'&&MODO==='nube'&&FMT>=3&&!VER_COMO){const p=catsPerm();const l=t.filter(c=>p.includes(c.id));return l.length?l:[{id:'__ninguna',nombre:'Sin categorías asignadas',rama:'X'}]}if(miRol()==='coord')return t;if(VER_COMO){const l=t.filter(c=>(VER_COMO.cats||[]).includes(c.id));return l.length?l:t}const e=((S.club&&S.club.equipo)||{})[miUid()];const ids=e&&Array.isArray(e.cats)&&e.cats.length?e.cats:null;const l=ids?t.filter(c=>ids.includes(c.id)):t;return l.length?l:t}
 let CAT_ACT=null;
 function claveCat(){return 'mk_cat_'+((typeof CLUB!=='undefined'&&CLUB)||'local')}
 function catAct(){const ms=misCats();let a=CAT_ACT;if(a==null){try{a=localStorage.getItem(claveCat())}catch(e){}}
@@ -2186,7 +2189,7 @@ VISTAS.calendario=el=>{
 /* ================= CICLO MENSTRUAL (privado, solo cuerpo técnico) ================= */
 const FASES_CICLO={men:['Menstrual','#D9485F','Escuchar molestias; priorizar la recuperación si hay dolor.'],fol:['Folicular','#2E9E5B','Suele tolerar bien cargas altas y trabajo de fuerza.'],ovu:['Ovulatoria','#C98A00','Cuidar la entrada en calor y los cambios de dirección.'],lut:['Lútea','#7A5AF8','Puede subir la fatiga percibida: atención al sueño y la recuperación.']};
 function cicloJ(j){const c=j.ciclo&&Array.isArray(j.ciclo.reg)?j.ciclo:{reg:[],dur:5};c.reg=[...new Set(c.reg)].sort();return c}
-function usaCiclo(){return RAMA()!=='M'}
+function usaCiclo(){return RAMA()!=='M'&&tieneSens('ciclo')}
 function infoCiclo(j,ref){
   const c=cicloJ(j);if(!c.reg.length)return null;const hoy=ref||iso(HOY);const pas=c.reg.filter(f=>f<=hoy);if(!pas.length)return null;
   const difs=[];for(let i=1;i<c.reg.length;i++){const d=diasEntre(c.reg[i-1],c.reg[i]);if(d>=20&&d<=45)difs.push(d)}
@@ -2835,12 +2838,12 @@ async function tablaJugadoresExcel(){
 /* ================= disponibilidad, lesiones y objetivos individuales ================= */
 const EST_J={disp:['Disponible','#2E8B57'],molestia:['Con molestia','#C99000'],lesion:['Lesión','#D0402F'],enferma:['Enfermedad','#D0402F'],otro:['Otro motivo','#7A756A']};
 function estTxt(k){return k==='disp'?gRama('Disponible','Disponible','Disponible'):k==='molestia'?'Con molestia':k==='lesion'?gRama('Lesionada','Lesionado','Lesionada/o'):k==='enferma'?gRama('Enferma','Enfermo','Enferma/o'):'No disponible'}
-function estadoJ(j){return j&&j.estado&&EST_J[j.estado.k]?j.estado:{k:'disp'}}
+function estadoJ(j){if(j&&j.estado&&EST_J[j.estado.k])return j.estado;if(j&&j.disp&&j.disp.nd)return {k:'otro',vuelta:j.disp.vuelta||'',sinDetalle:true};return {k:'disp'}}
 function noDisp(j){const k=estadoJ(j).k;return k==='lesion'||k==='enferma'||k==='otro'}
 function diasEntre(a,b){return Math.max(0,Math.round((deIso(b)-deIso(a))/864e5))}
 function chipEstado(j,chico){const e=estadoJ(j);if(e.k==='disp')return '';const c=EST_J[e.k][1];return `<span class="est-chip${chico?' chico':''}" style="--ec:${c}" title="${esc(estTxt(e.k)+(e.zona?' · '+e.zona:'')+(e.vuelta?' · vuelta '+fCorta(e.vuelta):''))}">${e.k==='molestia'?'⚠':'✚'} ${esc(estTxt(e.k))}${!chico&&e.vuelta?' · vuelve '+esc(fCorta(e.vuelta)):''}</span>`}
 function diasFueraTemp(j){let d=0;(j.lesiones||[]).forEach(l=>{if(l.k!=='molestia'&&l.desde&&l.hasta)d+=diasEntre(l.desde,l.hasta)});const e=estadoJ(j);if(noDisp(j)&&e.desde)d+=diasEntre(e.desde,iso(HOY));return d}
-function panelDisponibilidad(j){
+function panelDisponibilidad(j){if(!tieneSens('salud')){const e=estadoJ(j);return `<div class="panel"><h3>Disponibilidad</h3><p style="margin:0">${noDisp(j)?'No disponible':'Disponible'}${e.vuelta?' · vuelve '+esc(fCorta(e.vuelta)):''}</p><p class="sub" style="font-size:12.5px;margin:6px 0 0">El detalle de lesiones lo ve solo quien tiene el permiso de Salud.</p></div>`}
   const e=estadoJ(j),hist=(j.lesiones||[]).slice().sort((a,b)=>String(b.desde).localeCompare(String(a.desde))),df=diasFueraTemp(j);
   const falta=e.vuelta?Math.round((deIso(e.vuelta)-HOY)/864e5):null;
   return `<div class="panel disp-p" style="margin-bottom:16px"><div class="panel-cab"><h3>Disponibilidad</h3><div class="der"><button class="btn chico" id="estJ">✚ Cambiar estado</button></div></div>
@@ -2866,7 +2869,7 @@ function mapaLesiones(){
     <div><div class="etq">Zonas</div>${zonas.map(([z,v])=>`<div style="padding:5px 0;border-bottom:1px solid var(--linea)"><b>${esc(z)}</b> <span class="sub" style="font-size:12px">${v.n} ep. · ${v.dias} d</span><div class="sub" style="font-size:11.5px">${esc([...v.js].join(', '))}</div></div>`).join('')}</div>
     <div><div class="etq">Quién se lesiona más</div>${top.map(x=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--linea)">${avatar(x.j)}<div style="flex:1;min-width:0"><b>${esc(x.j.apellido||x.j.nombre)}</b><div class="sub" style="font-size:11.5px">${esc([...x.z].join(', ')||'—')}</div></div><span class="sub" style="font-size:12px;text-align:right">${x.n} ep.<br>${x.dias} d</span></div>`).join('')}</div></div>`;
 }
-function editarEstado(j,alListo){
+function editarEstado(j,alListo){if(!tieneSens('salud')){aviso('Para ver o cambiar lesiones y disponibilidad hace falta el permiso de Salud. Lo da la administración del club.');return}
   const e=estadoJ(j);
   modal('Disponibilidad de '+j.nombre+' '+j.apellido,`<form class="form" id="fEst">
     <label class="campo ancho">Estado<select name="k">${Object.keys(EST_J).map(k=>`<option value="${k}" ${e.k===k?'selected':''}>${esc(estTxt(k))}</option>`).join('')}</select></label>
@@ -2989,7 +2992,7 @@ function perfilJugador(el,j){
   ${ev.length?`<div class="panel" style="margin-bottom:16px"><h3>Evolución por dimensión</h3><div class="grilla g4" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">${DIM_EVAL.map(([c,t])=>`<div><div class="etq">${t}</div><div style="display:flex;align-items:center;gap:8px"><span class="dato" style="font-size:26px">${ult[c]}</span>${sparkline(ev.map(x=>+x[c]),{w:120,h:36})}</div></div>`).join('')}</div></div>`:''}
   ${panelTemporadaJ(j)}
   ${analisisAvanzado(j)}
-  <div class="panel"><h3>Observaciones</h3><p style="margin:0;white-space:pre-wrap" class="${j.obs?'':'tenue'}">${esc(j.obs||'Sin observaciones.')}</p></div><div id="vaJug"></div>`;
+  ${tieneSens('notas')?`<div class="panel"><h3>Observaciones</h3><p style="margin:0;white-space:pre-wrap" class="${j.obs?'':'tenue'}">${esc(j.obs||'Sin observaciones.')}</p></div>`:''}<div id="vaJug"></div>`;
   panelVAJugador($('#vaJug',el),j);
   {const rp=()=>{const y=scrollY;pintar();scrollTo(0,y)};
    const ligar=()=>{$('#estJ',el).onclick=()=>editarEstado(j,rp);$('#objN',el).onclick=()=>editarObjetivo(j,null,rp);$$('[data-objed]',el).forEach(b=>b.onclick=()=>editarObjetivo(j,objetivosJ(j).find(o=>o.id===b.dataset.objed),rp));pintarObjVA($('#pjObj',el),j);ligarCiclo($('#pjCic',el),j,rp)};ligar()}
@@ -3115,7 +3118,7 @@ function cargarImagen(src){return new Promise(ok=>{if(!src)return ok(null);const
 async function fotoCircular(src,n=420){const im=await cargarImagen(src);if(!im)return null;try{const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');const w=im.naturalWidth,h=im.naturalHeight;let lado=Math.min(w,h),sx=(w-lado)/2,sy=(h-lado)/2;if(h>w*1.1)sy=Math.round(h*.04);g.beginPath();g.arc(n/2,n/2,n/2,0,Math.PI*2);g.clip();g.drawImage(im,sx,sy,lado,lado,0,0,n,n);return c.toDataURL('image/png')}catch(e){return null}}
 async function escudoPDF(src){const im=await cargarImagen(src);if(!im)return null;try{const c=document.createElement('canvas'),m=360,k=Math.max(im.naturalWidth,im.naturalHeight)/m;c.width=Math.round(im.naturalWidth/k);c.height=Math.round(im.naturalHeight/k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return {url:c.toDataURL('image/png'),ar:c.width/c.height}}catch(e){return null}}
 
-function informeJugador(j){
+function informeJugador(j){if(!tieneSens('notas')){aviso('El informe de temporada tiene notas privadas: hace falta el permiso de Notas.');return}
   const inf=j.informe||{};
   modal('Informe de temporada',`<p class="sub" style="margin:0 0 12px">Se arma un PDF con los partidos, la asistencia, las evaluaciones, los objetivos, la disponibilidad y el videoanálisis de ${esc(j.nombre+' '+j.apellido)}. Lo que escribas acá aparece en “Valoración del cuerpo técnico” y queda guardado para la próxima vez.</p>
   <form class="form" id="fInf">
@@ -3623,7 +3626,7 @@ function textoSemana(m,url){const d=datosSemana(m);return `📋 *${m.nombre}${m.
 async function compartirSemana(m,btn){
   if(typeof MODO==='undefined'||MODO!=='nube'){window.open('https://wa.me/?text='+encodeURIComponent(textoSemana(m)),'_blank');aviso('En el club de ejemplo se comparte solo el texto. Con tu club en la nube va con un link a los gráficos.');return}
   const t0=btn.textContent;btn.disabled=true;btn.textContent='Preparando…';
-  try{const d=datosSemana(m);if(!m.compartido){m.compartido=Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');guardar()}
+  try{const d={...datosSemana(m),clubId:CLUB,cat:catDeItem('microciclos',m),vence:venceEn(m.fin,7,91)};if(!m.compartido){m.compartido=Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');guardar()}
     await db.collection('partidos-compartidos').doc(m.compartido).set(d);const url=location.origin+location.pathname+'?'+mtkQS()+'semana='+m.compartido;
     window.open('https://wa.me/?text='+encodeURIComponent(textoSemana(m,url)),'_blank');try{await navigator.clipboard.writeText(url)}catch(e){}aviso('Link listo (también quedó copiado). Si cambiás la semana, volvé a compartir y el link se actualiza.')}
   catch(e){console.warn(e);aviso('No se pudo crear el link. Revisá que esté publicada la regla de “partidos-compartidos” en Firebase.')}
@@ -6618,7 +6621,7 @@ async function compartirPartido(p,btn){
   if(typeof MODO==='undefined'||MODO!=='nube'){const t=textoCitacion(p);window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');aviso('En el club de ejemplo se comparte solo el texto.');return}
   const t0=btn.textContent;btn.disabled=true;btn.textContent='Preparando…';
   try{
-    const datos=await datosPublicos(p);
+    const datos={...(await datosPublicos(p)),cat:catDeItem('partidos',p),vence:venceEn(p.fecha,7,91)};
     if(!p.compartido){p.compartido=Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');guardar()}
     await db.collection('partidos-compartidos').doc(p.compartido).set(datos);
     const url=location.origin+location.pathname+'?'+mtkQS()+'partido='+p.compartido;
@@ -6656,7 +6659,7 @@ async function pedirRPE(s,btn){
   const js=(s.jugadores||[]).map(jugador).filter(Boolean);if(!js.length){aviso('La sesión no tiene '+J('pl')+' citadas/os.');return}
   const t0=btn.textContent;btn.disabled=true;btn.textContent='Preparando…';
   try{
-    const datos={clubId:CLUB,club:S.club.nombre||'',categoria:catNombre(s.cat)||'',rama:ramaDe(s.cat)||'F',titulo:s.titulo||'Entrenamiento',fecha:s.fecha,hora:s.hora||'',abierto:true,ids:js.map(j=>j.id),jugadores:ordenJ(js).map(j=>({id:j.id,n:j.nombre+' '+j.apellido,d:j.dorsal?String(j.dorsal):''}))};
+    const datos={clubId:CLUB,club:S.club.nombre||'',categoria:catNombre(s.cat)||'',rama:ramaDe(s.cat)||'F',titulo:s.titulo||'Entrenamiento',fecha:s.fecha,hora:s.hora||'',abierto:true,clubId:CLUB,cat:catDeItem('sesiones',s),vence:venceEn(s.fecha,3,30),ids:js.map(j=>j.id),jugadores:ordenJ(js).map(j=>({id:j.id,n:nombreCorto(j),d:j.dorsal?String(j.dorsal):''}))};
     if(!s.rpeLink){s.rpeLink=Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');guardar()}
     await db.collection('cargas').doc(s.rpeLink).set(datos);
     const url=location.origin+location.pathname+'?'+mtkQS()+'rpe='+s.rpeLink;
@@ -6738,7 +6741,7 @@ function linkJugadora(j){
     <div class="modal-pie">${j.linkJ?'<button class="btn peligro" id="ljBorrar">Dejar de compartir</button>':''}<button class="btn" id="ljCopiar">Copiar link</button><button class="btn pri" id="ljEnviar">Enviar por WhatsApp</button></div>`,{alMontar:m=>{
     const publicar=async(bt,wa)=>{const t0=bt.textContent;bt.disabled=true;bt.textContent='Preparando…';
       try{const o={num:$('#ljNum',m).checked,obj:$('#ljObj',m).checked,clips:$('#ljClips',m).checked,msg:$('#ljMsg',m).value.trim()};
-        const d=await datosLinkJugadora(j,o);if(!j.linkJ)j.linkJ=tokenLink();j.linkJo={num:o.num,obj:o.obj,clips:o.clips};j.linkJmsg=o.msg;guardar();
+        const d={...(await datosLinkJugadora(j,o)),clubId:CLUB,cat:catDeItem('jugadores',j),vence:venceEn('',90,91)};if(!j.linkJ)j.linkJ=tokenLink();j.linkJo={num:o.num,obj:o.obj,clips:o.clips};j.linkJmsg=o.msg;guardar();
         await db.collection('partidos-compartidos').doc(j.linkJ).set(d);const url=urlJugadora(j.linkJ);
         try{await navigator.clipboard.writeText(url)}catch(e){}
         if(wa){const txt='⚽ *'+(j.nombre||'')+'*, acá tenés tu seguimiento en '+(S.club.nombre||'el club')+':\n'+url;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
@@ -7354,14 +7357,14 @@ async function crearClub(nombre,categoria,rama){
   const ref=db.collection('clubes').doc();let cod=codigoNuevo();
   for(let i=0;i<5;i++){const e=await db.collection('codigos').doc(cod).get();if(!e.exists)break;cod=codigoNuevo()}
   const nomU=(PERFIL&&PERFIL.nombre)||USR.displayName||USR.email;
-  await ref.set({nombre,categoria,rama,codigo:cod,creador:USR.uid,miembros:{[USR.uid]:'admin'},info:{[USR.uid]:{nombre:nomU,email:USR.email}},creado:firebase.firestore.FieldValue.serverTimestamp()});
+  await ref.set({nombre,categoria,rama,codigo:cod,creador:USR.uid,miembros:{[USR.uid]:'admin'},acceso:{[USR.uid]:{cats:['*']}},info:{[USR.uid]:{nombre:nomU,email:USR.email}},creado:firebase.firestore.FieldValue.serverTimestamp()});
   await db.collection('codigos').doc(cod).set({clubId:ref.id,nombre,creador:USR.uid});
   await db.collection('usuarios').doc(USR.uid).set({clubId:ref.id,pendiente:firebase.firestore.FieldValue.delete()},{merge:true});
   const base=clubVacio();base.club={...base.club,nombre,categoria,rama};
-  S=base;CLUB=ref.id;MODO='nube';await subirTodo();abrirClub(ref.id,true);
+  S=base;CLUB=ref.id;MODO='nube';abrirClub(ref.id,true);
 }
 let tEspera=null;
-function pantallaEspera(){
+function pantallaEspera(){try{sessionStorage.removeItem('mtk_fuera')}catch(e){}
   clearInterval(tEspera);
   pantallaCompleta(`${marcaGrande()}<div class="acc-caja" style="text-align:center"><h1>Pedido enviado</h1><p style="margin:10px 0 4px">Pediste unirte a <b>${esc(PERFIL.pendienteNombre||'un club')}</b>.</p><p class="sub" style="margin:0 0 18px">Cuando quien administra el club te apruebe, vas a entrar automáticamente.</p>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn pri" id="reint">Ya me aprobaron</button><button class="btn" id="cancelP">Cancelar pedido</button></div></div>
@@ -7410,6 +7413,215 @@ async function salirDelClubSeguro(ref,FV){
   }catch(x){modal('No saliste del club',`<p class="sub" style="margin:0">No se pudo completar la salida (${esc(errTxt(x))}). Seguís en el club. Revisá la conexión y probá de nuevo.</p><div class="modal-pie"><button class="btn pri" data-cerrar>Entendido</button></div>`);abrirClub(club);return}
   try{await db.terminate();await db.clearPersistence()}catch(e){}location.reload()}
 /* ---------- Abrir el club y sincronizar ---------- */
+let avisoSL=0;function avisoSoloLectura(){if(Date.now()-avisoSL<20000)return;avisoSL=Date.now();try{aviso('Tenés acceso de solo lectura: los cambios no se guardan.')}catch(e){}}
+
+/* ===================== S17 · arranque en formato 3 ===================== */
+let FIRMA='',REABRIENDO=false,ITEMS_PEND=null,BINC={};
+async function iniciarFormato(ref,recienCreado,arrancarV2,listo,sinConexion){
+  const dref=ref.collection('datos');let f=null,err=null;
+  try{const x=await dref.doc('formato.3').get();f=x.exists?x.data():null}catch(e){err=e}
+  const items=()=>{const p=ITEMS_PEND;ITEMS_PEND=null;if(p)p()};
+  if(f&&f.v>=3){FMT=3;items();return abrirDatos3(ref,listo,sinConexion)}
+  if(recienCreado&&!f){try{FMT=3;items();await crearFormato3(ref);return abrirDatos3(ref,listo,sinConexion)}catch(e){return sinConexion('No se pudo crear el club: '+esc(errTxt(e)))}}
+  if(rolPerm()==='admin')return pantallaMigrar3(ref);
+  if(err&&err.code!=='permission-denied')return sinConexion('No se pudieron cargar los datos: '+esc(errTxt(err)));
+  PANTALLA_FIJA=true;pantallaCompleta(`${marcaGrande()}<div class="acc-caja" style="text-align:center"><h1>Metodika se está actualizando</h1><p class="sub">Para cuidar mejor los datos de cada categoría, la administración del club tiene que abrir Metodika una vez para terminar la actualización. Después vas a poder entrar como siempre.</p><button class="btn pri" onclick="location.reload()" style="margin-top:12px">Reintentar</button></div>`);
+}
+function filtrarRescate(d){
+  /* compara por porción (solo las que la persona puede ver) y arma una copia recortada a sus permisos */
+  const Sact=S,bins=KS.slice(),mR={},mC={};let cambios=0;
+  S=d;try{bins.forEach(b=>{mR[b]=mapaLocal(b)})}finally{S=Sact}
+  bins.forEach(b=>{mC[b]=mapaLocal(b)});
+  bins.forEach(b=>{if(!puedeEscribirBin(b))return;const a=mR[b]||{},c=mC[b]||{};Object.keys(a).forEach(id=>{if(js(a[id])!==js(c[id]))cambios++})});
+  const adm=rolPerm()==='admin',cs=new Set(catsPerm()),ve=c=>adm||cs.has(c||cat0());
+  const o=JSON.parse(JSON.stringify(d));delete o._porciones;
+  S=o;try{
+    const catJ={};(o.jugadores||[]).forEach(j=>{catJ[j.id]=catDeItem('jugadores',j)});
+    const catA={};Object.keys(o.asistencia||{}).forEach(id=>{catA[id]=catAsis(id)});
+    o.jugadores=(o.jugadores||[]).filter(j=>ve(catJ[j.id])).map(j=>{const y={...j};SENS.forEach(x=>{if(!tieneSens(x))SENS_CAMPOS[x].forEach(f=>delete y[f])});return y});
+    ['microciclos','sesiones','partidos'].forEach(k=>{o[k]=(o[k]||[]).filter(x=>ve(catDeItem(k,x)))});
+    o.evaluaciones=(o.evaluaciones||[]).filter(x=>ve(catJ[x.jugId]));
+    const as={};Object.entries(o.asistencia||{}).forEach(([id,v])=>{if(ve(catA[id]))as[id]=v});o.asistencia=as;
+  }finally{S=Sact}
+  if(puedeEditar()){
+    (o.partidos||[]).forEach(x=>{const c=(S.partidos||[]).find(y=>y.id===x.id);if(js(x)!==js(c))cambios++});
+    (o.pizarras||[]).forEach(x=>{const c=(S.pizarras||[]).find(y=>y.id===x.id);if(js(x)!==js(c))cambios++});
+    if(js(o.contenidos||[])!==js(S.contenidos||[]))cambios++}
+  return {cambios,d:o}}
+function revisarRescate(){let r;try{r=JSON.parse(localStorage.getItem(claveRescate())||'null')}catch(e){r=null}
+  if(!r||!r.d||r.club!==CLUB||(USR&&r.uid&&r.uid!==USR.uid))return;
+  if(!r.filtrado){try{const F=filtrarRescate(r.d);if(!F.cambios){localStorage.removeItem(claveRescate());return}
+    r={...r,d:F.d,filtrado:true,cambios:F.cambios};localStorage.setItem(claveRescate(),JSON.stringify(r))}catch(e){console.warn('rescate',e)}}
+  modal('Cambios de antes de la actualización',`<p>En este dispositivo quedaron cambios del ${esc(fFecha(new Date(r.t).toISOString().slice(0,10)))} que no llegaron a subirse antes de la actualización.</p><p class="sub">Descargalos y mandáselos a la administración del club: puede revisarlos y restaurarlos desde Ajustes › Restaurar desde archivo.</p>
+    <div class="modal-pie"><button class="btn" id="resDesc">Ya no los necesito</button><button class="btn pri" id="resBajar">Descargar</button></div>`,{alMontar:m=>{
+    $('#resBajar',m).onclick=()=>{const b=new Blob([JSON.stringify(r.d)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='metodika-cambios-sin-subir-'+new Date(r.t).toISOString().slice(0,10)+'.json';a.click();aviso('Descargado. Podés borrarlos de este dispositivo cuando la administración los tenga.')};
+    $('#resDesc',m).onclick=()=>confirmar('¿Borrar los cambios guardados en este dispositivo?','Si no los descargaste, se pierden.','Borrar',()=>{try{localStorage.removeItem(claveRescate())}catch(e){}cerrarModal()})}})}
+function prepararBins(bins){bins.forEach(b=>{if(!KS.includes(b)){KS.push(b);SH[b]={};LAST[b]={};LOC[b]={};ORD[b]={};SZ[b]={}}})}
+function abrirDatos3(ref,listo,sinConexion){
+  FMT=3;FIRMA=firmaPermisos(CLUBDOC);document.body.classList.toggle('solo-lectura',!puedeEditar());KS=[];prepararBins(['club','tareas']);
+  const dref=ref.collection('datos'),grupos={};
+  const alLlegar=(clave,qs)=>{const g=grupos[clave],cambiados=new Set();
+    qs.docChanges().forEach(ch=>{const id=ch.doc.id;RAW[id]=ch.type==='removed'?undefined:ch.doc.data();cambiados.add(id)});
+    const tocados=new Set();
+    cambiados.forEach(id=>{const m=binDeDoc(id);if(m&&KS.includes(m[0])){if(RAW[id])SH[m[0]][m[1]]=RAW[id];else delete SH[m[0]][m[1]];tocados.add(m[0])}});
+    if(cambiados.has('contenidos.3')&&RAW['contenidos.3']&&RAW['contenidos.3'].v&&!INF.has('contenidos|')){const v=RAW['contenidos.3'].v;if(v!==ultimo.contenidos&&!(tSync&&valorDoc('contenidos')!==ultimo.contenidos)){ultimo.contenidos=v;try{S.contenidos=JSON.parse(v)}catch(e){}tocados.add('contenidos')}}
+    if(!g.listo){g.listo=true;g.bins.forEach(k=>{recalcTam(k);aplicarRemoto(k,true);ordenarLocal(k)});leerPapelera();
+      if(clave==='|'){const bins=binsPermitidos().filter(b=>!KS.includes(b));prepararBins(bins);suscribir(bins)}
+      if(Object.values(grupos).every(x=>x.listo)&&!datosHechos){datosHechos=true;listo('datos');setTimeout(revisarRescate,3000)}
+      else if(datosHechos)repintarRemoto();
+      return}
+    let cambio=tocados.has('contenidos');tocados.forEach(k=>{if(k==='contenidos')return;recalcTam(k);if(aplicarRemoto(k,false))cambio=true});
+    if(tocados.size)leerPapelera();
+    if(clave==='|'&&tocados.has('club')){const nb=binsPermitidos().filter(b=>!KS.includes(b));if(nb.length){prepararBins(nb);suscribir(nb)}}
+    if(cambio&&datosHechos)repintarRemoto()};
+  const sub=(cat,s0,bins)=>{const clave=cat+'|'+s0;if(grupos[clave]){bins.forEach(b=>{if(!grupos[clave].bins.includes(b))grupos[clave].bins.push(b)});return}
+    grupos[clave]={bins:[...bins],listo:false};
+    subs.push(dref.where('cat','==',cat).where('s','==',s0).where('copia','==',false).onSnapshot(qs=>alLlegar(clave,qs),e=>{
+      if(e&&e.code==='permission-denied'){reabrirPorPermisos();return}sinConexion('No se pudieron cargar los datos: '+esc(errTxt(e)))}))};
+  const suscribir=bins=>{const porG={};bins.filter(b=>binCat(b)).forEach(b=>{const k=binCat(b)+'|'+binS(b);(porG[k]=porG[k]||[]).push(b)});Object.entries(porG).forEach(([k,bs])=>{const i=k.indexOf('|');sub(k.slice(0,i),k.slice(i+1),bs)})};
+  sub('','',['club','tareas']);
+}
+async function crearFormato3(ref){
+  /* club nuevo: arranca directo en el formato por categorías */
+  KS=binsPermitidos();KS.forEach(k=>{SH[k]={};LAST[k]={};LOC[k]={};ORD[k]={};SZ[k]={}});
+  const pay=armarEscrituras(true),dref=ref.collection('datos'),ts=firebase.firestore.FieldValue.serverTimestamp(),b=db.batch();
+  Object.entries(pay).forEach(([id,p])=>{const bn=binDeDoc(id)[0];b.set(dref.doc(id),{items:p.items||{},ord:p.ord||{},borr:{},t:ts,por:USR.uid,cat:binCat(bn),s:binS(bn),copia:false})});
+  b.set(dref.doc('contenidos.3'),{v:valorDoc('contenidos'),t:ts,por:USR.uid,cat:'',s:'',copia:false});
+  b.set(dref.doc('formato.3'),{v:3,t:ts,por:USR.uid,desde:'nuevo',cat:'',s:'',copia:false});
+  await b.commit();KS=[];resetSync();FMT=3;
+}
+async function reabrirPorPermisos(){
+  if(REABRIENDO)return;REABRIENDO=true;
+  try{aviso('Cambiaron tus permisos en el club. Actualizando…')}catch(e){}
+  try{await conTiempo(subirPendientes(),4000)}catch(e){}
+  cortarSubs();try{await db.terminate()}catch(e){}try{await db.clearPersistence()}catch(e){}
+  setTimeout(()=>location.reload(),500)}
+async function fueraDelClub(club){
+  if(REABRIENDO)return;REABRIENDO=true;
+  try{await db.collection('usuarios').doc(USR.uid).set({clubId:firebase.firestore.FieldValue.delete()},{merge:true})}catch(e){}
+  try{await limpiarDatosClubLocales(club,false)}catch(e){}
+  try{sessionStorage.setItem('mtk_fuera','1')}catch(e){}
+  try{await db.terminate()}catch(e){}try{await db.clearPersistence()}catch(e){}
+  location.reload()}
+
+/* ===================== S17 · migración del formato 2 al 3 =====================
+   Se puede repetir: los nombres de los documentos nuevos son siempre los mismos y se pisan con lo mismo.
+   Los documentos viejos no se tocan (quedan para volver atrás). Recién al final, si la verificación da bien,
+   se marca el formato 3. Si se corta en el medio, la próxima vez empieza de nuevo. */
+async function leerFormato2(ref){
+  const dref=ref.collection('datos'),raw={};
+  const traer=async id=>{const x=await dref.doc(id).get();if(x.exists)raw[id]=x.data();return x.exists};
+  await traer('formato');await traer('contenidos');
+  for(const k of KS2){let faltas=0;for(let f=0;f<200&&faltas<3;f++){if(await traer(k+'@'+f))faltas=0;else faltas++}await traer(k);await traer(k+'~base')}
+  return raw}
+function armarDesdeFormato2(raw){
+  /* arma S como lo haría la versión anterior, sin tocar la nube */
+  const S0=clubVacio();S0.tareas=[];S0.jugadores=[];S0.microciclos=[];S0.sesiones=[];S0.evaluaciones=[];S0.asistencia={};S0.club={};
+  const papel=[];
+  KS2.forEach(k=>{const it={},ord={};Object.keys(raw).forEach(id=>{const m=/^([a-z]+)@(\d+)$/.exec(id);if(!m||m[1]!==k)return;const d=raw[id]||{};
+      Object.entries(d.items||{}).forEach(([i,v])=>it[i]=v);Object.entries(d.ord||{}).forEach(([i,o])=>ord[i]=o);
+      Object.entries(d.borr||{}).forEach(([i,b])=>{if(b&&b.v)papel.push({k,id:i,v:b.v,t:b.t||0,por:b.por||''})})});
+    if(!Object.keys(it).length&&raw[k]&&raw[k].v){try{const v=JSON.parse(raw[k].v);if(Array.isArray(v))v.forEach(x=>{if(x&&x.id)it[x.id]=JSON.stringify(x)});else if(v)Object.entries(v).forEach(([i,x])=>it[i]=JSON.stringify(x))}catch(e){}}
+    if(k==='club'||k==='asistencia'){const o={};Object.entries(it).forEach(([i,v])=>{try{o[i]=JSON.parse(v)}catch(e){}});if(k==='club')S0.club=o;else S0.asistencia=o}
+    else{const L=Object.entries(it).map(([i,v])=>{try{return JSON.parse(v)}catch(e){return null}}).filter(x=>x&&x.id);L.sort((a,b)=>(ord[a.id]??1e15)-(ord[b.id]??1e15));S0[k]=L.map(x=>(k==='jugadores'?{...x,foto:''}:x))}});
+  if(raw.contenidos&&raw.contenidos.v)try{S0.contenidos=JSON.parse(raw.contenidos.v)}catch(e){}
+  return {S0,papel}}
+/* huella de los datos por sección, para comparar antes y después */
+function vacioSens(f,x){return x===undefined||x===null||x===''||(Array.isArray(x)&&!x.length)||(f==='estado'&&x&&x.k==='disp'&&!x.vuelta)}
+async function huellaDatos(X){const r={};const H=async t=>{const b=new TextEncoder().encode(t),d=await crypto.subtle.digest('SHA-256',b);return [...new Uint8Array(d)].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')};
+  const canon=v=>{if(Array.isArray(v))return '['+v.map(canon).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}';return JSON.stringify(v===undefined?null:v)};
+  for(const k of KS2){let m={};if(k==='club'||k==='asistencia')m=X[k]||{};else (X[k]||[]).forEach(x=>{if(x&&x.id){const y={...x};delete y.foto;delete y.disp;if(k==='jugadores')SENS_TODOS.forEach(f=>{if(vacioSens(f,y[f]))delete y[f]});m[x.id]=y}});
+    const ids=Object.keys(m).sort();r[k]={n:ids.length,h:await H(ids.map(i=>i+'='+canon(m[i])).join('\n'))}}
+  {const c=Array.isArray(X.contenidos)?X.contenidos:[];r.contenidos={n:c.length,h:await H(canon(c))}}
+  return r}
+function propuestaAccesos(S0){
+  /* permisos que se proponen a partir de lo que cada persona usaba hasta ahora: la administración los revisa antes de confirmar */
+  const mi=CLUBDOC.miembros||{},eq=(S0.club&&S0.club.equipo)||{},out={};
+  const catsClub=((S0.club&&S0.club.categorias)||[]).map(c=>c.id);
+  const fem=((S0.club&&S0.club.categorias)||[]).filter(c=>c.rama!=='M').map(c=>c.id);
+  Object.keys(mi).forEach(u=>{const e=eq[u]||{};const cs=mi[u]==='admin'||!(e.cats&&e.cats.length)?['*']:e.cats.filter(c=>catsClub.includes(c));
+    const veFem=cs.includes('*')?fem.length>0:cs.some(c=>fem.includes(c));
+    const usaSalud=(S0.jugadores||[]).some(j=>(cs.includes('*')||cs.includes(j.cat||catsClub[0]))&&((j.lesiones&&j.lesiones.length)||(j.estado&&j.estado.k&&j.estado.k!=='disp')));
+    const usaCiclo=veFem&&(S0.jugadores||[]).some(j=>(cs.includes('*')||cs.includes(j.cat||catsClub[0]))&&j.ciclo&&j.ciclo.reg&&j.ciclo.reg.length);
+    out[u]={rol:mi[u]==='admin'?'admin':'staff',acc:{cats:cs.length?cs:['*'],salud:true,ciclo:veFem,notas:true},usaSalud,usaCiclo,veFem};
+    {const ya=(CLUBDOC.acceso||{})[u];if(ya&&Array.isArray(ya.cats))out[u].acc={cats:ya.cats.length?ya.cats:['*'],salud:!!ya.salud,ciclo:!!ya.ciclo,notas:!!ya.notas}}});
+  return out}
+async function pantallaMigrar3(ref){PANTALLA_FIJA=true;
+  pantallaCompleta(`${marcaGrande()}<p class="sub">Preparando la actualización…</p>`);
+  let raw,S0,papel,antes;
+  const yoU=USR.uid,miAcc=accesoMio();
+  const asegurarme=async()=>{if(!(miAcc.salud&&miAcc.ciclo&&miAcc.notas)){await ref.update({['acceso.'+yoU]:{cats:['*'],salud:true,ciclo:true,notas:true}})}};
+  try{await asegurarme();raw=await leerFormato2(ref);({S0,papel}=armarDesdeFormato2(raw));antes=await huellaDatos(S0)}
+  catch(e){return pantallaCompleta(`${marcaGrande()}<div class="acc-caja"><h1>No se pudo leer el club</h1><p class="sub">${esc(errTxt(e))}</p><button class="btn pri" onclick="location.reload()">Reintentar</button></div>`)}
+  const prop=propuestaAccesos(S0),info=CLUBDOC.info||{},cs=(S0.club&&S0.club.categorias)||[];
+  const fila=u=>{const p=prop[u],i=info[u]||{};return `<div class="panel" style="margin:0 0 10px;padding:12px" data-mu="${u}"><b>${esc(i.nombre||i.email||'Sin nombre')}${u===yoU?' (vos)':''}</b> · <span class="sub">${ROL_NOM[p.rol]}</span>
+      <div class="sub" style="font-size:12.5px;margin:4px 0 6px">Categorías: ${p.acc.cats.includes('*')?'todas':esc(p.acc.cats.map(c=>(cs.find(x=>x.id===c)||{}).nombre||c).join(', '))}</div>
+      <div class="chips">${SENS.map(x=>`<label class="chip" style="cursor:pointer"><input type="checkbox" data-ms="${x}" ${p.acc[x]?'checked':''} ${u===yoU?'disabled':''}> ${SENS_NOM[x]}</label>`).join('')}</div>
+      <div class="sub" style="font-size:12px;margin-top:6px">${p.usaSalud?'En sus categorías hay lesiones cargadas. ':''}${p.usaCiclo?'En sus categorías hay registros de ciclo. ':''}${!p.veFem?'No ve categorías femeninas: el ciclo no aplica. ':''}</div></div>`};
+  pantallaCompleta(`${marcaGrande()}<div class="acc-caja" style="max-width:640px;text-align:left"><h1>Actualización de permisos</h1>
+    <p>Metodika ahora guarda cada categoría por separado y protege aparte la salud, el ciclo menstrual y las notas privadas. Antes, todo el cuerpo técnico podía verlos.</p>
+    <p class="sub">Revisá qué puede ver cada persona. Para no cortar el trabajo, se propone conservar lo que hoy ya usan. Podés cambiarlo cuando quieras en Ajustes.</p>
+    <div style="margin:14px 0">${Object.keys(prop).map(fila).join('')}</div>
+    <p class="sub" style="font-size:12.5px">Vos necesitás los tres permisos para pasar los datos al formato nuevo. No se borra nada: los datos anteriores quedan guardados para volver atrás si hiciera falta.</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="migDesp">Más tarde</button><button class="btn pri" id="migOk">Confirmar y actualizar</button></div></div>`);
+  $('#migDesp').onclick=()=>salirSeguro();
+  $('#migOk').onclick=async()=>{const bt=$('#migOk');bt.disabled=true;bt.textContent='Actualizando…';
+    try{const upd={};Object.keys(prop).forEach(u=>{const acc={...prop[u].acc};$$(`[data-mu="${u}"] [data-ms]`).forEach(c=>acc[c.dataset.ms]=u===yoU?true:c.checked);upd['acceso.'+u]=acc});
+      await ref.update(upd);
+      const r=await migrarDatosA3(ref,S0,papel,antes);
+      pantallaCompleta(`${marcaGrande()}<div class="acc-caja" style="text-align:center"><h1>Listo</h1><p>Se pasaron ${r.docs} documentos y se verificaron ${r.secciones} secciones: todo coincide.</p><button class="btn pri" onclick="location.reload()">Entrar</button></div>`)}
+    catch(e){console.warn(e);pantallaCompleta(`${marcaGrande()}<div class="acc-caja"><h1>La actualización no terminó</h1><p>${esc(errTxt(e))}</p><p class="sub">No se perdió nada: los datos anteriores siguen intactos. Tocá Reintentar para empezar de nuevo desde cero.</p><button class="btn pri" onclick="location.reload()">Reintentar</button></div>`)}};
+}
+async function migrarDatosA3(ref,S0,papel,antes,opc){
+  opc=opc||{};const dref=ref.collection('datos'),ts=firebase.firestore.FieldValue.serverTimestamp(),uidU=USR.uid;
+  /* 1. categorías que aparecen en los datos pero no en la lista del club: se agregan para que nada quede afuera */
+  S0.club=S0.club||{};S0.club.categorias=(S0.club.categorias&&S0.club.categorias.length)?S0.club.categorias:[{id:'c1',nombre:S0.club.categoria||'Primera',rama:S0.club.rama||'F'}];
+  const ids=new Set(S0.club.categorias.map(c=>c.id));
+  const nCat0=S0.club.categorias.length;
+  ['jugadores','sesiones','microciclos'].forEach(k=>(S0[k]||[]).forEach(x=>{if(x.cat&&!ids.has(x.cat)){ids.add(x.cat);S0.club.categorias.push({id:x.cat,nombre:'Categoría '+x.cat,rama:'X'})}}));
+  if(S0.club.categorias.length!==nCat0||!antes)antes=await huellaDatos(S0);
+  /* 2. armar los documentos nuevos con el mismo código que usa la app */
+  const Sant=S,FMTant=FMT,KSant=KS;S=S0;FMT=3;BINC={};
+  const partidos=[];try{const q=await ref.collection('partidos').get();q.docs.forEach(d=>{const x=d.data()||{};if(x.v&&!x.borrado){try{partidos.push(JSON.parse(x.v))}catch(e){}}})}catch(e){}
+  S.partidos=partidos;
+  let pay;try{KS=[];['club','tareas'].concat(...[...ids].map(c=>KCAT.map(k=>k+'#'+c).concat(SENS.map(x=>x+'#'+c)))).forEach(k=>{KS.push(k)});
+    KS.forEach(k=>{SH[k]={};LAST[k]={};LOC[k]={};ORD[k]={};SZ[k]={}});pay=armarEscrituras(true)}
+  finally{}
+  /* 3. papelera: cada elemento borrado va a su categoría, y los datos sensibles de una jugadora borrada, a su documento sensible */
+  papel.forEach(x=>{let v;try{v=JSON.parse(x.v)}catch(e){return}const c=x.k==='asistencia'?catAsis(x.id):(x.k==='tareas'||x.k==='club')?'':catDeItem(x.k,v);
+    const pon=(bin,val)=>{const id=Object.keys(pay).find(i=>binDeDoc(i)[0]===bin)||docDe(bin,0);(pay[id]=pay[id]||{items:{},ord:{},borr:{}});pay[id].borr=pay[id].borr||{};pay[id].borr[x.id]={v:JSON.stringify(val),t:x.t,por:x.por}};
+    if(x.k==='jugadores'){const base={...v};const sv={};SENS.forEach(s0=>{const o={};let hay=false;SENS_CAMPOS[s0].forEach(f=>{if(base[f]!==undefined){o[f]=base[f];hay=true}delete base[f]});if(hay)sv[s0]=o});
+      pon('jugadores#'+c,base);Object.entries(sv).forEach(([s0,o])=>pon(s0+'#'+c,o))}
+    else pon(c?x.k+'#'+c:x.k,v)});
+  /* 4. escribir (siempre los mismos nombres: repetir la migración pisa con lo mismo) */
+  const escritos=new Set();let ops=[];
+  Object.entries(pay).forEach(([id,p])=>{const bn=binDeDoc(id)[0];escritos.add(id);ops.push(b=>b.set(dref.doc(id),{items:p.items||{},ord:p.ord||{},borr:p.borr||{},t:ts,por:uidU,cat:binCat(bn),s:binS(bn),copia:false,mig:3}))});
+  ops.push(b=>b.set(dref.doc('contenidos.3'),{v:JSON.stringify(S.contenidos||[]),t:ts,por:uidU,cat:'',s:'',copia:false}));
+  /* partidos y fotos: se les agrega la categoría */
+  try{const q=await ref.collection('partidos').get();q.docs.forEach(d=>{const x=d.data()||{};let c=cat0();try{c=catDeItem('partidos',JSON.parse(x.v))}catch(e){}if(x.cat!==c)ops.push(b=>b.set(d.ref,{cat:c},{merge:true}))})}catch(e){console.warn('partidos',e)}
+  try{const q=await ref.collection('fotos').get();q.docs.forEach(d=>{const j=(S.jugadores||[]).find(y=>y.id===d.id);const c=j?catDeItem('jugadores',j):cat0();if(d.data().cat!==c)ops.push(b=>b.set(d.ref,{cat:c},{merge:true}))})}catch(e){console.warn('fotos',e)}
+  if(opc.cortarEn!=null)ops=ops.slice(0,opc.cortarEn);
+  for(let i=0;i<ops.length;i+=300){const b=db.batch();ops.slice(i,i+300).forEach(f=>f(b));await b.commit();if(opc.cortarEn!=null&&i+300>=ops.length)throw new Error('Corte simulado de la migración')}
+  /* 5. borrar documentos nuevos que hayan quedado de un intento anterior y ya no correspondan */
+  for(const c of ['',...ids])for(const s0 of (c?['',...SENS]:[''])){const q=await dref.where('cat','==',c).where('s','==',s0).where('copia','==',false).get();
+    const b=db.batch();let n=0;q.docs.forEach(d=>{if(/@\d+$/.test(d.id)&&!escritos.has(d.id)){b.delete(d.ref);n++}});if(n)await b.commit()}
+  /* 6. verificación: se vuelve a leer todo de la nube y se compara con lo de antes */
+  const R={};for(const id of escritos){const x=await dref.doc(id).get({source:'server'});if(!x.exists)throw new Error('Falta el documento '+id);R[id]=x.data()}
+  const S2=clubVacio();S2.tareas=[];S2.jugadores=[];S2.microciclos=[];S2.sesiones=[];S2.evaluaciones=[];S2.asistencia={};S2.club={};
+  const sens={};
+  Object.entries(R).forEach(([id,d])=>{const bn=binDeDoc(id)[0],k=binBase(bn);Object.entries(d.items||{}).forEach(([i,v])=>{let o;try{o=JSON.parse(v)}catch(e){return}
+    if(k==='club')S2.club[i]=o;else if(k==='asistencia')S2.asistencia[i]=o;else if(SENS.includes(k))sens[i]={...(sens[i]||{}),...o};else S2[k].push(o)})});
+  S2.jugadores.forEach(j=>{delete j.disp;Object.assign(j,sens[j.id]||{})});
+  {const c=await dref.doc('contenidos.3').get({source:'server'});if(!c.exists)throw new Error('Falta el documento contenidos.3');const v=JSON.parse(c.data().v);if(!Array.isArray(v))throw new Error('Los contenidos no tienen un formato válido');S2.contenidos=v}
+  const desp=await huellaDatos(S2);
+  S=Sant;FMT=FMTant;KS=KSant;
+  const mal=Object.keys(antes).filter(k=>!desp[k]||antes[k].n!==desp[k].n||antes[k].h!==desp[k].h);
+  if(mal.length)throw new Error('La verificación no coincide en: '+mal.join(', ')+'. No se marcó la actualización.');
+  /* 7. recién ahora se marca el formato nuevo */
+  await dref.doc('formato.3').set({v:3,t:ts,por:uidU,desde:'migracion',cat:'',s:'',copia:false,verif:desp});
+  return {docs:escritos.size,secciones:KS2.length,antes,desp}}
+
+function consultaCat(col,k){if(k==='pizarras'||FMT<3)return col;const t=catsPermTodas();if(!t)return col;const L=t.slice(0,30);return col.where('cat','in',L.length?L:['__ninguna'])}
 function cortarSubs(){subs.forEach(u=>{try{u()}catch(e){}});subs=[]}
 /* ================= PRUEBA GRATIS Y PLAN PAGO ================= */
 const DIAS_PRUEBA=7;
@@ -7486,29 +7698,77 @@ function pantallaPlan(){
    Cada elemento (sesión, tarea, jugador/a, asistencia de un día…) se guarda por separado dentro de
    documentos "fragmento" (datos/sesiones@0, datos/sesiones@1…). Así dos personas pueden trabajar a la vez
    (o una sin señal) sin pisarse, y no hay límite de espacio. Lo borrado va a la papelera 60 días. */
-const KL=['jugadores','tareas','microciclos','sesiones','evaluaciones'],KM=['asistencia','club'],KS=[...KL,...KM];
+const KL=['jugadores','tareas','microciclos','sesiones','evaluaciones'],KM=['asistencia','club'],KS2=[...KL,...KM];let KS=[...KS2];
+/* S17_FMT3 · Formato 3: cada categoría en sus propios documentos y los datos sensibles aparte.
+   Un "bin" es una porción de datos con su propio permiso: 'tareas', 'club', 'jugadores#c1', 'salud#c1'. */
+const KCAT=['jugadores','microciclos','sesiones','evaluaciones','asistencia'],SENS=['salud','ciclo','notas'];
+const SENS_CAMPOS={salud:['lesiones','estado'],ciclo:['ciclo'],notas:['obs','informe']},SENS_TODOS=Object.values(SENS_CAMPOS).flat();
+const SENS_NOM={salud:'Salud (lesiones y disponibilidad)',ciclo:'Ciclo menstrual',notas:'Notas privadas e informes'};
+const ROL_NOM={admin:'Administración',staff:'Cuerpo técnico',lectura:'Solo lectura'};
+const binBase=b=>String(b).split('#')[0],binCat=b=>String(b).split('#')[1]||'',binS=b=>SENS.includes(binBase(b))?binBase(b):'';
+let SENSV={};
+/* S17_PARTE3 */
+const docDe=(bin,f)=>(FMT>=3&&!binCat(bin)?bin+'.3':bin)+'@'+f;
+const binDeDoc=id=>{const m=/^(.+)@(\d+)$/.exec(id||'');return m?[m[1].replace(/\.3$/,''),m[2]]:null};
+const DOC_CONT=()=>FMT>=3?'contenidos.3':'contenidos';
+function cat0(){const c=(typeof cats==='function'&&S&&S.club)?cats():[];return (c[0]&&c[0].id)||'c1'}
+function catDeItem(b,x){if(!x)return cat0();
+  if(b==='jugadores'||b==='microciclos'||b==='sesiones'||b==='partidos')return x.cat||cat0();
+  if(b==='evaluaciones'){const j=(S.jugadores||[]).find(y=>y.id===x.jugId);return (j&&j.cat)||cat0()}
+  return cat0()}
+function catAsis(id){const m=/^([sp]):(.+)$/.exec(id||'');if(!m)return cat0();const L=m[1]==='s'?S.sesiones:S.partidos;const x=(L||[]).find(y=>y.id===m[2]);return (x&&x.cat)||cat0()}
+function dispDe(x){if(x&&x.estado&&typeof EST_J!=='undefined'&&EST_J[x.estado.k]){const k=x.estado.k;return {nd:k==='lesion'||k==='enferma'||k==='otro',vuelta:(k!=='disp'&&x.estado.vuelta)||''}}return (x&&x.disp)||null}
+/* ---- permisos reales (los controla Firebase; acá solo se usan para no pedir lo que va a rechazar) ---- */
+function accesoMio(){return ((typeof CLUBDOC!=='undefined'&&CLUBDOC&&CLUBDOC.acceso)||{})[miUid()]||{}}
+function rolPerm(){if(typeof MODO==='undefined'||MODO!=='nube'||!CLUBDOC)return 'admin';return (CLUBDOC.miembros||{})[miUid()]||''}
+function catsPerm(){const t=cats().map(c=>c.id);if(rolPerm()==='admin')return t;const a=accesoMio().cats||[];return a.includes('*')?t:t.filter(c=>a.includes(c))}
+function catsPermTodas(){if(rolPerm()==='admin')return null;const a=accesoMio().cats||[];return a.includes('*')?null:a}
+function tieneSens(x){if(typeof MODO==='undefined'||MODO!=='nube'||FMT<3)return true;return accesoMio()[x]===true}
+function puedeEditar(){return rolPerm()!=='lectura'}
+function puedeEscribirBin(b){if(!puedeEditar())return false;const k=binBase(b);if(k==='club'&&rolPerm()!=='admin')return false;const s=binS(b);if(s&&!tieneSens(s))return false;return true}
+function binsPermitidos(){const L=['club','tareas'];const cs=new Set(catsPerm());
+  if(rolPerm()==='admin')datosCatIds().forEach(c=>cs.add(c));
+  cs.forEach(c=>{KCAT.forEach(k=>L.push(k+'#'+c));SENS.forEach(x=>{if(tieneSens(x))L.push(x+'#'+c)})});return L}
+let CATS_EXTRA=new Set();
+function datosCatIds(){return [...CATS_EXTRA]}
+function firmaPermisos(d){const m=(d&&d.miembros)||{},a=(d&&d.acceso)||{};return JSON.stringify([m[miUid()]||'',a[miUid()]||{}])}
+function listaBin(k){const b=binBase(k),c=binCat(k);if(FMT<3||!c)return S[b]||[];return (S[b]||[]).filter(x=>x&&catDeItem(b,x)===c)}
+function existeLocal(b,id){if(b==='asistencia')return !!(S.asistencia&&id in S.asistencia);if(SENS.includes(b))return (S.jugadores||[]).some(j=>j.id===id);return (S[b]||[]).some(x=>x&&x.id===id)}
+
 const SH_MAX=450000,SH_TOPE=880000,PAPEL_DIAS=60,RESP_DIAS=14;
 let INF=new Map(),FMT=0,RAW={},SH={},LAST={},LOC={},ORD={},SZ={},PAPEL=[],SRVI={partidos:{},pizarras:{}},tReintento=null,datosHechos=false;
 function resetSync(){INF=new Map();FMT=0;RAW={};SH={};LAST={};LOC={};ORD={};SZ={};PAPEL=[];SRVI={partidos:{},pizarras:{}};KS.forEach(k=>{SH[k]={};LAST[k]={};LOC[k]={};ORD[k]={};SZ[k]={}});ultimo={};ultimoItems={partidos:{},pizarras:{}};ultimoFoto={};FOTOS={};datosHechos=false;clearTimeout(tReintento)}
 resetSync();
-const esLista=k=>KL.includes(k);
-function mapaLocal(k){if(k==='club')return S.club||{};if(k==='asistencia')return S.asistencia||{};const o={};(S[k]||[]).forEach(x=>{if(x&&x.id)o[x.id]=k==='jugadores'?{...x,foto:''}:x});return o}
+const esLista=k=>KL.includes(binBase(k));
+function mapaLocal(k){
+  if(FMT<3){if(k==='club')return S.club||{};if(k==='asistencia')return S.asistencia||{};const o={};(S[k]||[]).forEach(x=>{if(x&&x.id)o[x.id]=k==='jugadores'?{...x,foto:''}:x});return o}
+  const b=binBase(k),c=binCat(k),o={};
+  if(b==='club')return S.club||{};
+  if(b==='tareas'){(S.tareas||[]).forEach(x=>{if(x&&x.id)o[x.id]=x});return o}
+  if(b==='asistencia'){Object.entries(S.asistencia||{}).forEach(([id,v])=>{if(catAsis(id)===c)o[id]=v});return o}
+  if(SENS.includes(b)){(S.jugadores||[]).forEach(j=>{if(!j||!j.id||catDeItem('jugadores',j)!==c)return;const v={};let hay=false;
+      SENS_CAMPOS[b].forEach(f=>{const x=j[f];if(x!==undefined&&x!==null&&x!==''&&!(Array.isArray(x)&&!x.length)&&!(f==='estado'&&x&&x.k==='disp'&&!x.vuelta)){v[f]=x;hay=true}});if(hay)o[j.id]=v});return o}
+  (S[b]||[]).forEach(x=>{if(!x||!x.id||catDeItem(b,x)!==c)return;
+    if(b==='jugadores'){const y={...x,foto:''};SENS_TODOS.forEach(f=>delete y[f]);const d=dispDe(x);if(d&&(d.nd||d.vuelta))y.disp=d;else delete y.disp;o[x.id]=y}else o[x.id]=x});
+  return o}
 const js=v=>JSON.stringify(v===undefined?null:v);
 function remoto(k){const it={},ord={},n={};Object.keys(SH[k]).forEach(f=>{const d=SH[k][f]||{};Object.entries(d.items||{}).forEach(([id,s])=>{it[id]=s;n[id]=+f});Object.entries(d.ord||{}).forEach(([id,o])=>ord[id]=o)});return {it,ord,n}}
-function ponerLocal(k,id,v){
+function ponerLocal(k0,id,v){const k=binBase(k0),c=binCat(k0);
   if(k==='club'){if(v===undefined)delete S.club[id];else S.club[id]=v;return}
-  if(k==='asistencia'){S.asistencia=S.asistencia||{};if(v===undefined)delete S.asistencia[id];else S.asistencia[id]=v;return}
+  if(k==='asistencia'){S.asistencia=S.asistencia||{};if(v===undefined){if(FMT<3||catAsis(id)===c)delete S.asistencia[id]}else S.asistencia[id]=v;return}
+  if(SENS.includes(k)){const cur=SENSV[id]||{};SENS_CAMPOS[k].forEach(f=>{if(v&&v[f]!==undefined)cur[f]=v[f];else delete cur[f]});SENSV[id]=cur;
+    const j=(S.jugadores||[]).find(x=>x.id===id);if(j)SENS_CAMPOS[k].forEach(f=>{if(cur[f]!==undefined)j[f]=cur[f];else delete j[f]});return}
   const i=S[k].findIndex(x=>x.id===id);
-  if(v===undefined){if(i>=0)S[k].splice(i,1);return}
-  if(k==='jugadores')v.foto=FOTOS[id]||'';
+  if(v===undefined){if(i>=0&&(FMT<3||!c||catDeItem(k,S[k][i])===c))S[k].splice(i,1);return}
+  if(k==='jugadores'){v.foto=FOTOS[id]||'';if(FMT>=3){const sv=SENSV[id]||{};SENS_TODOS.forEach(f=>{if(sv[f]!==undefined)v[f]=sv[f]})}}
   if(i>=0)S[k][i]=v;else S[k].push(v);
 }
-function ordenarLocal(k){if(!esLista(k))return;const O=ORD[k],pos=new Map(S[k].map((x,i)=>[x.id,i]));S[k].sort((a,b)=>{const oa=O[a.id],ob=O[b.id];if(oa==null&&ob==null)return pos.get(a.id)-pos.get(b.id);if(oa==null)return 1;if(ob==null)return -1;return oa-ob||(a.id<b.id?-1:a.id>b.id?1:0)})}
+function ordenarLocal(k0){if(!esLista(k0))return;const k=binBase(k0),O=FMT>=3?Object.assign({},...KS.filter(x=>binBase(x)===k).map(x=>ORD[x]||{})):ORD[k0],pos=new Map(S[k].map((x,i)=>[x.id,i]));S[k].sort((a,b)=>{const oa=O[a.id],ob=O[b.id];if(oa==null&&ob==null)return pos.get(a.id)-pos.get(b.id);if(oa==null)return 1;if(ob==null)return -1;return oa-ob||(a.id<b.id?-1:a.id>b.id?1:0)})}
 function tamFrag(k,f){const d=SH[k][f]||{};let t=0;Object.values(d.items||{}).forEach(s=>t+=s.length+40);Object.values(d.borr||{}).forEach(b=>t+=((b&&b.v)||'').length+60);return t}
 function recalcTam(k){SZ[k]={};Object.keys(SH[k]).forEach(f=>SZ[k][f]=tamFrag(k,f))}
 function fragLibre(k,len){const fs=Object.keys(SZ[k]).map(Number).sort((a,b)=>a-b);for(const f of fs)if((SZ[k][f]||0)+len<SH_MAX)return f;return fs.length?Math.max(...fs)+1:0}
 /* Orden de las listas: solo se cambia el número de los elementos que se movieron o son nuevos */
-function ordenar(k){const a=S[k],O=ORD[k],c={};let prev=-Infinity;
+function ordenar(k){const a=listaBin(k),O=ORD[k],c={};let prev=-Infinity;
   for(let i=0;i<a.length;i++){const id=a[i].id;let o=O[id];
     if(o==null||!(o>prev)){let next=Infinity;for(let j=i+1;j<a.length;j++){const q=O[a[j].id];if(q!=null&&q>prev){next=q;break}}
       o=next===Infinity?(prev===-Infinity?0:Math.floor(prev)+1):(prev===-Infinity?next-1:(prev+next)/2);O[id]=o;c[id]=o}
@@ -7518,7 +7778,7 @@ function ordenar(k){const a=S[k],O=ORD[k],c={};let prev=-Infinity;
 function aplicarRemoto(k,inicial){
   const R=remoto(k),L=LAST[k],m=mapaLocal(k);let cambio=false;
   Object.keys(R.ord).forEach(id=>{if(!(id in L)||inicial)ORD[k][id]=R.ord[id]});
-  if(inicial){
+  if(inicial&&FMT<3){
     if(k==='club')S.club={...S.club};if(k==='asistencia')S.asistencia={};if(esLista(k))S[k]=[];
   }
   Object.keys(R.it).forEach(id=>{const s=R.it[id];LOC[k][id]=R.n[id];if(s===L[id]&&!inicial)return;if(!inicial&&INF.has(k+'|'+id))return;
@@ -7528,8 +7788,8 @@ function aplicarRemoto(k,inicial){
   Object.keys(L).forEach(id=>{if(id in R.it||INF.has(k+'|'+id))return;const loc=id in m?js(m[id]):undefined;if(loc===L[id]){ponerLocal(k,id,undefined);cambio=true}delete L[id];delete LOC[k][id]});
   if(cambio)ordenarLocal(k);return cambio}
 function leerPapelera(){
-  const p=PAPEL.filter(x=>!KS.includes(x.k));
-  KS.forEach(k=>Object.keys(SH[k]).forEach(f=>Object.entries((SH[k][f]||{}).borr||{}).forEach(([id,b])=>{if(b&&b.v)p.push({k,id,v:b.v,t:b.t||0,por:b.por||'',f:+f})})));
+  const p=PAPEL.filter(x=>!KS.includes(x.bin||x.k));
+  KS.forEach(k=>Object.keys(SH[k]).forEach(f=>Object.entries((SH[k][f]||{}).borr||{}).forEach(([id,b])=>{if(b&&b.v)p.push({k:binBase(k),bin:k,id,v:b.v,t:b.t||0,por:b.por||'',f:+f})})));
   PAPEL=p}
 /* --- Arranque del club --- */
 function abrirClub(clubId,recienCreado){
@@ -7538,17 +7798,20 @@ function abrirClub(clubId,recienCreado){
   const ref=db.collection('clubes').doc(clubId);
   let listos={club:false,datos:false,partidos:false,pizarras:false,fotos:false};
   if(!recienCreado)S={version:1,demo:false,contenidos:[...CONT_BASE],club:{nombre:'',categoria:'',temporada:String(HOY.getFullYear()),rama:'F',escudo:'',duracionTiempo:45},jugadores:[],tareas:[],pizarras:[],microciclos:[],sesiones:[],partidos:[],asistencia:{},evaluaciones:[]};
-  const listo=k=>{if(listos[k])return;listos[k]=true;if(Object.values(listos).every(Boolean)){document.body.classList.remove('sin-menu');migrarNube();{const h=(location.hash||'').replace('#','');if(VISTAS[h])ruta=h}iniciarHist();cargarPlan().then(()=>{if(PANTALLA_FIJA)return;pintar();setTimeout(revisarEspacioDuenia,5000);estadoNube(navigator.onLine===false?'offline':'guardado');setTimeout(tareasDiarias,15000)})}};
+  const listo=k=>{if(listos[k])return;listos[k]=true;if(Object.values(listos).every(Boolean)){document.body.classList.remove('sin-menu');migrarNube();{const h=(location.hash||'').replace('#','');if(VISTAS[h])ruta=h}iniciarHist();cargarPlan().then(()=>{pintar();setTimeout(revisarEspacioDuenia,5000);estadoNube(navigator.onLine===false?'offline':'guardado');setTimeout(tareasDiarias,15000)})}};
   subs.push(ref.onSnapshot(d=>{
     if(!d.exists){cortarSubs();pantallaClub('El club ya no existe.');return}
     CLUBDOC=d.data();
-    if(!CLUBDOC.miembros||!CLUBDOC.miembros[USR.uid]){if(d.metadata&&d.metadata.fromCache)return;cortarSubs();db.collection('usuarios').doc(USR.uid).set({clubId:firebase.firestore.FieldValue.delete()},{merge:true});pantallaClub('Ya no formás parte de ese club.');return}
-    if(!VUELTA_REV){VUELTA_REV=true;revisarVuelta3(ref)}
+    if(!CLUBDOC.miembros||!CLUBDOC.miembros[USR.uid]){if(d.metadata&&d.metadata.fromCache)return;cortarSubs();fueraDelClub(clubId);return}
+    /* S17_ARRANQUE3: si cambian el rol, las categorías o los permisos sensibles, se borra lo guardado y se vuelve a abrir */
+    if(FMT>=3&&FIRMA&&firmaPermisos(CLUBDOC)!==FIRMA){reabrirPorPermisos();return}
+    if(!listos.club){iniciarFormato(ref,recienCreado,arrancarV2,listo,sinConexion)}
     if(esAdmin()&&!subs.solic){subs.solic=true;subs.push(ref.collection('solicitudes').onSnapshot(qs=>{SOLIC=qs.docs.map(x=>({uid:x.id,...x.data()}));pintarMenu();if(ruta==='ajustes'&&!$('#capaModal').innerHTML)pintar()},()=>{}))}
     if(listos.club)repintarRemoto();listo('club');
-  },e=>{cortarSubs();if(e&&e.code==='permission-denied'){db.collection('usuarios').doc(USR.uid).set({clubId:firebase.firestore.FieldValue.delete()},{merge:true}).catch(()=>{});pantallaClub('Ya no formás parte de ese club.')}else pantallaClub(errTxt(e))}));
+  },e=>{cortarSubs();if(e&&e.code==='permission-denied')fueraDelClub(clubId);else pantallaClub(errTxt(e))}));
   const sinConexion=t=>pantallaCompleta(marcaGrande()+'<p class="acc-err">'+t+'</p><button class="btn" onclick="location.reload()">Reintentar</button>');
   let migrando=false,fusionHecha=false;
+  function arrancarV2(){
   subs.push(ref.collection('datos').where(firebase.firestore.FieldPath.documentId(),'<','~').onSnapshot({includeMetadataChanges:true},qs=>{
     const cambiados=new Set();
     qs.docChanges().forEach(ch=>{const id=ch.doc.id;RAW[id]=ch.type==='removed'?undefined:ch.doc.data();cambiados.add(id)});
@@ -7577,7 +7840,9 @@ function abrirClub(clubId,recienCreado){
     if(!cache&&!fusionHecha){fusionHecha=true;KS.forEach(k=>{if(fusionarViejo(ref,k))cambio=true})}
     if(cambio)repintarRemoto()
   },e=>{sinConexion('No se pudieron cargar los datos: '+esc(errTxt(e)))}));
-  COL_ITEMS.forEach(k=>subs.push(ref.collection(k).onSnapshot(qs=>{
+  }
+  const suscribirItems=()=>{
+  COL_ITEMS.forEach(k=>subs.push(consultaCat(ref.collection(k),k).onSnapshot(qs=>{
     let cambio=false;
     qs.docChanges().forEach(ch=>{const id=ch.doc.id,d=ch.type==='removed'?null:ch.doc.data();
       if(d&&!d.borrado)SRVI[k][id]=d.v;else delete SRVI[k][id];
@@ -7587,11 +7852,13 @@ function abrirClub(clubId,recienCreado){
       const s=d.v;SRVI[k][id]=s;if(s===ultimoItems[k][id])return;const loc=S[k].find(x=>x.id===id);if(listos[k]&&loc&&JSON.stringify(loc)!==ultimoItems[k][id]){ultimoItems[k][id]=s;return}
       ultimoItems[k][id]=s;const v=JSON.parse(s);if(k==='pizarras')normalizar(v);const i=S[k].findIndex(x=>x.id===id);if(i>=0)S[k][i]=v;else S[k].push(v);cambio=true});
     if(cambio&&listos[k])repintarRemoto();listo(k);
-  },e=>aviso(errTxt(e)))));
-  subs.push(ref.collection('fotos').onSnapshot(qs=>{
+  },e=>{if(e&&e.code==='permission-denied'&&FMT>=3){reabrirPorPermisos();return}aviso(errTxt(e))})));
+  subs.push(consultaCat(ref.collection('fotos'),'fotos').onSnapshot(qs=>{
     qs.docChanges().forEach(ch=>{const id=ch.doc.id;if(INF.has('fotos|'+id))return;if(ch.type==='removed'){delete FOTOS[id];delete ultimoFoto[id]}else{FOTOS[id]=ch.doc.data().d||'';ultimoFoto[id]=FOTOS[id]}const j=S.jugadores.find(x=>x.id===id);if(j)j.foto=FOTOS[id]||''});
     if(listos.fotos)repintarRemoto();listo('fotos');
-  },e=>{pantallaCompleta(marcaGrande()+'<p class="acc-err">No se pudieron cargar los datos: '+esc(errTxt(e))+'</p><button class="btn" onclick="location.reload()">Reintentar</button>')}));
+  },e=>{if(e&&e.code==='permission-denied'&&FMT>=3){reabrirPorPermisos();return}pantallaCompleta(marcaGrande()+'<p class="acc-err">No se pudieron cargar los datos: '+esc(errTxt(e))+'</p><button class="btn" onclick="location.reload()">Reintentar</button>')}));
+  };
+  ITEMS_PEND=suscribirItems;
 }
 /* Pasa un club del formato viejo (un documento por sección) al nuevo. Los documentos viejos NO se borran:
    quedan como respaldo y para recibir cambios de alguien que tenga abierta una versión vieja de la app. */
@@ -7633,14 +7900,15 @@ function fusionarViejo(ref,k){
   return cambio}
 function migrarNube(){S.jugadores.forEach(j=>j.foto=FOTOS[j.id]||j.foto||'');if(!S.contenidos||!S.contenidos.length)S.contenidos=[...CONT_BASE];S.pizarras.forEach(normalizar);if(CLUBDOC&&CLUBDOC.nombre&&!S.club.nombre)S.club.nombre=CLUBDOC.nombre;if(migrarTareasBase())guardar()}
 function valorDoc(k){let v=S[k];if(k==='jugadores')v=v.map(j=>({...j,foto:''}));return JSON.stringify(v??null)}
-let PANTALLA_FIJA=false,VUELTA_REV=false;
+let PANTALLA_FIJA=false;
 function repintarRemoto(){if(PANTALLA_FIJA)return;if($('#capaModal').innerHTML||(ruta==='pizarra')||(ruta==='partido'&&tabPartido==='vivo'&&pend)){pintarPend=true;return}pintar()}
 function programarSync(){estadoNube('guardando');clearTimeout(tSync);tSync=setTimeout(sincronizar,700)}
 const TXE=new TextEncoder(),bytes=t=>TXE.encode(t).length;
 /* Arma lo que hay que escribir en los fragmentos: solo lo que cambió */
 function armarEscrituras(todo){
-  const pay={},DEL=firebase.firestore.FieldValue.delete(),P=(k,f)=>{const id=k+'@'+f;return pay[id]||(pay[id]={items:{},ord:{},borr:{}})};
+  const pay={},DEL=firebase.firestore.FieldValue.delete(),P=(k,f)=>{const id=docDe(k,f);return pay[id]||(pay[id]={items:{},ord:{},borr:{}})};
   KS.forEach(k=>{
+    if(FMT>=3&&!todo&&!puedeEscribirBin(k))return;
     if(todo){LAST[k]={};LOC[k]={};ORD[k]={};SZ[k]={};SH[k]={}}
     const m=mapaLocal(k),L=LAST[k],co=esLista(k)?ordenar(k):{};
     Object.keys(m).forEach(id=>{const s=js(m[id]);if(s===L[id]&&co[id]==null)return;
@@ -7651,19 +7919,22 @@ function armarEscrituras(todo){
       const pp=PAPEL.find(x=>x.k===k&&x.id===id);if(pp){P(k,pp.f).borr[id]=DEL;PAPEL=PAPEL.filter(x=>x!==pp)}
       SZ[k][f]=(SZ[k][f]||0)-((L[id]||'').length)+s.length+40;L[id]=s;LOC[k][id]=f});
     Object.keys(L).forEach(id=>{if(id in m)return;const f=LOC[k][id]??0,p=P(k,f);p.items[id]=DEL;p.ord[id]=DEL;
+      if(FMT>=3&&binCat(k)&&existeLocal(binBase(k),id)){delete L[id];delete LOC[k][id];delete ORD[k][id];return}
       const t=Date.now(),por=USR?USR.uid:'';p.borr[id]={v:L[id],t,por};PAPEL.push({k,id,v:L[id],t,por,f});delete L[id];delete LOC[k][id];delete ORD[k][id]});
   });
   Object.values(pay).forEach(p=>['items','ord','borr'].forEach(c=>{if(!Object.keys(p[c]).length)delete p[c]}));
   return pay}
 let sincronizando=false;
 async function sincronizar(){
-  tSync=null;if(MODO!=='nube'||!CLUB||FMT!==2)return;
+  tSync=null;if(MODO!=='nube'||!CLUB||FMT<2)return;
+  if(FMT>=3&&!puedeEditar()){estadoNube('guardado');return}
+  const F3=id=>{if(FMT<3)return {};const b=binDeDoc(id)[0];return {cat:binCat(b),s:binS(b),copia:false}};
   const ref=db.collection('clubes').doc(CLUB),ops=[],ts=firebase.firestore.FieldValue.serverTimestamp(),uidU=USR.uid;
-  Object.entries(armarEscrituras(false)).forEach(([id,p])=>{const m=/^([a-z]+)@/.exec(id),ks=Object.keys(p.items||{}).concat(Object.keys(p.borr||{})).map(x=>m[1]+'|'+x);ops.push({n:JSON.stringify(p).length,ks,f:b=>b.set(ref.collection('datos').doc(id),{...p,t:ts,por:uidU},{merge:true})})});
-  {const s=valorDoc('contenidos');if(s!==ultimo.contenidos){ultimo.contenidos=s;ops.push({n:s.length,ks:['contenidos|'],f:b=>b.set(ref.collection('datos').doc('contenidos'),{v:s,t:ts,por:uidU})})}}
-  COL_ITEMS.forEach(k=>{const vivos=new Set();S[k].forEach(it=>{vivos.add(it.id);const s=JSON.stringify(it);if(s!==ultimoItems[k][it.id]){ultimoItems[k][it.id]=s;PAPEL=PAPEL.filter(x=>!(x.k===k&&x.id===it.id));ops.push({n:s.length,ks:[k+'|'+it.id],f:b=>b.set(ref.collection(k).doc(it.id),{v:s,t:ts,por:uidU})})}});
-    Object.keys(ultimoItems[k]).forEach(id=>{if(!vivos.has(id)){const v=ultimoItems[k][id],tb=Date.now();delete ultimoItems[k][id];PAPEL.push({k,id,v,t:tb,por:uidU});ops.push({n:v.length,ks:[k+'|'+id],f:b=>b.set(ref.collection(k).doc(id),{v,borrado:true,tb,t:ts,por:uidU})})}})});
-  S.jugadores.forEach(j=>{const f=j.foto||'';if(f!==(ultimoFoto[j.id]||'')){ultimoFoto[j.id]=f;FOTOS[j.id]=f;ops.push({n:f.length,ks:['fotos|'+j.id],f:b=>f?b.set(ref.collection('fotos').doc(j.id),{d:f}):b.delete(ref.collection('fotos').doc(j.id))})}});
+  Object.entries(armarEscrituras(false)).forEach(([id,p])=>{const m=binDeDoc(id),ks=Object.keys(p.items||{}).concat(Object.keys(p.borr||{})).map(x=>m[0]+'|'+x);ops.push({n:JSON.stringify(p).length,ks,f:b=>b.set(ref.collection('datos').doc(id),{...p,t:ts,por:uidU,...F3(id)},{merge:true})})});
+  {const s=valorDoc('contenidos');if(s!==ultimo.contenidos){ultimo.contenidos=s;ops.push({n:s.length,ks:['contenidos|'],f:b=>b.set(ref.collection('datos').doc(DOC_CONT()),{v:s,t:ts,por:uidU,...(FMT>=3?{cat:'',s:'',copia:false}:{})})})}}
+  COL_ITEMS.forEach(k=>{const vivos=new Set();S[k].forEach(it=>{vivos.add(it.id);const s=JSON.stringify(it);if(s!==ultimoItems[k][it.id]){ultimoItems[k][it.id]=s;PAPEL=PAPEL.filter(x=>!(x.k===k&&x.id===it.id));const cx=FMT>=3&&k==='partidos'?{cat:catDeItem('partidos',it)}:{};ops.push({n:s.length,ks:[k+'|'+it.id],f:b=>b.set(ref.collection(k).doc(it.id),{v:s,t:ts,por:uidU,...cx})})}});
+    Object.keys(ultimoItems[k]).forEach(id=>{if(!vivos.has(id)){const v=ultimoItems[k][id],tb=Date.now();delete ultimoItems[k][id];PAPEL.push({k,id,v,t:tb,por:uidU});let cx={};if(FMT>=3&&k==='partidos'){try{cx={cat:catDeItem('partidos',JSON.parse(v))}}catch(e){cx={cat:cat0()}}}ops.push({n:v.length,ks:[k+'|'+id],f:b=>b.set(ref.collection(k).doc(id),{v,borrado:true,tb,t:ts,por:uidU,...cx})})}})});
+  S.jugadores.forEach(j=>{const f=j.foto||'';if(f!==(ultimoFoto[j.id]||'')){ultimoFoto[j.id]=f;FOTOS[j.id]=f;const cf=FMT>=3?{cat:catDeItem('jugadores',j)}:{};ops.push({n:f.length,ks:['fotos|'+j.id],f:b=>f?b.set(ref.collection('fotos').doc(j.id),{d:f,...cf}):b.delete(ref.collection('fotos').doc(j.id))})}});
   if(!ops.length){if(!sincronizando)estadoNube('guardado');return}
   sincronizando=true;
   const marca={};ops.forEach(o=>(o.ks||[]).forEach(x=>INF.set(x,marca)));
@@ -7679,7 +7950,7 @@ async function sincronizar(){
     sincronizando=false;if(!tSync)estadoNube(navigator.onLine===false?'offline':'guardado')}
   catch(e){sincronizando=false;console.warn(e);estadoNube('error');aviso('No se pudo guardar en la nube: '+errTxt(e)+'. Lo que hiciste sigue en pantalla y se vuelve a intentar solo.');
     // Lo que el servidor tiene de verdad vuelve a ser la referencia, así se reintenta todo lo que faltó
-    KS.forEach(k=>{const R=remoto(k);LAST[k]={...R.it};LOC[k]={...R.n}});ultimo={contenidos:RAW.contenidos&&RAW.contenidos.v};COL_ITEMS.forEach(k=>ultimoItems[k]={...SRVI[k]});ultimoFoto={...FOTOS};soltar(false);
+    KS.forEach(k=>{const R=remoto(k);LAST[k]={...R.it};LOC[k]={...R.n}});ultimo={contenidos:RAW[DOC_CONT()]&&RAW[DOC_CONT()].v};COL_ITEMS.forEach(k=>ultimoItems[k]={...SRVI[k]});ultimoFoto={...FOTOS};soltar(false);
     clearTimeout(tReintento);tReintento=setTimeout(()=>{if(MODO==='nube')sincronizar()},15000)}
 }
 async function subirTodo(){KS.forEach(k=>{LAST[k]={}});ultimo={};ultimoItems={partidos:{},pizarras:{}};ultimoFoto={};await sincronizar()}
@@ -7715,9 +7986,28 @@ function recuperarPapel(k,id){if(!esAdmin()){aviso('Solo quien administra el clu
   const x=PAPEL.find(p=>p.k===k&&p.id===id);if(!x)return;let v;try{v=JSON.parse(x.v)}catch(e){aviso('No se pudo recuperar');return}
   if(S[k].some(y=>y.id===id)){aviso('Ya está recuperado');return}
   if(k==='jugadores')v.foto=FOTOS[id]||'';if(k==='pizarras')normalizar(v);
+  if(k==='jugadores')PAPEL.filter(p=>SENS.includes(p.k)&&p.id===id).forEach(p=>{try{Object.assign(v,JSON.parse(p.v))}catch(e){}});
   S[k].push(v);
   if(k==='sesiones'){const a=PAPEL.find(p=>p.k==='asistencia'&&p.id==='s:'+id);if(a)try{S.asistencia['s:'+id]=JSON.parse(a.v)}catch(e){}}
   guardar();aviso((PAPEL_NOM[k]||['Elemento'])[0]+' recuperada/o');pintar()}
+/* Links públicos activos: se pueden dejar de compartir desde un solo lugar */
+function linksActivos(){const L=[];if(MODO!=='nube')return L;
+  SMc().forEach(m=>{if(m.compartido)L.push({col:'partidos-compartidos',t:m.compartido,n:'Semana · '+(m.nombre||''),o:m,f:'compartido'})});
+  SP().forEach(p=>{if(p.compartido)L.push({col:'partidos-compartidos',t:p.compartido,n:'Partido · vs '+(p.rival||''),o:p,f:'compartido'})});
+  SS().forEach(x=>{if(x.rpeLink)L.push({col:'cargas',t:x.rpeLink,n:'Carga (RPE) · '+(x.titulo||'Sesión')+(x.fecha?' · '+fCorta(x.fecha):''),o:x,f:'rpeLink'})});
+  SJ().forEach(j=>{if(j.linkJ)L.push({col:'partidos-compartidos',t:j.linkJ,n:'Seguimiento de '+(j.nombre||'')+' '+(j.apellido||''),o:j,f:'linkJ'})});
+  Object.entries(S.asistencia||{}).forEach(([k,r])=>{if(r&&r.link&&(MODO!=='nube'||catsPerm().includes(catAsis(k))))L.push({col:'confirmaciones',t:r.link,n:'Confirmación · '+k,o:r,f:'link'})});
+  return L}
+async function dejarDeCompartir(x){const b=db.batch();
+  if(x.col==='confirmaciones'){Object.values(x.o.ind||{}).forEach(k=>b.delete(db.collection('confirmaciones-j').doc(k)));b.update(db.collection('confirmaciones').doc(x.t),{abierto:false,vence:firebase.firestore.Timestamp.fromMillis(Date.now()-1000)});delete x.o.ind}
+  else b.delete(db.collection(x.col).doc(x.t));
+  await b.commit();delete x.o[x.f];guardar()}
+function panelLinksHtml(){if(MODO!=='nube'||!puedeEditar())return '';const L=linksActivos();
+  return `<div class="panel" style="margin-bottom:16px"><div class="panel-cab"><h3>🔗 Links compartidos</h3><div class="der"><span class="chip">${L.length}</span></div></div>
+    <p class="sub" style="margin:0 0 10px;font-size:13.5px">Los links vencen solos (semana y confirmaciones a los 7 días del último evento, cargas a los 3 días, seguimiento de cada ${J('sg')} a los 90). Si un link llegó a quien no debía, dejalo de compartir.</p>
+    ${L.length?`<div class="lista" style="max-height:300px;overflow:auto">${L.map((x,i)=>`<div class="fila"><span style="flex:1;min-width:0">${esc(x.n)}</span><button class="btn chico peligro" data-revlink="${i}">Dejar de compartir</button></div>`).join('')}</div>`:'<div class="sub" style="font-size:13.5px">No hay links compartidos.</div>'}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-revlink]');if(!b)return;const x=linksActivos()[+b.dataset.revlink];if(!x)return;
+  confirmar('¿Dejar de compartir?','“'+x.n+'” deja de abrir para todas y todos.','Dejar de compartir',async()=>{try{await dejarDeCompartir(x);aviso('El link ya no funciona');pintar()}catch(er){aviso(errTxt(er))}})});
 function panelPapeleraHtml(){
   if(MODO!=='nube')return '';const L=papeleraVisible(),info=(CLUBDOC&&CLUBDOC.info)||{};
   return `<div class="panel" style="margin-bottom:16px"><div class="panel-cab"><h3>🗑 Papelera</h3><div class="der"><span class="chip">${L.length}</span></div></div>
@@ -7728,7 +8018,46 @@ function conectarPapelera(el){$$('[data-recup]',el).forEach(b=>b.onclick=()=>{co
 /* ---------- Copias automáticas en la nube (una por día, se guardan las últimas 14) ---------- */
 async function comprimir(txt){try{if(typeof CompressionStream==='undefined')throw 0;const s=new Blob([txt]).stream().pipeThrough(new CompressionStream('gzip'));const u8=new Uint8Array(await new Response(s).arrayBuffer());let b='';for(let i=0;i<u8.length;i+=32768)b+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return {d:btoa(b),gz:true}}catch(e){return {d:txt,gz:false}}}
 async function descomprimir(d,gz){if(!gz)return d;const bin=atob(d),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));return await new Response(s).text()}
-function copiaSinFotos(){const c=JSON.parse(JSON.stringify(S));c.jugadores=(c.jugadores||[]).map(j=>({...j,foto:''}));return c}
+function copiaSinFotos(){const c=JSON.parse(JSON.stringify(S));c.jugadores=(c.jugadores||[]).map(j=>({...j,foto:''}));if(MODO==='nube'&&FMT>=3)c._porciones=Object.fromEntries(KS.map(b=>[b,true]));return c}
+/* Copias del formato 3: una porción por categoría y por tipo de dato sensible. Cada persona guarda lo que puede
+   escribir; solo Administración las abre, y las sensibles solo con ese permiso. */
+async function respaldoDiario3(){
+  if(!puedeEditar()||navigator.onLine===false)return;
+  const hoy=iso(new Date()),dref=db.collection('clubes').doc(CLUB).collection('datos'),uidU=USR.uid,por={};
+  const add=(c,s0,k,v)=>{const id='~resp-'+hoy+(c?'#'+c:'')+(s0?'#'+s0:'');(por[id]=por[id]||{cat:c,s:s0,datos:{}}).datos[k]=v};
+  KS.forEach(b=>{if(puedeEscribirBin(b))add(binCat(b),binS(b),b,mapaLocal(b))});
+  add('','','contenidos',S.contenidos||[]);add('','','pizarras',S.pizarras||[]);
+  catsPerm().forEach(c=>add(c,'','partidos',(S.partidos||[]).filter(p=>catDeItem('partidos',p)===c)));
+  let tot=0;
+  for(const [id,p] of Object.entries(por)){const clave='mtk_resp3_'+CLUB+'_'+id;try{if(localStorage.getItem(clave))continue}catch(e){}
+    const {d,gz}=await comprimir(JSON.stringify(p.datos)),CH=700000,n=Math.max(1,Math.ceil(d.length/CH)),b=db.batch();
+    for(let i=0;i<n;i++)b.set(dref.doc(id+'.'+i),{cat:p.cat,s:p.s,copia:true,fecha:hoy,i,n,gz,d:d.slice(i*CH,(i+1)*CH),bytes:d.length,t:Date.now(),por:uidU});
+    await b.commit();tot+=d.length;try{localStorage.setItem(clave,'1')}catch(e){}}
+  if(tot)try{await dref.doc('~resp-indice').set({cat:'',s:'',copia:true,fecha:'',dias:{[hoy]:{bytes:tot,t:Date.now(),por:uidU}}},{merge:true})}catch(e){}
+}
+async function listarRespaldos3(){const dref=db.collection('clubes').doc(CLUB).collection('datos'),qs=[dref.where('copia','==',true).where('s','==','')];
+  SENS.forEach(x=>{if(tieneSens(x))qs.push(dref.where('copia','==',true).where('s','==',x))});
+  const porF={};for(const q of qs){const r=await q.get();r.docs.forEach(d=>{const x=d.data();if(!x.fecha)return;const f=porF[x.fecha]=porF[x.fecha]||{bytes:0,docs:[]};f.docs.push({id:d.id,ref:d.ref,...x});if(!x.i)f.bytes+=x.bytes||0})}
+  return porF}
+async function bajarRespaldo3(f){const L=(await listarRespaldos3())[f];if(!L)throw new Error('No existe esa copia');
+  const grupos={};L.docs.forEach(x=>{const g=x.id.replace(/\.\d+$/,'');(grupos[g]=grupos[g]||[]).push(x)});
+  const d={version:1,demo:false,club:{},contenidos:[],jugadores:[],tareas:[],pizarras:[],microciclos:[],sesiones:[],partidos:[],asistencia:{},evaluaciones:[],_porciones:{}};const sens={};
+  for(const [g,xs] of Object.entries(grupos)){xs.sort((a,b)=>a.i-b.i);if(xs.length!==(xs[0].n||1))throw new Error('La copia está incompleta');
+    const txt=await descomprimir(xs.map(x=>x.d||'').join(''),xs[0].gz),datos=JSON.parse(txt);
+    Object.entries(datos).forEach(([b,v])=>{const k=binBase(b);d._porciones[b]=true;
+      if(k==='club')d.club=v;else if(k==='contenidos')d.contenidos=v;else if(k==='pizarras')d.pizarras=v;else if(k==='partidos')d.partidos.push(...v);
+      else if(k==='asistencia')Object.assign(d.asistencia,v);else if(SENS.includes(k))Object.entries(v).forEach(([i,o])=>sens[i]={...(sens[i]||{}),...o});
+      else if(d[k])d[k].push(...Object.values(v))})}
+  d.jugadores.forEach(j=>{delete j.disp;Object.assign(j,sens[j.id]||{})});
+  return JSON.stringify(d)}
+/* lo que la copia no trae (porque ese día nadie con permiso la hizo) se conserva como está ahora */
+function completarCopia3(d){if(!d||!d._porciones||MODO!=='nube'||FMT<3)return d;const tiene=d._porciones;
+  KS.forEach(b=>{if(tiene[b]||!puedeEscribirBin(b))return;const k=binBase(b),c=binCat(b);
+    if(SENS.includes(k)){(d.jugadores||[]).forEach(j=>{const a=(S.jugadores||[]).find(x=>x.id===j.id);SENS_CAMPOS[k].forEach(f=>{if(a&&a[f]!==undefined)j[f]=a[f]})});return}
+    if(k==='club'){d.club=S.club;return}if(k==='tareas'){d.tareas=S.tareas;return}
+    if(k==='asistencia'){d.asistencia=d.asistencia||{};Object.entries(S.asistencia||{}).forEach(([i,v])=>{if(catAsis(i)===c)d.asistencia[i]=v});return}
+    d[k]=(d[k]||[]).filter(x=>catDeItem(k,x)!==c).concat(listaBin(b))});
+  delete d._porciones;return d}
 async function respaldoDiario(){
   if(MODO!=='nube'||FMT!==2||navigator.onLine===false)return;
   const hoy=iso(new Date()),clave='mtk_resp_'+CLUB;try{if(localStorage.getItem(clave)===hoy)return}catch(e){}
@@ -7744,11 +8073,11 @@ async function respaldoDiario(){
   }
   try{localStorage.setItem(clave,hoy)}catch(e){}
 }
-async function bajarRespaldo(f){const dref=db.collection('clubes').doc(CLUB).collection('datos'),ix=await dref.doc('~resp-indice').get(),r=((ix.exists&&ix.data().dias)||{})[f];if(!r)throw new Error('No existe esa copia');
+async function bajarRespaldo(f){if(FMT>=3)return bajarRespaldo3(f);const dref=db.collection('clubes').doc(CLUB).collection('datos'),ix=await dref.doc('~resp-indice').get(),r=((ix.exists&&ix.data().dias)||{})[f];if(!r)throw new Error('No existe esa copia');
   let d='';for(let i=0;i<(r.n||1);i++){const x=await dref.doc('~resp.'+f+'.'+i).get();if(!x.exists)throw new Error('La copia está incompleta');d+=x.data().d||''}return await descomprimir(d,r.gz)}
 async function panelRespaldos(el){
   const caja=$('#respAuto',el);if(!caja)return;
-  try{const ix=await db.collection('clubes').doc(CLUB).collection('datos').doc('~resp-indice').get();const dias=(ix.exists&&ix.data().dias)||{},fs=Object.keys(dias).sort().reverse();
+  try{let dias;if(FMT>=3){const L=await listarRespaldos3();dias={};Object.entries(L).forEach(([f,x])=>dias[f]={bytes:x.bytes})}else{const ix=await db.collection('clubes').doc(CLUB).collection('datos').doc('~resp-indice').get();dias=(ix.exists&&ix.data().dias)||{}}const fs=Object.keys(dias).sort().reverse();
     caja.innerHTML=fs.length?`<div class="lista">${fs.map(f=>`<div class="fila"><div style="flex:1"><b>${fFecha(f)}</b><div class="sub" style="font-size:12.5px">${Math.max(1,Math.round(dias[f].bytes/1024))} KB</div></div><button class="btn chico" data-rbaj="${f}">Descargar</button>${esAdmin()?`<button class="btn chico peligro" data-rres="${f}">Volver a este día</button>`:''}</div>`).join('')}</div>`:'<div class="sub" style="font-size:13.5px">Todavía no hay copias. La primera se hace sola hoy.</div>';
     $$('[data-rbaj]',caja).forEach(b=>b.onclick=async()=>{b.disabled=true;try{const t=await bajarRespaldo(b.dataset.rbaj);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='metodika-copia-'+b.dataset.rbaj+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){aviso(errTxt(e))}b.disabled=false});
     $$('[data-rres]',caja).forEach(b=>b.onclick=()=>confirmar('¿Volver al '+fFecha(b.dataset.rres)+'?','Los datos del club quedan como estaban en la copia de ese día, que se hace la primera vez que alguien abre Metodika ese día. Lo que se cargó después queda en la Papelera por si lo necesitás, y los eventos del calendario se conservan.','Volver a ese día',async()=>{try{const d=JSON.parse(await bajarRespaldo(b.dataset.rres));aplicarCopia(d);aviso('Datos restaurados al '+fFecha(b.dataset.rres))}catch(e){aviso(errTxt(e))}}));
@@ -7803,17 +8132,18 @@ async function restaurarModulos(L){if(MODO!=='nube'||!Array.isArray(L)||!L.lengt
   for(const x of L){if(!x||!x.id||!x.d)continue;if(!(MOD_COLS.includes(x.c)||(x.c==='datos'&&/^va_/.test(x.id))))continue;
     try{const r=db.collection(base+x.c).doc(x.id),ex=await r.get();if(ex.exists)continue;await r.set(jsonAFs(x.d));n++}catch(e){console.warn('restaurar modulo',e)}}
   return n}
-function aplicarCopia(d){if(!d||!d.club||!Array.isArray(d.jugadores))throw new Error('La copia no es válida');delete d._modulos;
+function aplicarCopia(d){d=completarCopia3(d);if(!d||!d.club||!Array.isArray(d.jugadores))throw new Error('La copia no es válida');delete d._modulos;
   /* Los eventos del calendario no pasan por la Papelera: se conservan los que no estaban en la copia */
   try{const act=(S&&S.club&&S.club.eventos)||[],ids=new Set((d.club.eventos||[]).map(e=>e.id));const extra=act.filter(e=>e&&!ids.has(e.id));if(extra.length)d.club.eventos=[...(d.club.eventos||[]),...extra]}catch(e){}
   (d.jugadores||[]).forEach(j=>{if(!j.foto&&FOTOS[j.id])j.foto=FOTOS[j.id]});S=d;migrar();migrarTareasBase();S.pizarras.forEach(normalizar);guardar();ir('inicio')}
 /* Tareas de mantenimiento: copia diaria y limpieza de la papelera vieja (solo admin) */
 async function tareasDiarias(){
-  try{await respaldoDiario()}catch(e){console.warn('respaldo',e)}
+  try{if(FMT>=3)await respaldoDiario3();else await respaldoDiario()}catch(e){console.warn('respaldo',e)}
+  if(FMT>=3&&esAdmin())try{const L=await listarRespaldos3(),fs=Object.keys(L).sort().reverse().slice(RESP_DIAS);for(const f of fs){const b=db.batch();L[f].docs.forEach(x=>b.delete(x.ref));await b.commit()}}catch(e){console.warn('copias viejas',e)}
   if(!esAdmin())return;
   try{const lim=Date.now()-PAPEL_DIAS*864e5,viejos=PAPEL.filter(x=>x.t&&x.t<lim);if(!viejos.length)return;
     const ref=db.collection('clubes').doc(CLUB),b=db.batch(),DEL=firebase.firestore.FieldValue.delete(),pay={};let n=0;
-    viejos.slice(0,300).forEach(x=>{if(KS.includes(x.k)){const id=x.k+'@'+x.f;(pay[id]=pay[id]||{borr:{}}).borr[x.id]=DEL}else{b.delete(ref.collection(x.k).doc(x.id));n++}
+    viejos.slice(0,300).forEach(x=>{if(KS.includes(x.bin||x.k)){const id=docDe(x.bin||x.k,x.f);(pay[id]=pay[id]||{borr:{}}).borr[x.id]=DEL}else{b.delete(ref.collection(x.k).doc(x.id));n++}
       if(x.k==='jugadores'&&!S.jugadores.some(j=>j.id===x.id)){b.delete(ref.collection('fotos').doc(x.id));n++}});
     Object.entries(pay).forEach(([id,p])=>b.set(ref.collection('datos').doc(id),p,{merge:true}));await b.commit();
   }catch(e){console.warn('limpieza',e)}}
@@ -7822,7 +8152,7 @@ async function tareasDiarias(){
 function panelEquipoHtml(){
   if(MODO!=='nube')return '';
   const mi=CLUBDOC.miembros||{},info=CLUBDOC.info||{};
-  const filas=Object.keys(mi).sort((a,b)=>(mi[a]==='admin'?0:1)-(mi[b]==='admin'?0:1)).map(u=>{const i=info[u]||{};return `<div class="fila"><div class="av">${esc(((i.nombre||i.email||'?')[0]||'?').toUpperCase())}</div><div style="min-width:0;flex:1"><b>${esc(i.nombre||'Sin nombre')}${u===USR.uid?' (vos)':''}</b><div class="sub" style="font-size:12.5px;overflow-wrap:anywhere">${esc(i.email||'')}</div></div><span class="chip ${mi[u]==='admin'?'ama':''}">${mi[u]==='admin'?'Administra · Coordinación':esc(ROLES[((S.club.equipo||{})[u]||{}).rol]||ROLES.dt)}</span>${mi[u]!=='admin'?`<span class="sub" style="font-size:12px">${esc((((S.club.equipo||{})[u]||{}).cats||[]).map(catNombre).filter(Boolean).join(', ')||'Todas las categorías')}</span>`:''}${esAdmin()&&mi[u]!=='admin'?`<button class="btn chico" data-asig="${u}">Rol y categorías</button>`:''}${esAdmin()&&u!==USR.uid?`<button class="btn chico fantasma" data-rol="${u}">${mi[u]==='admin'?'Quitar admin':'Hacer admin'}</button><button class="btn chico peligro" data-quitar="${u}">Quitar</button>`:''}</div>`}).join('');
+  const filas=Object.keys(mi).sort((a,b)=>(mi[a]==='admin'?0:1)-(mi[b]==='admin'?0:1)).map(u=>{const i=info[u]||{};return `<div class="fila"><div class="av">${esc(((i.nombre||i.email||'?')[0]||'?').toUpperCase())}</div><div style="min-width:0;flex:1"><b>${esc(i.nombre||'Sin nombre')}${u===USR.uid?' (vos)':''}</b><div class="sub" style="font-size:12.5px;overflow-wrap:anywhere">${esc(i.email||'')}</div></div><span class="chip ${mi[u]==='admin'?'ama':''}">${esc(ROL_NOM[mi[u]]||mi[u])}${u===CLUBDOC.creador?' · creó el club':''}</span>${(()=>{const a=(CLUBDOC.acceso||{})[u]||{};const cs=mi[u]==='admin'||(a.cats||[]).includes('*')?'Todas las categorías':((a.cats||[]).map(catNombre).filter(Boolean).join(', ')||'Sin categorías');const sv=SENS.filter(x=>a[x]).map(x=>({salud:'Salud',ciclo:'Ciclo',notas:'Notas'})[x]);return `<span class="sub" style="font-size:12px">${esc(cs)}${sv.length?' · '+esc(sv.join(', ')):''}</span>`})()}${esAdmin()?`<button class="btn chico" data-asig="${u}">Permisos</button>`:''}${esAdmin()&&u!==USR.uid&&u!==CLUBDOC.creador?`<button class="btn chico peligro" data-quitar="${u}">Quitar</button>`:''}</div>`}).join('');
   const sol=esAdmin()&&SOLIC.length?`<div class="panel" style="border-color:var(--amarillo);border-width:2px;margin-bottom:16px"><h3>Pedidos para unirse (${SOLIC.length})</h3><div class="lista">${SOLIC.map(s=>`<div class="fila"><div style="flex:1;min-width:0"><b>${esc(s.nombre||'Sin nombre')}</b><div class="sub" style="font-size:12.5px;overflow-wrap:anywhere">${esc(s.email||'')}</div></div><button class="btn chico pri" data-aprobar="${s.uid}">Aprobar</button><button class="btn chico" data-rechazar="${s.uid}">Rechazar</button></div>`).join('')}</div></div>`:'';
   const ep=estadoPlan(),lim=limitePersonas(),nP=Object.keys(mi).length;
   const planTxt=ep.tipo==='pago'?`<b>Plan ${esc((PLANES[PLAN.tipo]||PLANES.club).n)}</b>${lim?` · ${nP} de ${lim} personas`:' · personas sin límite'}${PLAN.hasta?` · vence el ${fFecha(PLAN.hasta)}`:''}`:ep.tipo==='prueba'?`<b>Prueba gratis</b> · ${ep.quedan===1?'queda 1 día':'quedan '+ep.quedan+' días'}`:'';
@@ -7836,15 +8166,21 @@ function conectarPanelEquipo(el){
   const ref=db.collection('clubes').doc(CLUB),FV=firebase.firestore.FieldValue;
   const cc=esAdmin()&&$('#copCod',el);if(cc)cc.onclick=()=>{navigator.clipboard.writeText(CLUBDOC.codigo).then(()=>aviso('Código copiado'),()=>aviso('El código es '+CLUBDOC.codigo))};
   {const vp=$('#verPlan2',el);if(vp)vp.onclick=pantallaPlan}
-  $$('[data-aprobar]',el).forEach(b=>b.onclick=async()=>{const u=b.dataset.aprobar,s=SOLIC.find(x=>x.uid===u)||{};const lim=limitePersonas();if(lim&&Object.keys(CLUBDOC.miembros||{}).length>=lim){modal('Llegaste al límite de tu plan',`<p style="margin:0 0 12px">Tu plan <b>${esc((PLANES[PLAN.tipo]||{}).n||'')}</b> permite hasta <b>${lim} personas</b>. Para sumar a ${esc(s.nombre||'esta persona')}, pasá a un plan más grande.</p><div class="modal-pie"><button class="btn" data-cerrar>Cerrar</button><button class="btn pri" id="lim2">Ver planes</button></div>`,{alMontar:m=>{$('#lim2',m).onclick=()=>{cerrarModal();pantallaPlan()}}});return}try{await ref.update({['miembros.'+u]:'staff',['info.'+u]:{nombre:s.nombre||'',email:s.email||''}});await ref.collection('solicitudes').doc(u).delete();aviso((s.nombre||'La persona')+' ya forma parte del club')}catch(x){aviso(errTxt(x))}});
+  $$('[data-aprobar]',el).forEach(b=>b.onclick=async()=>{const u=b.dataset.aprobar,s=SOLIC.find(x=>x.uid===u)||{};const lim=limitePersonas();if(lim&&Object.keys(CLUBDOC.miembros||{}).length>=lim){modal('Llegaste al límite de tu plan',`<p style="margin:0 0 12px">Tu plan <b>${esc((PLANES[PLAN.tipo]||{}).n||'')}</b> permite hasta <b>${lim} personas</b>. Para sumar a ${esc(s.nombre||'esta persona')}, pasá a un plan más grande.</p><div class="modal-pie"><button class="btn" data-cerrar>Cerrar</button><button class="btn pri" id="lim2">Ver planes</button></div>`,{alMontar:m=>{$('#lim2',m).onclick=()=>{cerrarModal();pantallaPlan()}}});return}try{await ref.update({['miembros.'+u]:'staff',['info.'+u]:{nombre:s.nombre||'',email:s.email||''},['acceso.'+u]:{cats:[]}});await ref.collection('solicitudes').doc(u).delete();aviso((s.nombre||'La persona')+' ya forma parte del club. Elegí sus categorías y permisos.');setTimeout(()=>{const b=$(`[data-asig="${u}"]`);if(b)b.click()},600)}catch(x){aviso(errTxt(x))}});
   $$('[data-rechazar]',el).forEach(b=>b.onclick=async()=>{try{await ref.collection('solicitudes').doc(b.dataset.rechazar).delete();aviso('Pedido rechazado')}catch(x){aviso(errTxt(x))}});
-  $$('[data-quitar]',el).forEach(b=>b.onclick=()=>{const u=b.dataset.quitar,n=((CLUBDOC.info||{})[u]||{}).nombre||'esta persona';confirmar('¿Quitar a '+n+'?','Deja de ver los datos del club. Podés volver a aprobarla si pide unirse otra vez.','Quitar',async()=>{try{await ref.update({['miembros.'+u]:FV.delete(),['info.'+u]:FV.delete()});aviso('Listo')}catch(x){aviso(errTxt(x))}})});
+  $$('[data-quitar]',el).forEach(b=>b.onclick=()=>{const u=b.dataset.quitar,n=((CLUBDOC.info||{})[u]||{}).nombre||'esta persona';confirmar('¿Quitar a '+n+'?','Deja de ver los datos del club. Podés volver a aprobarla si pide unirse otra vez.','Quitar',async()=>{try{await ref.update({['miembros.'+u]:FV.delete(),['info.'+u]:FV.delete(),['acceso.'+u]:FV.delete()});aviso('Listo: ya no puede ver ni cambiar nada del club')}catch(x){aviso(errTxt(x))}})});
   $$('[data-rol]',el).forEach(b=>b.onclick=async()=>{const u=b.dataset.rol;try{await ref.update({['miembros.'+u]:CLUBDOC.miembros[u]==='admin'?'staff':'admin'})}catch(x){aviso(errTxt(x))}});
-  $$('[data-asig]',el).forEach(b=>b.onclick=()=>{const u=b.dataset.asig,i=(CLUBDOC.info||{})[u]||{},e=(S.club.equipo||{})[u]||{rol:'dt',cats:[]};
-    modal('Rol de '+(i.nombre||'esta persona'),`<form class="form" id="fAs"><label class="campo ancho">Rol<select id="asR">${opts([['coord',ROLES.coord+' (ve todo el club)'],['dt',ROLES.dt],['pf',ROLES.pf]],e.rol||'dt')}</select></label>
-      <div class="campo ancho" id="asCW">Categorías que ve<div class="chips" style="margin-top:6px">${cats().map(c=>`<label class="chip" style="cursor:pointer"><input type="checkbox" value="${c.id}" ${(e.cats||[]).includes(c.id)?'checked':''}> ${esc(c.nombre)}</label>`).join('')}</div><span class="sub" style="font-size:12.5px;margin-top:6px">Si no marcás ninguna, ve todas.</span></div></form>
-      <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn pri" id="asOk">Guardar</button></div>`,{alMontar:m=>{const sync=()=>{$('#asCW',m).hidden=$('#asR',m).value==='coord'};$('#asR',m).onchange=sync;sync();
-      $('#asOk',m).onclick=()=>{S.club.equipo={...(S.club.equipo||{}),[u]:{rol:$('#asR',m).value,cats:$$('#asCW input:checked',m).map(x=>x.value)}};guardar();cerrarModal();aviso('Guardado');pintar()}}})});
+  $$('[data-asig]',el).forEach(b=>b.onclick=()=>{const u=b.dataset.asig,i=(CLUBDOC.info||{})[u]||{},rol=(CLUBDOC.miembros||{})[u]||'staff',a=(CLUBDOC.acceso||{})[u]||{},e=(S.club.equipo||{})[u]||{rol:'dt'},creadora=u===CLUBDOC.creador;
+    const todas=rol==='admin'||(a.cats||[]).includes('*');
+    modal('Permisos de '+(i.nombre||'esta persona'),`<form class="form" id="fAs">
+      <label class="campo ancho">Rol en el club<select id="asR" ${creadora?'disabled':''}>${opts([['admin',ROL_NOM.admin+' (todo el club)'],['staff',ROL_NOM.staff+' (sus categorías)'],['lectura',ROL_NOM.lectura+' (ve, no cambia)']],rol)}</select>${creadora?'<span class="sub" style="font-size:12.5px">Creó el club: siempre es Administración.</span>':''}</label>
+      <div class="campo ancho" id="asCW">Categorías<div class="chips" style="margin-top:6px"><label class="chip" style="cursor:pointer"><input type="checkbox" id="asTodas" ${todas?'checked':''}> Todas</label>${cats().map(c=>`<label class="chip" style="cursor:pointer"><input type="checkbox" data-ac value="${c.id}" ${(a.cats||[]).includes(c.id)?'checked':''}> ${esc(c.nombre)}</label>`).join('')}</div></div>
+      <div class="campo ancho">Datos sensibles<div class="chips" style="margin-top:6px">${SENS.map(x=>`<label class="chip" style="cursor:pointer"><input type="checkbox" data-as="${x}" ${a[x]?'checked':''}> ${SENS_NOM[x]}</label>`).join('')}</div><span class="sub" style="font-size:12.5px;margin-top:6px">No vienen con ningún rol: se dan persona por persona, también a la administración. Solo se ven en las categorías asignadas.</span></div>
+      <label class="campo ancho">Perfil de trabajo (solo ordena las pantallas, no da permisos)<select id="asP">${opts([['coord',ROLES.coord],['dt',ROLES.dt],['pf',ROLES.pf]],e.rol||'dt')}</select></label></form>
+      <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn pri" id="asOk">Guardar</button></div>`,{alMontar:m=>{
+      const sync=()=>{const ad=$('#asR',m).value==='admin',t=$('#asTodas',m);if(ad)t.checked=true;t.disabled=ad;$$('[data-ac]',m).forEach(c=>c.disabled=ad||t.checked)};$('#asR',m).onchange=sync;$('#asTodas',m).onchange=sync;sync();
+      $('#asOk',m).onclick=async()=>{const r=creadora?'admin':$('#asR',m).value,acc={cats:$('#asTodas',m).checked?['*']:$$('[data-ac]:checked',m).map(x=>x.value)};$$('[data-as]',m).forEach(c=>acc[c.dataset.as]=c.checked);
+        try{await ref.update({['miembros.'+u]:r,['acceso.'+u]:acc});S.club.equipo={...(S.club.equipo||{}),[u]:{rol:$('#asP',m).value,cats:acc.cats.includes('*')?[]:acc.cats}};if(rolPerm()==='admin')guardar();cerrarModal();aviso('Permisos guardados')}catch(x){aviso(errTxt(x))}}}})});
   $('#cerrarSes',el).onclick=()=>salirSeguro();
   $('#cambiarPass',el).onclick=async()=>{try{await auth.sendPasswordResetEmail(USR.email);aviso('Te mandamos un mail a '+USR.email+' para cambiar la contraseña.')}catch(x){aviso(errTxt(x))}};
   const sc=$('#salirClub',el);if(sc)sc.onclick=()=>confirmar('¿Salir del club?','Vas a dejar de ver sus datos. Para volver tenés que pedir unirte otra vez. Antes de salir se guarda en la nube lo que falte, y después se borra de esta compu lo guardado de este club (también Videoanálisis y Análisis de rival).','Salir del club',()=>salirDelClubSeguro(ref,FV));
@@ -7860,66 +8196,13 @@ function alEntrar(u){
   }).catch(e=>{if(e&&(e.code==='unavailable'||/offline/i.test(e.message||'')))pantallaCompleta(marcaGrande()+'<p class="acc-err">No hay conexión a internet. Conectate y tocá Reintentar.</p><button class="btn" onclick="location.reload()">Reintentar</button>');else pantallaAcceso(errTxt(e))});
 }
 
-/* ===================== S17_VUELTA · volver del formato 3 al anterior sin perder nada ===================== */
-const V3_SENS={salud:['lesiones','estado'],ciclo:['ciclo'],notas:['obs','informe']},V3_SENS_T=Object.values(V3_SENS).flat();
-function v3Vacio(f,x){return x===undefined||x===null||x===''||(Array.isArray(x)&&!x.length)||(f==='estado'&&x&&x.k==='disp'&&!x.vuelta)}
-async function v3Huella(X){const r={};const H=async t=>{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(d)].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')};
-  const canon=v=>{if(Array.isArray(v))return '['+v.map(canon).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}';return JSON.stringify(v===undefined?null:v)};
-  for(const k of KS){let m={};if(k==='club'||k==='asistencia')m=X[k]||{};else (X[k]||[]).forEach(x=>{if(x&&x.id){const y={...x};delete y.foto;delete y.disp;if(k==='jugadores')V3_SENS_T.forEach(f=>{if(v3Vacio(f,y[f]))delete y[f]});m[x.id]=y}});
-    const ids=Object.keys(m).sort();r[k]={n:ids.length,h:await H(ids.map(i=>i+'='+canon(m[i])).join('\n'))}}
-  r.contenidos={n:X.contenidos.length,h:await H(canon(X.contenidos))};
-  return r}
-/* arma los datos a partir de documentos (formato 3 si nuevos=true; formato 2 si no) */
-function v3Armar(docs,nuevos){const X={club:{},asistencia:{},contenidos:[]},ord={},sens={},borr=[];KS.forEach(k=>{if(k!=='club'&&k!=='asistencia'){X[k]=[];ord[k]={}}});
-  docs.forEach(d=>{const id=d.id,m=/^(.+)@(\d+)$/.exec(id);if(!m)return;const bin=m[1].replace(/\.3$/,''),es3=bin!==m[1]||bin.includes('#');if(es3!==nuevos)return;
-    const base=bin.split('#')[0],data=d.data()||{};if(!nuevos&&!/^[a-z]+$/.test(base))return;
-    Object.entries(data.items||{}).forEach(([i,v])=>{let o;try{o=JSON.parse(v)}catch(e){return}
-      if(base==='club')X.club[i]=o;else if(base==='asistencia')X.asistencia[i]=o;else if(V3_SENS[base])sens[i]={...(sens[i]||{}),...o};else if(X[base]){X[base].push(o);if(data.ord&&data.ord[i]!=null)ord[base][i]=data.ord[i]}});
-    Object.entries(data.borr||{}).forEach(([i,b])=>{if(b&&b.v&&!V3_SENS[base])borr.push({k:base,id:i,b})})});
-  Object.keys(ord).forEach(k=>X[k].sort((a,b)=>(ord[k][a.id]??1e15)-(ord[k][b.id]??1e15)));
-  X.jugadores.forEach(j=>{delete j.disp;Object.assign(j,sens[j.id]||{})});
-  const idContenidos=nuevos?'contenidos.3':'contenidos';
-  const c=docs.find(d=>d.id===idContenidos);
-  if(!c)throw new Error('No se encontró '+idContenidos+' para verificar la recuperación.');
-  X.contenidos=JSON.parse(c.data().v);
-  if(!Array.isArray(X.contenidos))throw new Error('Formato de contenidos no válido.');
-  return {X,borr}}
-async function revisarVuelta3(ref){
-  let v=null;try{v=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()}catch(e){}
-  if(!v||+v.fmt!==2)return;
-  let f3=null;try{f3=await ref.collection('datos').doc('formato.3').get({source:'server'})}catch(e){return}
-  if(!f3||!f3.exists)return;
-  PANTALLA_FIJA=true;
-  if(!esAdmin()){pantallaCompleta(`${marcaGrande()}<div class="acc-caja" style="text-align:center"><h1>Metodika volvió a la versión anterior</h1><p class="sub">La administración del club tiene que abrir Metodika una vez para recuperar los datos. Después vas a poder entrar como siempre.</p><button class="btn pri" onclick="location.reload()" style="margin-top:12px">Reintentar</button></div>`);return}
-  pantallaCompleta(`${marcaGrande()}<p class="sub">Volviendo a la versión anterior y recuperando todos los datos… No cierres Metodika.</p>`);
-  try{
-    const dref=ref.collection('datos'),ts=firebase.firestore.FieldValue.serverTimestamp(),uidU=USR.uid;
-    const q=await dref.get({source:'server'});const {X,borr}=v3Armar(q.docs,true);const antes=await v3Huella(X);
-    /* escribir el formato anterior con el mismo código que usa la app */
-    const Sant=S;S={...clubVacio(),...X,partidos:Sant.partidos||[],pizarras:Sant.pizarras||[]};PAPEL=[];resetSync();const pay=armarEscrituras(true);S=Sant;
-    borr.forEach(x=>{const id=x.k+'@0';(pay[id]=pay[id]||{items:{},ord:{},borr:{}});pay[id].borr=pay[id].borr||{};pay[id].borr[x.id]=x.b});
-    const ops=[];const nuevos=new Set(Object.keys(pay));
-    Object.entries(pay).forEach(([id,p])=>ops.push(b=>b.set(dref.doc(id),{items:p.items||{},ord:p.ord||{},borr:p.borr||{},t:ts,por:uidU})));
-    q.docs.forEach(d=>{if(/^[a-z]+@\d+$/.test(d.id)&&!nuevos.has(d.id))ops.push(b=>b.delete(d.ref))});
-    ops.push(b=>b.set(dref.doc('contenidos'),{v:JSON.stringify(X.contenidos||[]),t:ts,por:uidU}));
-    for(let i=0;i<ops.length;i+=300){const b=db.batch();ops.slice(i,i+300).forEach(f=>f(b));await b.commit()}
-    /* verificar: se vuelve a leer el formato anterior y se compara */
-    const q2=await dref.get({source:'server'});const desp=await v3Huella(v3Armar(q2.docs,false).X);
-    const secciones=Object.keys(antes);
-    const mal=secciones.filter(k=>antes[k].n!==desp[k].n||antes[k].h!==desp[k].h);
-    if(mal.length)throw new Error('La verificación no coincide en: '+mal.join(', '));
-    await dref.doc('formato').set({v:2,t:ts,por:uidU,vuelta:true},{merge:true});
-    await dref.doc('formato.3').delete();
-    pantallaCompleta(`${marcaGrande()}<div class="acc-caja" style="text-align:center"><h1>Listo</h1><p>Se recuperaron todos los datos (${secciones.length} secciones verificadas), incluido lo cargado después de la actualización.</p><button class="btn pri" onclick="location.reload()">Entrar</button></div>`)}
-  catch(e){console.warn(e);pantallaCompleta(`${marcaGrande()}<div class="acc-caja"><h1>No se pudo terminar</h1><p>${esc(errTxt(e))}</p><p class="sub">Los datos del formato nuevo siguen intactos. Tocá Reintentar.</p><button class="btn pri" onclick="location.reload()">Reintentar</button></div>`)}}
-
 /* ===================== S17_ACTUALIZACION · actualizar sin perder trabajo =====================
    version.json (en el mismo sitio) dice cuál es la versión vigente:
    {"ver":"…","fmt":3,"min":"…","bloqueo":false,"msg":"…"}
    - Versión distinta pero compatible: aviso "Hay una versión nueva" y recarga cuando la persona quiera.
    - Versión vieja (menor que min, otro formato de datos, o bloqueo para mantenimiento):
      se espera a que termine de editar, se sube lo pendiente, se guarda un rescate en el dispositivo y se recarga. */
-const APP_VER='2026.11.28-v25',APP_FMT=2;
+const APP_VER='2026.11.28-v3',APP_FMT=3;
 let ACT_BLOQ=false,ACT_AVISO=false;
 function claveRescate(){return 'mtk_rescate_'+(typeof CLUB!=='undefined'&&CLUB?CLUB:'local')}
 function rescateReciente(){try{const r=JSON.parse(localStorage.getItem(claveRescate())||'null');return !!(r&&r.d&&r.club===CLUB&&(!USR||!r.uid||r.uid===USR.uid)&&Date.now()-(r.t||0)<864e5)}catch(e){return false}}
@@ -7968,6 +8251,7 @@ if(typeof window!=='undefined'){setTimeout(revisarVersion,4000);setInterval(revi
 function iniciarNube(){
   firebase.initializeApp(FB_CONFIG);auth=firebase.auth();db=firebase.firestore();
   const qs=new URLSearchParams(location.search),conf=qs.get('conf'),pc=qs.get('partido');if(conf&&/^[a-z0-9]{10,40}$/.test(conf)){paginaConfirmar(conf);return}
+  {const cj=qs.get('confj');if(cj&&/^[a-z0-9]{10,40}$/.test(cj)){paginaConfirmarJ(cj);return}}
   if(pc&&/^[a-z0-9]{10,40}$/.test(pc)){paginaPartido(pc);return}
   {const rp=qs.get('rpe');if(rp&&/^[a-z0-9]{10,40}$/.test(rp)){paginaRPE(rp);return}}
   {const jg=qs.get('jugadora');if(jg&&/^[a-z0-9]{10,40}$/.test(jg)){paginaJugadora(jg);return}}
@@ -8481,12 +8765,13 @@ function tomarAsistencia(el,k){
   if(reg.link&&typeof MODO!=='undefined'&&MODO==='nube')cargarRespuestas(el,k,reg,lista,save);
 }
 /* ---------- Confirmación de asistencia por link (sin cuenta) ---------- */
+function venceEn(fechaIso,dias,max){const base=Math.max(fechaIso?deIso(fechaIso).getTime():Date.now(),Date.now()),lim=Date.now()+(max-1)*864e5;return firebase.firestore.Timestamp.fromMillis(Math.min(base+dias*864e5,lim))}
 function urlConf(t){return location.origin+location.pathname+'?'+mtkQS()+'conf='+t}
 function nombreCorto(j){return (j.nombre||'').trim().split(/\s+/)[0]+' '+((j.apellido||'').trim()[0]||'')+'.'}
 async function linkConfirmacion(k,act,tp,lista,reg,save){
   if(typeof MODO==='undefined'||MODO!=='nube'){aviso('El link funciona cuando entrás con tu cuenta (no en el club de ejemplo).');return}
   const tit=(tp==='s'?'Entrenamiento':'Partido')+' · '+(tp==='s'?act.titulo:'vs '+act.rival);
-  const datos={clubId:CLUB,club:S.club.nombre||'',categoria:CATN()||'',rama:RAMA()||'F',titulo:tit,fecha:act.fecha,hora:act.hora||'',lugar:act.lugar||act.condicion||'',
+  const datos={clubId:CLUB,cat:catDeItem(tp==='s'?'sesiones':'partidos',act),vence:venceEn(act.fecha,7,60),grupo:false,club:S.club.nombre||'',categoria:CATN()||'',rama:RAMA()||'F',titulo:tit,fecha:act.fecha,hora:act.hora||'',lugar:act.lugar||act.condicion||'',
     ids:lista.map(j=>j.id),jugadores:lista.map(j=>({id:j.id,n:nombreCorto(j),d:j.dorsal||''})),abierto:true,creado:new Date().toISOString(),creadoPor:USR.uid};
   try{
     if(!reg.link){const t=Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');await db.collection('confirmaciones').doc(t).set(datos);reg.link=t;save()}
@@ -8498,13 +8783,19 @@ async function linkConfirmacion(k,act,tp,lista,reg,save){
     <div style="display:flex;gap:8px;margin-bottom:12px"><input type="text" id="cfUrl" value="${esc(url)}" readonly style="flex:1"><button class="btn" id="cfCop">Copiar</button></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Enviar por WhatsApp</a><a class="btn" href="mailto:?subject=${encodeURIComponent('Confirmá asistencia · '+diaTxt)}&body=${encodeURIComponent(msg)}">Enviar por mail</a></div>
     <p class="sub" style="font-size:12.5px;margin:14px 0 0">Las respuestas aparecen al lado de cada nombre en esta pantalla.</p>
-    <div class="modal-pie"><button class="btn fantasma" id="cfCerrar">Cerrar el link (no aceptar más respuestas)</button><button class="btn pri" data-cerrar>Listo</button></div>`,{alMontar:m=>{
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" id="cfInd">👤 Enviar el link personal a cada ${J('sg')}</button><button class="btn peligro" id="cfBorrar">Dejar de compartir</button></div><div class="modal-pie"><button class="btn fantasma" id="cfCerrar">Cerrar el link (no aceptar más respuestas)</button><button class="btn pri" data-cerrar>Listo</button></div>`,{alMontar:m=>{
       $('#cfCop',m).onclick=async()=>{try{await navigator.clipboard.writeText(url);aviso('Link copiado')}catch(e){$('#cfUrl',m).select();document.execCommand('copy');aviso('Link copiado')}};
-      $('#cfCerrar',m).onclick=async()=>{try{await db.collection('confirmaciones').doc(reg.link).update({abierto:false});cerrarModal();aviso('Link cerrado')}catch(e){aviso('No se pudo cerrar')}};
+       $('#cfCerrar',m).onclick=async()=>{try{await db.collection('confirmaciones').doc(reg.link).update({abierto:false});cerrarModal();aviso('Link cerrado')}catch(e){aviso('No se pudo cerrar')}};
+       {const bi=$('#cfInd',m);if(bi)bi.onclick=async()=>{const L=await linksIndividuales(reg,lista,act);if(!L)return;save();cerrarModal();
+         modal('Links individuales',`<p class="sub" style="margin:0 0 12px">Cada link sirve solo para esa ${J('sg')}: nadie más puede responder en su lugar. Recomendado en categorías formativas.</p><p class="sub" style="margin:0 0 10px;font-size:13px">Para confirmar hace falta el link personal: el link del grupo solo muestra la convocatoria.</p><div class="lista" style="max-height:360px;overflow:auto">${lista.map(j=>`<div class="fila"><b style="flex:1">${esc(nombreCorto(j))}</b><button class="btn chico" data-ciw="${j.id}">WhatsApp</button><button class="btn chico" data-cic="${j.id}">Copiar</button></div>`).join('')}</div><div class="modal-pie"><button class="btn pri" data-cerrar>Listo</button></div>`,{alMontar:mm=>{
+           const url=id=>location.origin+location.pathname+'?'+mtkQS()+'confj='+L[id];
+           $$('[data-ciw]',mm).forEach(b=>b.onclick=()=>{const j=lista.find(x=>x.id===b.dataset.ciw);window.open('https://wa.me/?text='+encodeURIComponent('Hola '+(j.nombre||'')+'! Confirmá si venís ('+fFecha(act.fecha)+'). Este link es solo tuyo:\n'+url(j.id)),'_blank')});
+           $$('[data-cic]',mm).forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(url(b.dataset.cic));aviso('Link copiado')}catch(e){aviso(url(b.dataset.cic))}})}})}}
+       {const bd=$('#cfBorrar',m);if(bd)bd.onclick=()=>confirmar('¿Dejar de compartir?','El link deja de abrir para todas y todos. Las respuestas que ya llegaron se conservan en la asistencia.','Dejar de compartir',async()=>{try{const L=reg.ind||{};const b=db.batch();Object.values(L).forEach(k=>b.delete(db.collection('confirmaciones-j').doc(k)));b.update(db.collection('confirmaciones').doc(reg.link),{abierto:false,vence:firebase.firestore.Timestamp.fromMillis(Date.now()-1000)});await b.commit();delete reg.ind;save();cerrarModal();aviso('El link ya no funciona')}catch(e){aviso(errTxt(e))}})}
     }});
 }
 async function cargarRespuestas(el,k,reg,lista,save){
-  let rs=[];try{const q=await db.collection('confirmaciones').doc(reg.link).collection('respuestas').get();rs=q.docs.map(d=>({id:d.id,...d.data()}))}catch(e){console.warn(e);return}
+  let rs=[];try{const q=await db.collection('confirmaciones').doc(reg.link).collection('respuestas').get();const vistos={};q.docs.map(d=>({...d.data(),id:d.data().jid||d.id})).forEach(r=>{if(!vistos[r.id]||String(r.fecha||'')>String(vistos[r.id].fecha||''))vistos[r.id]=r});rs=Object.values(vistos)}catch(e){console.warn(e);return}
   if(ruta!=='asistencia'||param!==k)return;
   const voy=rs.filter(r=>r.r==='voy').length,no=rs.filter(r=>r.r==='no').length,sin=lista.length-voy-no;
   rs.forEach(r=>{const c=$(`[data-cr="${r.id}"]`,el);if(c)c.innerHTML=r.r==='voy'?'<span class="chip ok">✓ Confirmó que va</span>':`<span class="chip mal" title="${esc(r.motivo||'')}">✗ No va${r.motivo?': '+esc(r.motivo.slice(0,40)):''}</span>`});
@@ -8515,7 +8806,16 @@ async function cargarRespuestas(el,k,reg,lista,save){
   const p=$('#cfPasar',el);if(p)p.onclick=()=>{let n=0;rs.forEach(r=>{if(!lista.some(j=>j.id===r.id))return;if(r.r==='voy'){reg.reg[r.id]='P'}else{reg.reg[r.id]='J';if(r.motivo&&!reg.obs[r.id])reg.obs[r.id]=r.motivo}n++});save();pintar();aviso(n+' respuestas cargadas. Revisá y corregí si alguien no vino.')};
 }
 /* Página pública que abren las jugadoras/es (sin cuenta) */
-async function paginaConfirmar(t){
+let CONF_J='';
+async function paginaConfirmarJ(k){try{const x=await db.collection('confirmaciones-j').doc(k).get();if(!x.exists)throw 0;const d=x.data();CONF_J=k;try{localStorage.setItem('conf_'+d.t,d.jid)}catch(e){}return paginaConfirmar(d.t,d.jid)}
+  catch(e){document.body.classList.add('sin-menu');pantallaCompleta(`${marcaGrande()}<div class="acc-caja"><h1>Link no válido</h1><p class="sub">Puede que haya vencido. Pedile a tu cuerpo técnico que te mande el link de nuevo.</p></div>`)}}
+async function linksIndividuales(reg,lista,act){
+  if(!reg.link){aviso('Primero creá el link de confirmación.');return}
+  const L=reg.ind=reg.ind||{};const cat=catDeItem(act&&act.microId!==undefined?'sesiones':'partidos',act),vence=venceEn(act.fecha,7,60);
+  try{const b=db.batch();lista.forEach(j=>{if(!L[j.id])L[j.id]=Array.from(crypto.getRandomValues(new Uint8Array(18)),x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('');
+      b.set(db.collection('confirmaciones-j').doc(L[j.id]),{t:reg.link,jid:j.id,n:nombreCorto(j),clubId:CLUB,cat,vence})});await b.commit()}catch(e){aviso('No se pudieron crear los links: '+errTxt(e));return}
+  return L}
+async function paginaConfirmar(t,soloJ){
   document.body.classList.add('sin-menu');
   pantallaCompleta(`${marcaGrande()}<p class="sub">Cargando…</p>`);
   let d;try{const x=await db.collection('confirmaciones').doc(t).get();if(!x.exists)throw 0;d=x.data()}catch(e){pantallaCompleta(`${marcaGrande()}<div class="acc-caja"><h1>Link no válido</h1><p class="sub">Pedile a tu cuerpo técnico que te mande el link de nuevo.</p></div>`);return}
@@ -8523,6 +8823,8 @@ async function paginaConfirmar(t){
   const pie=`<p class="sub" style="font-size:12px;text-align:center;margin-top:14px">${esc(d.club)}${d.categoria?' · '+esc(d.categoria):''} · Metodika</p>`;
   const cab=`<div class="etq" style="color:var(--bronce)">${esc(fFecha(d.fecha))}${d.hora?' · '+esc(d.hora):''}</div><h1 style="margin:4px 0 2px">${esc(d.titulo)}</h1>`;
   let yo='';try{yo=localStorage.getItem('conf_'+t)||''}catch(e){}
+  /* S17_CONF_IND: con el link del grupo solo se ve la convocatoria; para responder hace falta el link personal */
+  if(!soloJ&&d.grupo!==true){pantallaCompleta(`${marcaGrande()}<div class="acc-caja">${cab}<p class="sub" style="margin-top:10px">Para confirmar si vas, usá el link personal que te mandó tu cuerpo técnico. Así nadie puede responder por vos.</p></div>${pie}`);return}
   const elegir=()=>{
     if(!d.abierto){pantallaCompleta(`${marcaGrande()}<div class="acc-caja">${cab}<p class="sub">El cuerpo técnico ya cerró las confirmaciones.</p></div>${pie}`);return}
     pantallaCompleta(`${marcaGrande()}<div class="acc-caja" style="max-width:460px">${cab}<p class="sub" style="margin:8px 0 14px">Tocá tu nombre:</p>
@@ -8534,15 +8836,16 @@ async function paginaConfirmar(t){
       <div style="display:grid;gap:10px"><button class="btn pri" id="cVoy" style="justify-content:center;font-size:17px;padding:14px">✅ Voy</button><button class="btn" id="cNo" style="justify-content:center;font-size:17px;padding:14px">❌ No puedo ir</button></div>
       <div id="cMot" style="display:none;margin-top:12px"><label class="campo">Motivo (opcional)<textarea id="cMotT" rows="3" maxlength="280" placeholder="Ej.: examen, lesión, viaje…"></textarea></label><button class="btn pri" id="cNoOk" style="width:100%;justify-content:center;margin-top:8px">Enviar</button></div>
       <button class="btn fantasma chico" id="cOtra" style="margin-top:14px">← No soy ${esc(j.n)}</button></div>${pie}`);
-    const enviar=async(r,motivo)=>{try{const o={r,fecha:new Date().toISOString(),nombre:j.n};if(motivo)o.motivo=motivo.slice(0,280);await db.collection('confirmaciones').doc(t).collection('respuestas').doc(j.id).set(o);try{localStorage.setItem('conf_'+t,j.id)}catch(e){}
+    const enviar=async(r,motivo)=>{try{const o={r,jid:j.id,via:CONF_J?'i':'g',fecha:new Date().toISOString(),nombre:String(j.n||'').slice(0,60)};if(motivo)o.motivo=motivo.slice(0,280);await db.collection('confirmaciones').doc(t).collection('respuestas').doc(CONF_J||j.id).set(o);try{localStorage.setItem('conf_'+t,j.id)}catch(e){}
         pantallaCompleta(`${marcaGrande()}<div class="acc-caja" style="text-align:center"><div style="font-size:46px">${r==='voy'?'🙌':'👍'}</div><h1 style="margin:6px 0">¡Gracias, ${esc(j.n.split(' ')[0])}!</h1><p class="sub">${r==='voy'?'Quedó confirmado que vas.':'Le avisamos al cuerpo técnico que no podés ir.'}</p><button class="btn chico" id="cCamb" style="margin-top:12px">Cambiar mi respuesta</button></div>${pie}`);
         $('#cCamb').onclick=()=>responder(j);
       }catch(e){console.warn(e);aviso('No se pudo enviar. Probá de nuevo.')}};
     $('#cVoy').onclick=()=>enviar('voy');
     $('#cNo').onclick=()=>{$('#cMot').style.display='block';$('#cMotT').focus()};
     $('#cNoOk').onclick=()=>enviar('no',$('#cMotT').value.trim());
-    $('#cOtra').onclick=elegir;
+    {const o=$('#cOtra');if(soloJ)o.remove();else o.onclick=elegir}
   };
+  if(soloJ){const j0=(d.jugadores||[]).find(x=>x.id===soloJ);if(j0){responder(j0);return}}
   elegir();
 }
 
@@ -8551,7 +8854,7 @@ async function paginaConfirmar(t){
    Lo administra la dueña de Metodika desde esta misma vista. */
 const DUENIAS=['dtmariaboloquy@gmail.com','metodikaoficial26@gmail.com','mariaboloquy9@gmail.com'];
 const CONTACTO_MAIL='metodikaoficial26@gmail.com',CONTACTO_IG='https://instagram.com/metodikaoficial';
-const esDuenia=()=>MODO==='nube'&&USR&&DUENIAS.includes(String(USR.email||'').toLowerCase());
+const DUENIAS_UID=['jFSScW29yPeKI4kS6BDwPIjgK2q2','goswyQu7pUPQEffeSu3ADhmUJFg1','jEhQYTIrrveeBSOYtfDDIpbDniz1'];const esDuenia=()=>MODO==='nube'&&!!USR&&DUENIAS_UID.includes(USR.uid);
 let LECT={cargado:false,items:[],pago:false,error:''};
 const CHUNK_L=700*1024;
 const b64aBytes=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
@@ -8911,7 +9214,7 @@ VISTAS.ajustes=el=>{
   const c=S.club;let esc0=c.escudo;
   const tema=temaActual();
   const nube=MODO==='nube';
-  el.innerHTML=cabecera('Configuración','Ajustes','')+panelAppHtml()+`<div class="panel panel-tour"><div style="flex:1"><h3 style="margin:0 0 4px">Recorrido por Metodika</h3><p class="tenue" style="margin:0">Un paseo de 1 minuto que muestra dónde está cada cosa.</p></div><button class="btn" id="tourAj">▶ Ver tutorial</button></div>`+(nube&&esDuenia()?panelSugerenciasHtml():'')+(nube?panelEquipoHtml():'')+(nube&&esAdmin()?panelRolesHtml():'')+(nube&&esAdmin()?panelPapeleraHtml():'')+
+  el.innerHTML=cabecera('Configuración','Ajustes','')+panelAppHtml()+`<div class="panel panel-tour"><div style="flex:1"><h3 style="margin:0 0 4px">Recorrido por Metodika</h3><p class="tenue" style="margin:0">Un paseo de 1 minuto que muestra dónde está cada cosa.</p></div><button class="btn" id="tourAj">▶ Ver tutorial</button></div>`+(nube&&esDuenia()?panelSugerenciasHtml():'')+(nube?panelEquipoHtml():'')+(nube&&esAdmin()?panelRolesHtml():'')+(nube?panelLinksHtml():'')+(nube&&esAdmin()?panelPapeleraHtml():'')+
   `<div class="grilla g2" style="align-items:start"><div class="panel"><h3>Datos del club</h3><form class="form" id="fC" style="margin-top:6px">
     <div class="ancho" style="display:flex;gap:14px;align-items:center"><div class="esc-prev" id="prevEsc">${c.escudo?`<img src="${c.escudo}" alt="">`:'?'}</div>${c.escudo?'<button type="button" class="btn chico" id="escAj">✂ Ajustar o quitar fondo</button>':''}<label class="btn chico" for="escF">${c.escudo?'Cambiar escudo':'Subir escudo'}</label><input type="file" id="escF" accept="image/*" hidden></div>
     <label class="campo ancho">Nombre del club<input type="text" id="cn" name="nombre" value="${esc(c.nombre)}"></label>
