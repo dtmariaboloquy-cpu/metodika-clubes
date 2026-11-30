@@ -1519,7 +1519,7 @@ const DIM_EVAL=[['tecnica','Técnica'],['tactica','Táctica'],['conPelota','Con 
 let S=null;
 /* versión de los módulos: cambia en cada actualización para que el navegador no muestre una copia vieja */
 const MOD_V='2026-11-16a';
-function guardar(){try{asignarCatsNuevos()}catch(e){}if(typeof MODO!=='undefined'){if(MODO==='nube'){programarSync();return}if(MODO==='demo')return}try{localStorage.setItem(CLAVE,JSON.stringify(S))}catch(e){}}
+function guardar(){try{asignarCatsNuevos()}catch(e){}if(typeof MODO!=='undefined'){if(MODO==='nube'){programarSync();try{if(navigator.onLine===false){clearTimeout(window.__rescOff);window.__rescOff=setTimeout(()=>{if(typeof guardarRescate==='function')guardarRescate()},800)}}catch(e){}return}if(MODO==='demo')return}try{localStorage.setItem(CLAVE,JSON.stringify(S))}catch(e){}}
 function cargar(){try{const t=localStorage.getItem(CLAVE);if(t)return JSON.parse(t)}catch(e){}return null}
 
 /* Palabras según la rama del club */
@@ -7387,6 +7387,7 @@ async function limpiarDatosClubLocales(club,cerrandoSesion){
     else if(cerrandoSesion&&/^vac_/.test(k)&&!/^vac_local_/.test(k))borrar.push(k);
     else if(/^scout_/.test(k)&&!fijos.test(k)&&nube&&nube.has(k.slice(6)))borrar.push(k);
     else if(cerrandoSesion&&k==='metodika_pz_pendiente')borrar.push(k);
+    else if((club&&k==='mtk_rescate_'+club)||(cerrandoSesion&&/^mtk_rescate_/.test(k)))borrar.push(k);
     if(k==='scout_last')ultimo=localStorage.getItem(k)}}catch(e){}
   if(ultimo&&borrar.includes('scout_'+ultimo))borrar.push('scout_last');
   borrar.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});return borrar.length}
@@ -7537,11 +7538,12 @@ function abrirClub(clubId,recienCreado){
   const ref=db.collection('clubes').doc(clubId);
   let listos={club:false,datos:false,partidos:false,pizarras:false,fotos:false};
   if(!recienCreado)S={version:1,demo:false,contenidos:[...CONT_BASE],club:{nombre:'',categoria:'',temporada:String(HOY.getFullYear()),rama:'F',escudo:'',duracionTiempo:45},jugadores:[],tareas:[],pizarras:[],microciclos:[],sesiones:[],partidos:[],asistencia:{},evaluaciones:[]};
-  const listo=k=>{if(listos[k])return;listos[k]=true;if(Object.values(listos).every(Boolean)){document.body.classList.remove('sin-menu');migrarNube();{const h=(location.hash||'').replace('#','');if(VISTAS[h])ruta=h}iniciarHist();cargarPlan().then(()=>{pintar();setTimeout(revisarEspacioDuenia,5000);estadoNube(navigator.onLine===false?'offline':'guardado');setTimeout(tareasDiarias,15000)})}};
+  const listo=k=>{if(listos[k])return;listos[k]=true;if(Object.values(listos).every(Boolean)){document.body.classList.remove('sin-menu');migrarNube();{const h=(location.hash||'').replace('#','');if(VISTAS[h])ruta=h}iniciarHist();cargarPlan().then(()=>{if(PANTALLA_FIJA)return;pintar();setTimeout(revisarEspacioDuenia,5000);estadoNube(navigator.onLine===false?'offline':'guardado');setTimeout(tareasDiarias,15000)})}};
   subs.push(ref.onSnapshot(d=>{
     if(!d.exists){cortarSubs();pantallaClub('El club ya no existe.');return}
     CLUBDOC=d.data();
     if(!CLUBDOC.miembros||!CLUBDOC.miembros[USR.uid]){if(d.metadata&&d.metadata.fromCache)return;cortarSubs();db.collection('usuarios').doc(USR.uid).set({clubId:firebase.firestore.FieldValue.delete()},{merge:true});pantallaClub('Ya no formás parte de ese club.');return}
+    if(!VUELTA_REV){VUELTA_REV=true;revisarVuelta3(ref)}
     if(esAdmin()&&!subs.solic){subs.solic=true;subs.push(ref.collection('solicitudes').onSnapshot(qs=>{SOLIC=qs.docs.map(x=>({uid:x.id,...x.data()}));pintarMenu();if(ruta==='ajustes'&&!$('#capaModal').innerHTML)pintar()},()=>{}))}
     if(listos.club)repintarRemoto();listo('club');
   },e=>{cortarSubs();if(e&&e.code==='permission-denied'){db.collection('usuarios').doc(USR.uid).set({clubId:firebase.firestore.FieldValue.delete()},{merge:true}).catch(()=>{});pantallaClub('Ya no formás parte de ese club.')}else pantallaClub(errTxt(e))}));
@@ -7631,7 +7633,8 @@ function fusionarViejo(ref,k){
   return cambio}
 function migrarNube(){S.jugadores.forEach(j=>j.foto=FOTOS[j.id]||j.foto||'');if(!S.contenidos||!S.contenidos.length)S.contenidos=[...CONT_BASE];S.pizarras.forEach(normalizar);if(CLUBDOC&&CLUBDOC.nombre&&!S.club.nombre)S.club.nombre=CLUBDOC.nombre;if(migrarTareasBase())guardar()}
 function valorDoc(k){let v=S[k];if(k==='jugadores')v=v.map(j=>({...j,foto:''}));return JSON.stringify(v??null)}
-function repintarRemoto(){if($('#capaModal').innerHTML||(ruta==='pizarra')||(ruta==='partido'&&tabPartido==='vivo'&&pend)){pintarPend=true;return}pintar()}
+let PANTALLA_FIJA=false,VUELTA_REV=false;
+function repintarRemoto(){if(PANTALLA_FIJA)return;if($('#capaModal').innerHTML||(ruta==='pizarra')||(ruta==='partido'&&tabPartido==='vivo'&&pend)){pintarPend=true;return}pintar()}
 function programarSync(){estadoNube('guardando');clearTimeout(tSync);tSync=setTimeout(sincronizar,700)}
 const TXE=new TextEncoder(),bytes=t=>TXE.encode(t).length;
 /* Arma lo que hay que escribir en los fragmentos: solo lo que cambió */
@@ -7856,6 +7859,112 @@ function alEntrar(u){
     if(PERFIL.clubId)abrirClub(PERFIL.clubId);else if(PERFIL.pendiente)pantallaEspera();else pantallaClub();
   }).catch(e=>{if(e&&(e.code==='unavailable'||/offline/i.test(e.message||'')))pantallaCompleta(marcaGrande()+'<p class="acc-err">No hay conexión a internet. Conectate y tocá Reintentar.</p><button class="btn" onclick="location.reload()">Reintentar</button>');else pantallaAcceso(errTxt(e))});
 }
+
+/* ===================== S17_VUELTA · volver del formato 3 al anterior sin perder nada ===================== */
+const V3_SENS={salud:['lesiones','estado'],ciclo:['ciclo'],notas:['obs','informe']},V3_SENS_T=Object.values(V3_SENS).flat();
+function v3Vacio(f,x){return x===undefined||x===null||x===''||(Array.isArray(x)&&!x.length)||(f==='estado'&&x&&x.k==='disp'&&!x.vuelta)}
+async function v3Huella(X){const r={};const H=async t=>{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(d)].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')};
+  const canon=v=>{if(Array.isArray(v))return '['+v.map(canon).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}';return JSON.stringify(v===undefined?null:v)};
+  for(const k of KS){let m={};if(k==='club'||k==='asistencia')m=X[k]||{};else (X[k]||[]).forEach(x=>{if(x&&x.id){const y={...x};delete y.foto;delete y.disp;if(k==='jugadores')V3_SENS_T.forEach(f=>{if(v3Vacio(f,y[f]))delete y[f]});m[x.id]=y}});
+    const ids=Object.keys(m).sort();r[k]={n:ids.length,h:await H(ids.map(i=>i+'='+canon(m[i])).join('\n'))}}
+  r.contenidos={n:X.contenidos.length,h:await H(canon(X.contenidos))};
+  return r}
+/* arma los datos a partir de documentos (formato 3 si nuevos=true; formato 2 si no) */
+function v3Armar(docs,nuevos){const X={club:{},asistencia:{},contenidos:[]},ord={},sens={},borr=[];KS.forEach(k=>{if(k!=='club'&&k!=='asistencia'){X[k]=[];ord[k]={}}});
+  docs.forEach(d=>{const id=d.id,m=/^(.+)@(\d+)$/.exec(id);if(!m)return;const bin=m[1].replace(/\.3$/,''),es3=bin!==m[1]||bin.includes('#');if(es3!==nuevos)return;
+    const base=bin.split('#')[0],data=d.data()||{};if(!nuevos&&!/^[a-z]+$/.test(base))return;
+    Object.entries(data.items||{}).forEach(([i,v])=>{let o;try{o=JSON.parse(v)}catch(e){return}
+      if(base==='club')X.club[i]=o;else if(base==='asistencia')X.asistencia[i]=o;else if(V3_SENS[base])sens[i]={...(sens[i]||{}),...o};else if(X[base]){X[base].push(o);if(data.ord&&data.ord[i]!=null)ord[base][i]=data.ord[i]}});
+    Object.entries(data.borr||{}).forEach(([i,b])=>{if(b&&b.v&&!V3_SENS[base])borr.push({k:base,id:i,b})})});
+  Object.keys(ord).forEach(k=>X[k].sort((a,b)=>(ord[k][a.id]??1e15)-(ord[k][b.id]??1e15)));
+  X.jugadores.forEach(j=>{delete j.disp;Object.assign(j,sens[j.id]||{})});
+  const idContenidos=nuevos?'contenidos.3':'contenidos';
+  const c=docs.find(d=>d.id===idContenidos);
+  if(!c)throw new Error('No se encontró '+idContenidos+' para verificar la recuperación.');
+  X.contenidos=JSON.parse(c.data().v);
+  if(!Array.isArray(X.contenidos))throw new Error('Formato de contenidos no válido.');
+  return {X,borr}}
+async function revisarVuelta3(ref){
+  let v=null;try{v=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()}catch(e){}
+  if(!v||+v.fmt!==2)return;
+  let f3=null;try{f3=await ref.collection('datos').doc('formato.3').get({source:'server'})}catch(e){return}
+  if(!f3||!f3.exists)return;
+  PANTALLA_FIJA=true;
+  if(!esAdmin()){pantallaCompleta(`${marcaGrande()}<div class="acc-caja" style="text-align:center"><h1>Metodika volvió a la versión anterior</h1><p class="sub">La administración del club tiene que abrir Metodika una vez para recuperar los datos. Después vas a poder entrar como siempre.</p><button class="btn pri" onclick="location.reload()" style="margin-top:12px">Reintentar</button></div>`);return}
+  pantallaCompleta(`${marcaGrande()}<p class="sub">Volviendo a la versión anterior y recuperando todos los datos… No cierres Metodika.</p>`);
+  try{
+    const dref=ref.collection('datos'),ts=firebase.firestore.FieldValue.serverTimestamp(),uidU=USR.uid;
+    const q=await dref.get({source:'server'});const {X,borr}=v3Armar(q.docs,true);const antes=await v3Huella(X);
+    /* escribir el formato anterior con el mismo código que usa la app */
+    const Sant=S;S={...clubVacio(),...X,partidos:Sant.partidos||[],pizarras:Sant.pizarras||[]};PAPEL=[];resetSync();const pay=armarEscrituras(true);S=Sant;
+    borr.forEach(x=>{const id=x.k+'@0';(pay[id]=pay[id]||{items:{},ord:{},borr:{}});pay[id].borr=pay[id].borr||{};pay[id].borr[x.id]=x.b});
+    const ops=[];const nuevos=new Set(Object.keys(pay));
+    Object.entries(pay).forEach(([id,p])=>ops.push(b=>b.set(dref.doc(id),{items:p.items||{},ord:p.ord||{},borr:p.borr||{},t:ts,por:uidU})));
+    q.docs.forEach(d=>{if(/^[a-z]+@\d+$/.test(d.id)&&!nuevos.has(d.id))ops.push(b=>b.delete(d.ref))});
+    ops.push(b=>b.set(dref.doc('contenidos'),{v:JSON.stringify(X.contenidos||[]),t:ts,por:uidU}));
+    for(let i=0;i<ops.length;i+=300){const b=db.batch();ops.slice(i,i+300).forEach(f=>f(b));await b.commit()}
+    /* verificar: se vuelve a leer el formato anterior y se compara */
+    const q2=await dref.get({source:'server'});const desp=await v3Huella(v3Armar(q2.docs,false).X);
+    const secciones=Object.keys(antes);
+    const mal=secciones.filter(k=>antes[k].n!==desp[k].n||antes[k].h!==desp[k].h);
+    if(mal.length)throw new Error('La verificación no coincide en: '+mal.join(', '));
+    await dref.doc('formato').set({v:2,t:ts,por:uidU,vuelta:true},{merge:true});
+    await dref.doc('formato.3').delete();
+    pantallaCompleta(`${marcaGrande()}<div class="acc-caja" style="text-align:center"><h1>Listo</h1><p>Se recuperaron todos los datos (${secciones.length} secciones verificadas), incluido lo cargado después de la actualización.</p><button class="btn pri" onclick="location.reload()">Entrar</button></div>`)}
+  catch(e){console.warn(e);pantallaCompleta(`${marcaGrande()}<div class="acc-caja"><h1>No se pudo terminar</h1><p>${esc(errTxt(e))}</p><p class="sub">Los datos del formato nuevo siguen intactos. Tocá Reintentar.</p><button class="btn pri" onclick="location.reload()">Reintentar</button></div>`)}}
+
+/* ===================== S17_ACTUALIZACION · actualizar sin perder trabajo =====================
+   version.json (en el mismo sitio) dice cuál es la versión vigente:
+   {"ver":"…","fmt":3,"min":"…","bloqueo":false,"msg":"…"}
+   - Versión distinta pero compatible: aviso "Hay una versión nueva" y recarga cuando la persona quiera.
+   - Versión vieja (menor que min, otro formato de datos, o bloqueo para mantenimiento):
+     se espera a que termine de editar, se sube lo pendiente, se guarda un rescate en el dispositivo y se recarga. */
+const APP_VER='2026.11.28-v25',APP_FMT=2;
+let ACT_BLOQ=false,ACT_AVISO=false;
+function claveRescate(){return 'mtk_rescate_'+(typeof CLUB!=='undefined'&&CLUB?CLUB:'local')}
+function rescateReciente(){try{const r=JSON.parse(localStorage.getItem(claveRescate())||'null');return !!(r&&r.d&&r.club===CLUB&&(!USR||!r.uid||r.uid===USR.uid)&&Date.now()-(r.t||0)<864e5)}catch(e){return false}}
+function guardarRescate(){try{if(typeof MODO==='undefined'||MODO!=='nube'||!CLUB||!S||!S.club)return;const d=copiaSinFotos();localStorage.setItem(claveRescate(),JSON.stringify({t:Date.now(),ver:APP_VER,fmt:APP_FMT,club:CLUB,uid:(USR&&USR.uid)||'',d}))}catch(e){console.warn('rescate',e)}}
+let ACT_ULT=null;
+function capaAct(txt,bloquea){ACT_ULT=[txt,bloquea];let c=document.getElementById('capaAct');if(!c){c=document.createElement('div');c.id='capaAct';document.body.appendChild(c)}
+  c.style.cssText=bloquea?'position:fixed;inset:0;z-index:2147483600;background:rgba(10,12,16,.86);display:flex;align-items:center;justify-content:center;padding:24px':'position:fixed;left:0;right:0;top:0;z-index:2147483600;padding:10px 14px;background:#1F6FEB;color:#fff;text-align:center;font:600 14px/1.35 system-ui,sans-serif';
+  c.innerHTML=bloquea?`<div style="max-width:420px;background:var(--panel,#fff);color:var(--tinta,#111);border-radius:14px;padding:22px;text-align:center;font:15px/1.45 system-ui,sans-serif"><div style="font-size:34px">🔄</div><h2 style="margin:6px 0 8px;font-size:19px">Actualizando Metodika</h2><p style="margin:0" id="capaActTxt">${txt}</p></div>`:`<span id="capaActTxt">${txt}</span>`}
+async function revisarVersion(){if(ACT_BLOQ)return;let v;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;v=await r.json()}catch(e){return}
+  if(!v||!v.ver)return;
+  const vieja=v.bloqueo===true||(v.min&&APP_VER<v.min)||(v.fmt&&+v.fmt!==APP_FMT);
+  if(vieja)return bloquearPorVersion(v);
+  if(v.ver!==APP_VER&&!ACT_AVISO){ACT_AVISO=true;const b=document.createElement('div');b.id='avisoVer';b.style.cssText='position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:2147483500;background:#1F6FEB;color:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3);font:600 14px system-ui,sans-serif';
+    b.innerHTML='Hay una versión nueva de Metodika <button style="background:#fff;color:#1F6FEB;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer" id="avisoVerOk">Actualizar</button>';document.body.appendChild(b);
+    document.getElementById('avisoVerOk').onclick=()=>recargaSegura(v)}}
+async function recargaSegura(v){
+  if(MODAL_SUCIO||pzSinGuardar()){try{aviso('Guardá o descartá lo que estás editando y después tocá Actualizar.')}catch(e){}return}
+  capaAct('Guardando tus cambios antes de actualizar…',true);guardarRescate();
+  let ok=true;try{if(typeof MODO!=='undefined'&&MODO==='nube')ok=await subirPendientes()}catch(e){ok=false}
+  if(!ok){capaAct('No se pudieron subir tus últimos cambios (¿sin internet?). Quedaron guardados en este dispositivo. Probá de nuevo con conexión.',false);setTimeout(()=>{const c=document.getElementById('capaAct');if(c)c.remove()},8000);return}
+  try{localStorage.removeItem(claveRescate())}catch(e){}
+  irAVersion(v)}
+function irAVersion(v){const u=new URL(location.href);u.searchParams.set('act',(v&&v.ver)||Date.now());location.replace(u.toString())}
+async function bloquearPorVersion(v){ACT_BLOQ=true;
+  const paso=async()=>{
+    if(MODAL_SUCIO||pzSinGuardar()){capaAct('Metodika se va a actualizar: guardá o descartá lo que estás editando para continuar.',false);return setTimeout(paso,1500)}
+    capaAct(v.msg||'Estamos actualizando Metodika. Guardando tus cambios…',true);if(!rescateReciente())guardarRescate();
+    let ok=true;try{if(typeof MODO!=='undefined'&&MODO==='nube'&&typeof subirPendientes==='function')ok=await subirPendientes()}catch(e){ok=false}
+    if(!ok){capaAct('Tus últimos cambios no se pudieron subir todavía (¿sin internet?). Están guardados en este dispositivo y se van a recuperar. No cierres Metodika.',true);return setTimeout(paso,10000)}
+    /* con otro formato de datos, lo "subido" puede haber sido rechazado por las reglas nuevas: el rescate se conserva */
+    if(!(v.fmt&&+v.fmt!==APP_FMT))try{localStorage.removeItem(claveRescate())}catch(e){}
+    esperar()};
+  const esperar=async()=>{let w=null;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});w=await r.json()}catch(e){}
+    if(w&&w.bloqueo!==true&&w.ver&&w.ver!==APP_VER){capaAct('Listo. Abriendo la versión nueva…',true);return irAVersion(w)}
+    capaAct((w&&w.msg)||'Estamos actualizando Metodika. Tus cambios ya están guardados. Esta pantalla se abre sola en unos minutos.',true);setTimeout(esperar,20000)};
+  paso()}
+/* sin conexión, cada cambio queda también en el rescate del dispositivo (por si al volver la conexión ya cambió la versión) */
+let tRescate=null;
+setTimeout(()=>{try{const g0=guardar;guardar=function(){const r=g0.apply(this,arguments);try{if(navigator.onLine===false){clearTimeout(tRescate);tRescate=setTimeout(guardarRescate,400)}}catch(e){}return r}}catch(e){}},0);
+window.addEventListener('online',()=>setTimeout(async()=>{let v=null;try{v=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()}catch(e){}
+  if(!v||v.bloqueo===true||(v.min&&APP_VER<v.min)||(v.fmt&&+v.fmt!==APP_FMT))return revisarVersion();
+  try{if(typeof MODO!=='undefined'&&MODO==='nube'&&await subirPendientes())localStorage.removeItem(claveRescate())}catch(e){}},1500));
+setInterval(()=>{if(ACT_BLOQ&&!document.getElementById('capaAct')&&ACT_ULT)capaAct(ACT_ULT[0],ACT_ULT[1])},2000);
+if(typeof window!=='undefined'){setTimeout(revisarVersion,4000);setInterval(revisarVersion,5*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')revisarVersion()});
+  try{const u=new URL(location.href);if(u.searchParams.has('act')){u.searchParams.delete('act');history.replaceState(history.state,'',u.toString())}}catch(e){}}
 function iniciarNube(){
   firebase.initializeApp(FB_CONFIG);auth=firebase.auth();db=firebase.firestore();
   const qs=new URLSearchParams(location.search),conf=qs.get('conf'),pc=qs.get('partido');if(conf&&/^[a-z0-9]{10,40}$/.test(conf)){paginaConfirmar(conf);return}
@@ -8237,7 +8346,7 @@ function opcionesInformeEquipo(btn){let c=cfgPdfEq();
     <div class="campo ancho">Colores del informe<div class="seg" style="display:flex;flex-wrap:wrap">${[['club','🎽 Del club'],['mtk','⚡ Metodika'],['pers','🎨 Elegir color']].map(([k,t])=>`<button type="button" data-pqe="${k}" class="${c.estilo===k?'activo':''}">${t}</button>`).join('')}</div></div>
     <label class="campo" id="pqColW" ${c.estilo==='pers'?'':'style="display:none"'}>Color<input type="color" name="col" value="${c.col}"></label>
     <label class="campo ancho">Título<input name="tit" value="${esc(c.tit)}" maxlength="60" placeholder="Resumen del equipo"></label>
-    <label class="campo ancho">Cuerpo técnico (aparece arriba a la derecha)<input name="ct" value="${esc(c.ct)}" maxlength="80" placeholder="Ej.: María Boloquy"></label>
+    <label class="campo ancho">Cuerpo técnico (aparece arriba a la derecha)<input name="ct" value="${esc(c.ct)}" maxlength="80" placeholder="Ej.: Laura Pérez"></label>
     <div class="campo ancho">Escudo<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><label class="btn chico" for="pqEscF">Subir otro</label><input type="file" id="pqEscF" accept="image/*" hidden>${S.club.escudo?'<button type="button" class="btn chico fantasma" id="pqEscClub">Escudo del club</button>':''}<button type="button" class="btn chico fantasma" id="pqEscNo">Sin escudo</button></div></div>
     <div class="campo ancho">Qué incluir<div style="display:flex;flex-direction:column;gap:6px;margin-top:4px">${nomSec.map(([k,t])=>`<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" name="s_${k}" ${c.sec[k]?'checked':''}> ${t}</label>`).join('')}</div></div>
   </form><div><div class="etq">Vista previa</div><div id="pqPrev">${prev()}</div><p class="sub" style="font-size:12.5px;margin:8px 0 0">Hoja horizontal. ${fRendComp?'Solo '+esc(fRendComp)+'.':'Todas las competiciones.'} Si querés un solo torneo, elegilo en el filtro de Rendimiento antes de descargar.</p></div></div>
