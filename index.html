@@ -1001,6 +1001,16 @@ body.en-pizarra #cont>*{animation:none}
 .acceso{background:radial-gradient(ellipse at 50% 0%,rgba(255,212,0,.12),transparent 55%),linear-gradient(180deg,#10120F 0,#0B0C0A 100%);margin:-24px -32px;padding:40px 16px!important;position:relative;overflow:hidden}
 .acceso::before{content:"";position:absolute;inset:-10% -10% auto;height:70%;background:no-repeat center/min(980px,120%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 105 68' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='.4'%3E%3Crect x='1' y='1' width='103' height='66'/%3E%3Cpath d='M52.5 1v66'/%3E%3Ccircle cx='52.5' cy='34' r='9.15'/%3E%3Crect x='1' y='13.85' width='16.5' height='40.3'/%3E%3Crect x='87.5' y='13.85' width='16.5' height='40.3'/%3E%3C/svg%3E");transform:perspective(900px) rotateX(48deg);transform-origin:50% 0;pointer-events:none}
 .acceso>*{position:relative}
+.pc-cuerpo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.pc-cuerpo{grid-template-columns:minmax(0,1fr)}}
+.pc-gb{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left;padding:0}
+.pc-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--txt,#fff);flex:none}
+.pc-tabs button{min-height:44px}
+#pcCuerpo button,#pcCuerpo .btn,.pc-pie .btn,.pc-opc .btn,.pc-opc .seg button{min-height:44px}
+.pc-j{min-height:44px!important}
+.modal-cab .x{min-width:44px;min-height:44px}
+.pc-g.pc-act{outline:2px solid #FFD400;outline-offset:-2px}
+
 @media(max-width:860px){.acceso:has(#fAcc),.acceso:has(#fClub),.acceso:has(#altaInicio),.acceso:has(#solEstado){margin-inline:-16px}}
 .acceso:has(#fAcc) button,.acceso:has(#fClub) button,.acceso:has(#altaInicio) button,.acceso:has(#solEstado) button{min-height:44px}
 body.sin-menu main{padding-bottom:0!important}body.sin-menu .acceso{min-height:calc(100dvh + 24px)}
@@ -3834,7 +3844,7 @@ function elegirTareas(cb,modalPadre,nueva,ctx){ctx=ctx||{};const md=ctx.md||'',g
   const nv=$('#etNueva',capa);if(nv)nv.onclick=()=>{cerrar();nueva()};
 }
 /* ---------- PDF profesional de la sesión ---------- */
-async function sesionPDF(s,btn){
+async function sesionPDF(s,btn,op){op=op||{};const etqB=btn?btn.textContent:'';
   let JsPDF;try{JsPDF=await cargarJsPDF()}catch(e){aviso(errTxt(e));return}
   if(btn){btn.disabled=true;btn.textContent='Armando…'}
   try{
@@ -3850,43 +3860,45 @@ async function sesionPDF(s,btn){
     T(9,'bold',TX);doc.text(((club.nombre||'')+' · '+CATN()).toUpperCase(),x,15);T(22,'bold',TX);doc.text(doc.splitTextToSize((tituloSes(s)).toUpperCase(),PW-x-M).slice(0,2),x,26);
     T(10,'normal',TX);doc.text(fFecha(s.fecha)+(s.hora?' · '+s.hora:'')+(m?' · '+m.nombre:''),x,40);return 56};
   // imagen de cada diagrama
-  const imgPz=async pz=>{try{const [W,H]=FORMATOS[pz.formato]||[40,30],pad=Math.max(W,H)*.045,ar=(W+pad*2)/(H+pad*2);const im=await svgAImagen(svgPizarra(JSON.parse(JSON.stringify(pz)),{mini:true}));const c=document.createElement('canvas');c.width=1000;c.height=Math.round(1000/ar);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return {url:c.toDataURL('image/jpeg',.88),ar}}catch(e){return null}};
+  const imgPz=async (pz,tt)=>{try{const nmb=op.nombres&&tt&&tt.pech;const [W,H]=FORMATOS[pz.formato]||[40,30],pad=Math.max(W,H)*.045,ar=(W+pad*2)/(H+pad*2);const conP=tt&&tt.pech&&Object.values(tt.pech).some(l=>l&&l.length);const im=await svgAImagen(conP?svgPizarra(pzConNombres(pz,tt,!!op.nombres),{mini:true,nombres:!!op.nombres}):svgPizarra(JSON.parse(JSON.stringify(pz)),{mini:true}));const c=document.createElement('canvas');c.width=1000;c.height=Math.round(1000/ar);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return {url:c.toDataURL('image/jpeg',.88),ar}}catch(e){return null}};
   // --- Página 1: resumen ---
   let y=cab(false);
-  const datos=[['Duración',dur+' min'],['RPE planificado',String(s.rpe||'—')],['Carga',carga+' UA'],[J('Pl'),String(s.jugadores.length)]];
+  const regA=asisSes(s),datos=[['Duración',dur+' min'],['RPE planificado',String(s.rpe||'—')],['Carga',carga+' UA'],regA?[tr3('Presentes','Presentes','Present'),Object.values(regA).filter(v=>v==='P').length+'/'+s.jugadores.length]:[J('Pl'),String(s.jugadores.length)]];
   const bw=(PW-M*2-9)/4;datos.forEach(([k,v],i)=>{const x=M+i*(bw+3);doc.setFillColor(246,244,238);doc.roundedRect(x,y,bw,18,2,2,'F');doc.setFillColor(...COL);doc.rect(x,y,1.3,18,'F');T(7,'bold',GR);doc.text(k.toUpperCase(),x+5,y+6.5);T(14,'bold');doc.text(v,x+5,y+14)});y+=26;
   {const md=mdDe(s.fecha),g=guiaMD(md);if(g){const c=hexRGB(g.c);doc.setFillColor(...c);doc.roundedRect(M,y,22,9,1.5,1.5,'F');T(10,'bold',[255,255,255]);doc.text(md,M+11,y+6.2,{align:'center'});T(10.5,'bold');doc.text(g.n+' · carga '+g.carga.toLowerCase(),M+26,y+4.2);T(8.5,'normal',GR);doc.text(g.esp+' · RPE '+g.rpe[0]+'–'+g.rpe[1]+' · '+g.dur[0]+'–'+g.dur[1]+' min',M+26,y+8.4);y+=15}}
-  if(s.objetivo){T(8,'bold',GR);doc.text('OBJETIVO',M,y);y+=5.5;T(12,'bold');const l=doc.splitTextToSize(s.objetivo,PW-M*2);doc.text(l,M,y);y+=l.length*5.5+4}
-  const cont=contSes(s);if(cont.length){T(8,'bold',GR);doc.text('CONTENIDOS',M,y);y+=5.5;T(10.5,'normal');doc.text(cont.join(' · '),M,y,{maxWidth:PW-M*2});y+=9}
+  if(s.objetivo){T(8,'bold',GR);doc.text(tr3('OBJETIVO','OBJETIVO','GOAL'),M,y);y+=5.5;T(12,'bold');const l=doc.splitTextToSize(s.objetivo,PW-M*2);doc.text(l,M,y);y+=l.length*5.5+4}
+  const cont=contSes(s);if(cont.length){T(8,'bold',GR);doc.text(tr3('CONTENIDOS','CONTEÚDOS','CONTENTS'),M,y);y+=5.5;T(10.5,'normal');doc.text(cont.join(' · '),M,y,{maxWidth:PW-M*2});y+=9}
   // tabla de tareas
-  T(8,'bold',GR);doc.text('TAREAS DE LA SESIÓN',M,y);y+=3;
+  T(8,'bold',GR);doc.text(tr3('TAREAS DE LA SESIÓN','TAREFAS DA SESSÃO','SESSION DRILLS'),M,y);y+=3;
   const tareas=s.tareas.map(t=>({t,ta:tarea(t.tareaId)})).filter(x=>x.ta);
   doc.setDrawColor(20,20,18);doc.line(M,y,PW-M,y);y+=6;
   tareas.forEach(({t,ta},i)=>{T(11,'bold',COL);doc.text(String(i+1).padStart(2,'0'),M,y);T(11,'bold');doc.text(G(ta.titulo).slice(0,70),M+10,y);T(10,'bold');doc.text(t.min+"'",PW-M,y,{align:'right'});
     T(8.5,'normal',GR);doc.text([ta.contenido,ta.tipo,ta.nJug+' '+J('pl'),ta.espacio].filter(Boolean).join(' · '),M+10,y+4.5);doc.setDrawColor(225,222,214);doc.line(M,y+8,PW-M,y+8);y+=14});
-  const tmin=tareas.reduce((a,x)=>a+(+x.t.min||0),0);T(10,'bold');doc.text('Tiempo de tareas: '+tmin+' min',PW-M,y,{align:'right'});y+=8;
-  if(s.obs){T(8,'bold',GR);doc.text('OBSERVACIONES',M,y);y+=5;T(10,'normal');const l=doc.splitTextToSize(s.obs,PW-M*2).slice(0,8);doc.text(l,M,y);y+=l.length*4.6+4}
-  if(s.real&&s.real.hecha&&y<PH-40){const R=s.real,rp=rpeRealProm(s),mr=minReales(s);T(8,'bold',GR);doc.text('CÓMO SALIÓ',M,y);y+=5;T(10,'bold');doc.text('Realizado: '+mr+' min · RPE '+(rp!=null?String(rp).replace('.',','):'—')+(rp!=null?' · '+Math.round(mr*rp)+' UA':'')+'   (planificado: '+dur+' min · RPE '+(s.rpe||'—')+' · '+carga+' UA)',M,y);y+=6;
+  const tmin=tareas.reduce((a,x)=>a+(+x.t.min||0),0);T(10,'bold');doc.text(tr3('Tiempo de tareas: ','Tempo de tarefas: ','Drill time: ')+tmin+' min',PW-M,y,{align:'right'});y+=8;
+  if(s.obs){T(8,'bold',GR);doc.text(tr3('OBSERVACIONES','OBSERVAÇÕES','NOTES'),M,y);y+=5;T(10,'normal');const l=doc.splitTextToSize(s.obs,PW-M*2).slice(0,8);doc.text(l,M,y);y+=l.length*4.6+4}
+  if(s.real&&s.real.hecha&&y<PH-40){const R=s.real,rp=rpeRealProm(s),mr=minReales(s);T(8,'bold',GR);doc.text(tr3('CÓMO SALIÓ','COMO FOI','HOW IT WENT'),M,y);y+=5;T(10,'bold');doc.text(tr3('Realizado: ','Realizado: ','Done: ')+mr+' min · RPE '+(rp!=null?String(rp).replace('.',','):'—')+(rp!=null?' · '+Math.round(mr*rp)+' UA':'')+'   (planificado: '+dur+' min · RPE '+(s.rpe||'—')+' · '+carga+' UA)',M,y);y+=6;
     const VT={ok:'Funcionó',aj:'Ajustar',no:'No va'};tareas.forEach(({ta},i)=>{const v=(R.val||[])[i],nt=(R.nota||[])[i];if(!v&&!nt)return;if(y>PH-20)return;T(9,'bold',v==='no'?[192,57,43]:v==='aj'?[224,138,36]:[46,139,87]);doc.text((i+1)+'. '+(VT[v]||'Nota'),M,y);T(9,'normal');const l=doc.splitTextToSize(G(ta.titulo)+(nt?' — '+nt:''),PW-M*2-30).slice(0,2);doc.text(l,M+28,y);y+=l.length*4.3+1.5})}
   pie('1');
   // --- Una tarea por media página ---
   let pag=1,slot=0;
   for(let i=0;i<tareas.length;i++){const {t,ta}=tareas[i];
     if(slot===0){doc.addPage();pag++;y=cab(true)}else{y=PH/2+4}
-    const top=y,bot=slot===0?PH/2-5:PH-16;T(9,'bold',COL);doc.text('TAREA '+(i+1)+' · '+t.min+' MIN',M,top+2);T(15,'bold');const lt=doc.splitTextToSize(G(ta.titulo).toUpperCase(),PW-M*2).slice(0,2);doc.text(lt,M,top+9);let yy=top+9+lt.length*6;
-    const pz=S.pizarras.find(p=>p.id===ta.diagrama),im=pz?await imgPz(pz):null;
+    const top=y,bot=slot===0?PH/2-5:PH-16;T(9,'bold',COL);doc.text(tr3('TAREA ','TAREFA ','DRILL ')+(i+1)+' · '+t.min+' MIN',M,top+2);T(15,'bold');const lt=doc.splitTextToSize(G(ta.titulo).toUpperCase(),PW-M*2).slice(0,2);doc.text(lt,M,top+9);let yy=top+9+lt.length*6;
+    const pz=S.pizarras.find(p=>p.id===ta.diagrama),im=pz?await imgPz(pz,t):null;
     const iw=96;let ih=0;if(im){ih=Math.min(iw/im.ar,92);const w=ih*im.ar;doc.addImage(im.url,'JPEG',M,yy,w,ih)}
     const tx=im?M+iw+6:M,tw=PW-M-tx;let ty=yy+3;
     T(7,'bold',GR);doc.text([catTarea(ta.categoria),ta.tipo,ta.nJug+' '+J('pl'),ta.dificultad].filter(Boolean).join(' · ').toUpperCase(),tx,ty,{maxWidth:tw});ty+=6;
     if(ta.objetivo){T(9.5,'bold');const l=doc.splitTextToSize(G(ta.objetivo),tw).slice(0,2);doc.text(l,tx,ty);ty+=l.length*4.4+2}
     const lim=bot-ty;T(8.8,'normal');let ld=doc.splitTextToSize(G(ta.descripcion||''),tw);const maxL=Math.max(4,Math.floor((lim-26)/3.9));if(ld.length>maxL){ld=ld.slice(0,maxL);ld[maxL-1]=ld[maxL-1].replace(/\s*\S*$/,'')+'…'}doc.text(ld,tx,ty);ty+=ld.length*3.9+3;
-    const cons=G(ta.consignas||'').split('\n').filter(Boolean).slice(0,6);if(cons.length){T(7.5,'bold',COL);doc.text('CONSIGNAS',tx,ty);ty+=4.5;T(8.8,'normal');cons.forEach(c=>{const l=doc.splitTextToSize('• '+c,tw).slice(0,2);if(ty+l.length*3.9<bot){doc.text(l,tx,ty);ty+=l.length*3.9}})}
+    const cons=G(ta.consignas||'').split('\n').filter(Boolean).slice(0,6);if(cons.length){T(7.5,'bold',COL);doc.text(tr3('CONSIGNAS','INSTRUÇÕES','INSTRUCTIONS'),tx,ty);ty+=4.5;T(8.8,'normal');cons.forEach(c=>{const l=doc.splitTextToSize('• '+c,tw).slice(0,2);if(ty+l.length*3.9<bot){doc.text(l,tx,ty);ty+=l.length*3.9}})}
+    {const P=t.pech||{},GG=gruposTarea(ta).filter(g=>(P[g.c]||[]).length);if(GG.length){T(7.5,'bold',COL);if(ty+6<bot){doc.text(G(tr3('PECHERAS','COLETES','BIBS')),tx,ty+1.5);ty+=6}GG.forEach(g=>{const l=doc.splitTextToSize(G(g.n)+': '+P[g.c].map(id=>{const j=jugador(id);return j?((j.dorsal?j.dorsal+' ':'')+(j.apellido||j.nombre)):''}).filter(Boolean).join(', '),tw).slice(0,3);if(ty+l.length*3.9<bot){T(8.8,'normal');doc.text(l,tx,ty);ty+=l.length*3.9+1}})}}
     if(slot===0&&i<tareas.length-1){doc.setDrawColor(225,222,214);doc.setLineDashPattern([1.5,1.5],0);doc.line(M,PH/2,PW-M,PH/2);doc.setLineDashPattern([],0)}
     slot=slot?0:1;if(slot===0||i===tareas.length-1)pie(String(pag))}
   const nom=((s.titulo||'sesion')+'-'+(s.fecha||'')).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
+  if(op.compartir){try{const f=new File([doc.output('blob')],nom+'.pdf',{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:tituloSes(s)});return}}catch(e){if(e&&e.name==='AbortError')return}}
   doc.save(nom+'.pdf');aviso('PDF de la sesión descargado')}
   catch(e){console.error(e);aviso('No se pudo armar el PDF: '+errTxt(e))}
-  finally{if(btn){btn.disabled=false;btn.textContent='📄 PDF de la sesión'}}}
+  finally{if(btn){btn.disabled=false;btn.textContent=etqB||'📄 PDF de la sesión'}}}
 function verSesion(id){
   const s=S.sesiones.find(x=>x.id===id);if(!s)return;
   const m=S.microciclos.find(x=>x.id===s.microId);
@@ -3897,14 +3909,84 @@ function verSesion(id){
   ${s.obs?`<p style="margin-top:14px"><b>Observaciones:</b> ${esc(s.obs)}</p>`:''}
   ${bloqueRPE(s)}
   ${s.fecha<=iso(HOY)?bloqueRealizado(s):''}
-  <div class="modal-pie" style="flex-wrap:wrap"><button class="btn" id="mvS">↔ Mover</button><button class="btn" id="dpS">⧉ Duplicar</button><button class="btn" id="pdfS">📄 PDF</button><button class="btn" id="asS">Asistencia</button><button class="btn" id="edS">Editar</button><button class="btn pri" id="mcS">▶ Modo cancha</button></div>`,{ancho:true,alMontar:x=>{
+  <div class="modal-pie" style="flex-wrap:wrap"><button class="btn" id="mvS">↔ Mover</button><button class="btn" id="dpS">⧉ Duplicar</button><button class="btn" id="pdfS">📄 PDF</button><button class="btn" id="asS">Asistencia</button><button class="btn" id="pcS">Pecheras</button><button class="btn" id="edS">Editar</button><button class="btn pri" id="mcS">▶ Modo cancha</button></div>`,{ancho:true,alMontar:x=>{
     conectarRPE(s,x);if(s.fecha<=iso(HOY))conectarRealizado(s,x);
     $('#mcS',x).onclick=()=>modoCancha(s.id);$('#mvS',x).onclick=()=>{cerrarModal();moverSesionModal(s)};$('#dpS',x).onclick=()=>{cerrarModal();duplicarSesion(s)};
-    $('#pdfS',x).onclick=()=>sesionPDF(s,$('#pdfS',x));
+    $('#pdfS',x).onclick=()=>opcionesPDFSesion(s);$('#pcS',x).onclick=()=>pecherasSesion(s,0);
     $('#edS',x).onclick=()=>{cerrarModal();editarSesion(s)};
     $('#asS',x).onclick=()=>{cerrarModal();ir('asistencia','s:'+s.id)};
   }});
 }
+
+function tr3(es,pt,en,n){const t=IDIOMA==='pt'?pt:IDIOMA==='en'?en:es;if(n===undefined)return t;const pl=n===1?t:(IDIOMA==='en'?(t==='extra'?'extra':t):(t.endsWith('a')?t.replace(/a$/,'an'):t+'s'));return n+' '+(IDIOMA==='es'&&n!==1?(t==='sobra'?'sobran':t==='falta'?'faltan':pl):IDIOMA==='pt'&&n!==1?(t==='sobra'?'sobram':t==='falta'?'faltam':pl):pl)}
+/* ================= PECHERAS POR TAREA (asistencia → pecheras → PDF) ================= */
+const PECH_NOM={es:{blanca:'blanca',negra:'negra',roja:'roja',naranja:'naranja',amarilla:'amarilla',verde:'verde',celeste:'celeste',azul:'azul',violeta:'violeta',rosa:'rosa',gris:'gris'},pt:{blanca:'branco',negra:'preto',roja:'vermelho',naranja:'laranja',amarilla:'amarelo',verde:'verde',celeste:'azul-claro',azul:'azul',violeta:'roxo',rosa:'rosa',gris:'cinza'},en:{blanca:'white',negra:'black',roja:'red',naranja:'orange',amarilla:'yellow',verde:'green',celeste:'light blue',azul:'blue',violeta:'purple',rosa:'pink',gris:'grey'}};
+function colorPech(c){c=String(c||'').toLowerCase();if(c==='club'||c==='hueco')return c;const m=/^#?([0-9a-f]{6})$/.exec(c);if(!m)return 'gris';const n=parseInt(m[1],16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
+  if(l>.88)return 'blanca';if(l<.16)return 'negra';if(d<.12)return 'gris';let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360;
+  return h<14||h>=345?'roja':h<42?'naranja':h<70?'amarilla':h<165?'verde':h<200?'celeste':h<255?'azul':h<300?'violeta':'rosa'}
+function nomGrupoPech(c){const k=colorPech(c),i=IDIOMA==='pt'?'pt':IDIOMA==='en'?'en':'es';
+  if(k==='club')return i==='pt'?'Camisa do clube':i==='en'?'Club shirt':'Camiseta del club';if(k==='hueco')return i==='pt'?'Sem colete':i==='en'?'No bib':'Sin pechera';
+  const n=PECH_NOM[i][k];return i==='pt'?'Colete '+n:i==='en'?(n[0].toUpperCase()+n.slice(1))+' bib':'Pechera '+n}
+/* grupos de una tarea: uno por color de ficha del gráfico; sin gráfico, un solo grupo */
+function gruposTarea(ta){const pz=ta&&S.pizarras.find(p=>p.id===ta.diagrama);if(!pz)return [{c:'todas',n:J('Pl'),cupo:+(ta&&ta.nJug)||0,els:[]}];
+  const p=normalizar(JSON.parse(JSON.stringify(pz))),G=[];p.elementos.filter(e=>e.t==='J').forEach(e=>{const c=String(e.color||'#ffffff').toLowerCase();let g=G.find(x=>x.c===c);if(!g){g={c,n:nomGrupoPech(c),cupo:0,els:[]};G.push(g)}g.cupo++;g.els.push(e.id)});
+  return G.length?G:[{c:'todas',n:J('Pl'),cupo:+(ta.nJug)||0,els:[]}]}
+function asisSes(s){const a=(S.asistencia||{})['s:'+s.id];return a&&a.reg&&Object.values(a.reg).some(Boolean)?a.reg:null}
+function conLesion(j){return !!(j&&j.estado&&j.estado.k==='lesion')}
+/* quiénes pueden ir a las tareas: presentes si ya se tomó asistencia; si no, la lista de la sesión; nunca quien tiene lesión */
+function disponiblesSes(s){const reg=asisSes(s),base=(s.jugadores&&s.jugadores.length?s.jugadores:SJ().map(j=>j.id));
+  return ordenJ(base.map(jugador).filter(Boolean).filter(j=>!conLesion(j)&&(!reg||reg[j.id]==='P')))}
+function esArq(j){return /^arquer/i.test(String((j&&(j.posicion||j.puesto))||''))}
+function repartirPech(t,ta,disp){const G=gruposTarea(ta),P={};G.forEach(g=>P[g.c]=[]);const libres=[...disp];
+  /* arqueras/os primero a los grupos de una sola ficha */
+  G.filter(g=>g.cupo===1).forEach(g=>{const i=libres.findIndex(esArq);if(i>=0)P[g.c].push(libres.splice(i,1)[0].id)});
+  const resto=[...libres.filter(j=>!esArq(j)),...libres.filter(esArq)];
+  resto.forEach(j=>{const g=G.filter(x=>P[x.c].length<x.cupo).sort((a,b)=>(P[a.c].length/a.cupo)-(P[b.c].length/b.cupo))[0];if(g)P[g.c].push(j.id)});
+  t.pech=P}
+function pzConNombres(pz,t,conNombre){if(conNombre===undefined)conNombre=true;const p=normalizar(JSON.parse(JSON.stringify(pz))),P=(t&&t.pech)||{};const usados={};
+  p.elementos.filter(e=>e.t==='J').forEach(e=>{const c=String(e.color||'#ffffff').toLowerCase(),L=P[c]||[];usados[c]=usados[c]||0;const jid=L[usados[c]++];const j=jid&&jugador(jid);if(j){if(conNombre)e.nombre=j.apellido||j.nombre||'';if(j.dorsal)e.n=String(j.dorsal)}});return p}
+function hayPech(s){return (s.tareas||[]).some(t=>t.pech&&Object.values(t.pech).some(l=>l&&l.length))}
+function pecherasSesion(s,idx){idx=idx||0;
+  const edita=MODO!=='nube'||FMT<3||puedeEditar();
+  const tareas=s.tareas.map(t=>({t,ta:tarea(t.tareaId)})).filter(x=>x.ta);if(!tareas.length){aviso('La sesión no tiene tareas');return}
+  if(idx>=tareas.length)idx=0;
+  let activo=null;
+  const pintarM=()=>{const m=$('#capaModal');if(!m)return;const {t,ta}=tareas[idx],G=gruposTarea(ta),disp=disponiblesSes(s),P=t.pech||{};
+    if(!activo||!G.some(g=>g.c===activo))activo=G[0].c;
+    const asig=new Set(Object.values(P).flat()),pz=S.pizarras.find(p=>p.id===ta.diagrama);
+    const tot=tareas.map(({t:tt,ta:tta})=>{const g=gruposTarea(tta);return [Object.values(tt.pech||{}).flat().length,g.reduce((a,x)=>a+x.cupo,0)]});
+    const chipJ=(j,extra)=>`<button type="button" class="chip pc-j" ${extra} style="min-height:40px;cursor:pointer"><b>${esc(j.dorsal||'–')}</b> ${esc(j.apellido||j.nombre)}</button>`;
+    $('#pcCuerpo',m).innerHTML=`${asisSes(s)?'':`<div style="margin-bottom:10px;padding:10px 12px;border:1px solid #FFD400;border-radius:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${tr3('Todavía no tomaste asistencia: se muestra toda la lista de la sesión.','Você ainda não fez a chamada: aparece toda a lista da sessão.','You have not taken attendance yet: the whole session list is shown.')} <button type="button" class="btn chico" id="pcAsis">Tomar asistencia</button></div>`}
+      <div class="seg pc-tabs" role="tablist" style="flex-wrap:wrap;margin-bottom:10px">${tareas.map(({ta:tta},i)=>`<button type="button" role="tab" aria-selected="${i===idx}" data-tt="${i}" class="${i===idx?'activo':''}">T${i+1} · ${tot[i][0]}/${tot[i][1]}</button>`).join('')}</div>
+      <p style="margin:0 0 8px"><b>${esc(ta.titulo)}</b> <span class="sub">· ${t.min}′${ta.espacio?' · '+esc(ta.espacio):''}</span></p>
+      <div class="pc-cuerpo"><div class="pc-pz">${pz?`<div style="background:var(--cesped);border-radius:8px;padding:4px">${svgPizarra(pzConNombres(pz,t),{mini:true,nombres:true})}</div>`:'<div class="vacio">Esta tarea no tiene gráfico: se arma un solo grupo.</div>'}
+      ${edita?`<div class="fila" style="gap:8px;flex-wrap:wrap;margin-top:10px;border:0;padding:0"><button type="button" class="btn" id="pcAuto">Repartir automáticamente</button>${idx>0?'<button type="button" class="btn fantasma" id="pcCopia">Copiar de la tarea anterior</button>':''}<button type="button" class="btn fantasma" id="pcVacia">Vaciar</button></div>`:''}</div>
+      <div class="pc-grupos">${G.map(g=>{const L=(P[g.c]||[]).map(jugador).filter(Boolean),n=L.length;return `<div class="panel pc-g ${g.c===activo?'pc-act':''}" style="padding:10px 12px;margin-bottom:8px"><button type="button" class="pc-gb" data-g="${esc(g.c)}" aria-pressed="${g.c===activo}"><span class="pc-dot" style="background:${g.c==='club'?camisetaClub().c1:g.c==='hueco'||g.c==='todas'?'transparent':esc(g.c)}"></span><b>${esc(g.n)}</b><span class="sub" style="margin-left:auto">${n}/${g.cupo}${n>g.cupo?' · '+tr3('sobra','sobra','extra',n-g.cupo):n<g.cupo?' · '+tr3('falta','falta','missing',g.cupo-n):' ✓'}</span></button>
+        <div class="chips" style="margin-top:6px">${L.map(j=>chipJ(j,edita?`data-q="${j.id}" data-qg="${esc(g.c)}" title="Quitar"`:'disabled')).join('')||'<span class="sub">'+(edita?tr3('Tocá este grupo y después a quién sumar.','Toque neste grupo e depois em quem incluir.','Tap this group, then who to add.'):tr3('Sin asignar.','Sem atribuir.','Unassigned.'))+'</span>'}</div></div>`}).join('')}
+        <h3 style="margin:12px 0 6px;font-size:14px">${tr3('Sin asignar','Sem atribuir','Unassigned')} (${disp.filter(j=>!asig.has(j.id)).length})</h3>
+        <div class="chips">${disp.filter(j=>!asig.has(j.id)).map(j=>chipJ(j,edita?`data-a="${j.id}"`:'disabled')).join('')||'<span class="sub">'+tr3('Todas las personas disponibles tienen grupo.','Todas as pessoas disponíveis têm grupo.','Everyone available has a group.')+'</span>'}</div>
+        <p class="sub" style="font-size:12.5px;margin-top:10px">${asisSes(s)?tr3('No aparecen quienes tienen lesión ni quienes no están presentes.','Não aparecem as pessoas lesionadas nem as ausentes.','People who are injured or absent are not shown.'):tr3('No aparecen quienes tienen lesión.','Não aparecem as pessoas lesionadas.','Injured people are not shown.')}</p></div></div>`;
+    const x=$('#pcCuerpo',m);
+    $$('[data-tt]',x).forEach(b=>b.onclick=()=>{idx=+b.dataset.tt;activo=null;pintarM()});
+    $$('[data-g]',x).forEach(b=>b.onclick=()=>{activo=b.dataset.g;pintarM()});
+    const cambia=()=>{guardar();pintarM()};
+    $$('[data-a]',x).forEach(b=>b.onclick=()=>{t.pech=t.pech||{};const g=G.find(z=>z.c===activo),L=(t.pech[activo]=t.pech[activo]||[]);if(g&&g.cupo&&L.length>=g.cupo){aviso(tr3('Ese grupo ya está completo. Quitá a alguien antes de sumar.','Esse grupo já está completo. Tire alguém antes de incluir.','That group is full. Remove someone first.'));return}L.push(b.dataset.a);cambia()});
+    $$('[data-q]',x).forEach(b=>b.onclick=()=>{const L=(t.pech||{})[b.dataset.qg]||[];const i=L.indexOf(b.dataset.q);if(i>=0)L.splice(i,1);cambia()});
+    if($('#pcAuto',x))$('#pcAuto',x).onclick=()=>{repartirPech(t,ta,disp);cambia()};
+    if($('#pcVacia',x))$('#pcVacia',x).onclick=()=>{t.pech={};cambia()};
+    if($('#pcCopia',x))$('#pcCopia',x).onclick=()=>{const prev=tareas[idx-1].t.pech||{},ok=new Set(disp.map(j=>j.id)),N={};G.forEach(g=>{if(prev[g.c])N[g.c]=prev[g.c].filter(id=>ok.has(id)).slice(0,Math.max(g.cupo,0)||undefined)});t.pech=N;cambia()};
+    if($('#pcAsis',x))$('#pcAsis',x).onclick=()=>{cerrarModal();ir('asistencia','s:'+s.id)};
+  };
+  modal('Pecheras por tarea',`<div id="pcCuerpo"></div><div class="modal-pie pc-pie" style="flex-wrap:wrap"><button class="btn" id="pcPdf">📄 PDF de la sesión</button><button class="btn pri" id="pcListo">Listo</button></div>`,{ancho:true,alMontar:x=>{pintarM();$('#pcListo',x).onclick=()=>{cerrarModal();verSesion(s.id)};$('#pcPdf',x).onclick=()=>opcionesPDFSesion(s)}});
+}
+function opcionesPDFSesion(s){const conP=hayPech(s),puede=!!(navigator.share&&navigator.canShare&&window.File);
+  modal('PDF de la sesión',`<div class="pc-opc">${conP?`<p style="margin:0 0 8px">¿Nombres en los gráficos?</p><div class="seg" role="group" aria-label="Nombres en los gráficos"><button type="button" data-nm="1" class="activo">Con nombres</button><button type="button" data-nm="0">Solo números</button></div>
+    <p class="sub" style="font-size:12.5px">El PDF suma, en cada tarea, quién va con cada pechera.</p>`:`<p class="sub" style="margin:0">Si armás las pecheras de cada tarea, el PDF las muestra con los nombres.</p>`}
+    <div class="modal-pie" style="flex-wrap:wrap">${puede?'<button class="btn" id="pdfComp">Compartir (WhatsApp…)</button>':''}<button class="btn pri" id="pdfBaj">Descargar PDF</button></div></div>`,{alMontar:x=>{let nm=conP;
+      $$('[data-nm]',x).forEach(b=>b.onclick=()=>{nm=b.dataset.nm==='1';$$('[data-nm]',x).forEach(o=>o.classList.toggle('activo',o===b))});
+      $('#pdfBaj',x).onclick=()=>sesionPDF(s,$('#pdfBaj',x),{nombres:nm});
+      if($('#pdfComp',x))$('#pdfComp',x).onclick=()=>sesionPDF(s,$('#pdfComp',x),{nombres:nm,compartir:true})}})}
+
 
 /* ================= BIBLIOTECA ================= */
 let fB={cat:'',obj:'',nj:'',esp:'',cont:'',dif:'',tipo:'',q:'',ver:'',orden:'',modo:'',tengo:null,verF:false,vista:(()=>{try{return localStorage.getItem('mtk_bib_vista')||''}catch(e){return ''}})()};
@@ -4351,7 +4433,7 @@ const ESC_L={src:'',url:'',trab:false};
 function escudoLimpio(src){if(ESC_L.src===src&&ESC_L.url)return ESC_L.url;if(ESC_L.trab&&ESC_L.src===src)return '';ESC_L.src=src;ESC_L.url='';ESC_L.trab=true;
   const im=new Image();im.onload=()=>{try{const M=360,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);ESC_L.url=quitarFondoPro(c).toDataURL('image/png')}catch(e){ESC_L.url=src}ESC_L.trab=false;try{if(typeof ruta!=='undefined'&&ruta==='pizarra'&&typeof redibujar==='function')redibujar();else if(typeof pintar==='function')pintar()}catch(e){}};
   im.onerror=()=>{ESC_L.url=src;ESC_L.trab=false};im.src=src;return ''}
-function svgPizarra(pz,{mini=false,frame=0,over=null,previa=null,sel=null,multi=null,rectSel=null,estilo=null,vivo=false,alt=null,sinFichas=false,sinNota=false}={}){
+function svgPizarra(pz,{nombres=false,mini=false,frame=0,over=null,previa=null,sel=null,multi=null,rectSel=null,estilo=null,vivo=false,alt=null,sinFichas=false,sinNota=false}={}){
   normalizar(pz);const ES=estilo||estiloPz();if(!estilo&&!mini)try{document.documentElement.style.setProperty('--cesped',ES.a);document.documentElement.style.setProperty('--cesped2',ES.b)}catch(e){}
   const [W,H]=FORMATOS[pz.formato]||[40,30],k=10,r=radio(pz.formato)*k*(pz.escala||1),pad=Math.max(W,H)*.045*k;
   const vert=esVertical(pz.formato),largo=vert?H:W,nF=largo>=60?18:largo>=35?12:8,anF=largo/nF,fr=[];
@@ -4383,13 +4465,13 @@ function svgPizarra(pz,{mini=false,frame=0,over=null,previa=null,sel=null,multi=
     return `<path d="${d}" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="${w*1.3}" ${da} stroke-linecap="round" stroke-linejoin="round" transform="translate(${r*.08} ${r*.12})"/><path d="${d}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="${w*1.75}" ${da} stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${da} stroke-linecap="round" stroke-linejoin="round" ${a.sp?'':`marker-end="url(#${mkId(c)})"`}/>`};
   const el=e=>elR(e,r*(e.s||1));const elR=(e,r)=>{const [px,py]=pos(e),x=px*k,y=py*k,c=e.color==='club'&&e.foto?camisetaClub().c1:(e.color||'#fff'),rot=e.rot?` transform="rotate(${e.rot} ${x} ${y})"`:'';
     switch(e.t){
-      case 'J':return conoJ(e,x,y,r,c)+(()=>{const h=c==='hueco',club=c==='club',cam=club?camisetaClub():null;const tx=h||club?'#FFFFFF':tintaSobre(c),fo=e.foto||(e.jid&&!pz.sinFotos&&!mini?fotoDeJ(e.jid):'');if(fo&&!h){const cid='fj'+(++_idMat);let s=`<circle cx="${x+r*.14}" cy="${y+r*.2}" r="${r*1.25}" fill="rgba(0,0,0,.25)"/><clipPath id="${cid}"><circle cx="${x}" cy="${y}" r="${r*1.25}"/></clipPath><circle cx="${x}" cy="${y}" r="${r*1.25}" fill="#ddd"/><image href="${fo}" x="${x-r*1.25}" y="${y-r*1.25}" width="${r*2.5}" height="${r*2.5}" clip-path="url(#${cid})" preserveAspectRatio="xMidYMin slice"/><circle cx="${x}" cy="${y}" r="${r*1.25}" fill="none" stroke="${c}" stroke-width="${r*.22}"/>`;if(e.n!==undefined&&e.n!==''){s+=`<circle cx="${x+r*.95}" cy="${y-r*.9}" r="${r*.5}" fill="${c}" stroke="#141412" stroke-width="${r*.06}"/><text x="${x+r*.95}" y="${y-r*.9+r*.19}" text-anchor="middle" font-family="Barlow Condensed,Arial" font-weight="700" font-size="${r*.55}" fill="${tx}">${esc(e.n)}</text>`}if(e.nombre&&!mini){const fs=r*.58,nm=String(e.nombre),w=Math.max(r*1.6,nm.length*fs*.56+fs*.9);s+=`<rect x="${x-w/2}" y="${y+r*1.42}" width="${w}" height="${fs*1.45}" rx="${fs*.72}" fill="rgba(18,19,16,.85)"/><text x="${x}" y="${y+r*1.42+fs*1.06}" text-anchor="middle" font-family="Barlow,Arial" font-weight="700" font-size="${fs}" fill="#fff">${esc(nm)}</text>`}return s}const fillJ=h?'rgba(0,0,0,.18)':club?(cam.t==='lisa'?cam.c1:'url(#camClub)'):c;let s='';
+      case 'J':return conoJ(e,x,y,r,c)+(()=>{const h=c==='hueco',club=c==='club',cam=club?camisetaClub():null;const tx=h||club?'#FFFFFF':tintaSobre(c),fo=e.foto||(e.jid&&!pz.sinFotos&&!mini?fotoDeJ(e.jid):'');if(fo&&!h){const cid='fj'+(++_idMat);let s=`<circle cx="${x+r*.14}" cy="${y+r*.2}" r="${r*1.25}" fill="rgba(0,0,0,.25)"/><clipPath id="${cid}"><circle cx="${x}" cy="${y}" r="${r*1.25}"/></clipPath><circle cx="${x}" cy="${y}" r="${r*1.25}" fill="#ddd"/><image href="${fo}" x="${x-r*1.25}" y="${y-r*1.25}" width="${r*2.5}" height="${r*2.5}" clip-path="url(#${cid})" preserveAspectRatio="xMidYMin slice"/><circle cx="${x}" cy="${y}" r="${r*1.25}" fill="none" stroke="${c}" stroke-width="${r*.22}"/>`;if(e.n!==undefined&&e.n!==''){s+=`<circle cx="${x+r*.95}" cy="${y-r*.9}" r="${r*.5}" fill="${c}" stroke="#141412" stroke-width="${r*.06}"/><text x="${x+r*.95}" y="${y-r*.9+r*.19}" text-anchor="middle" font-family="Barlow Condensed,Arial" font-weight="700" font-size="${r*.55}" fill="${tx}">${esc(e.n)}</text>`}if(e.nombre&&(!mini||nombres)){const fs=r*.58,nm=String(e.nombre),w=Math.max(r*1.6,nm.length*fs*.56+fs*.9);s+=`<rect x="${x-w/2}" y="${y+r*1.42}" width="${w}" height="${fs*1.45}" rx="${fs*.72}" fill="rgba(18,19,16,.85)"/><text x="${x}" y="${y+r*1.42+fs*1.06}" text-anchor="middle" font-family="Barlow,Arial" font-weight="700" font-size="${fs}" fill="#fff">${esc(nm)}</text>`}return s}const fillJ=h?'rgba(0,0,0,.18)':club?(cam.t==='lisa'?cam.c1:'url(#camClub)'):c;let s='';
           if(h)s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${fillJ}" stroke="#fff" stroke-width="${r*.2}"/>`;
           else if(pz.fichaEst==='camiseta'){const P=(a,b)=>(x+a*r).toFixed(2)+' '+(y+b*r).toFixed(2),d=`M${P(-.5,-.86)}L${P(-.2,-.98)}Q${P(0,-.8)} ${P(.2,-.98)}L${P(.5,-.86)}L${P(1.02,-.5)}L${P(.8,-.08)}L${P(.6,-.22)}L${P(.62,.98)}Q${P(0,1.06)} ${P(-.62,.98)}L${P(-.6,-.22)}L${P(-.8,-.08)}L${P(-1.02,-.5)}Z`;
             s+=`<path d="${d}" fill="rgba(0,0,0,.34)" transform="translate(${r*.1} ${r*.22})"/><path d="${d}" fill="${fillJ}" stroke="#121310" stroke-width="${r*.12}" stroke-linejoin="round"/><path d="${d}" fill="url(#gJug)"/><path d="M${P(-.2,-.98)}Q${P(0,-.8)} ${P(.2,-.98)}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="${r*.08}"/>`}
           else s+=`<ellipse cx="${x+r*.1}" cy="${y+r*.32}" rx="${r*1.04}" ry="${r*.92}" fill="rgba(0,0,0,.34)"/><circle cx="${x}" cy="${y}" r="${r*1.04}" fill="#121310"/><circle cx="${x}" cy="${y}" r="${r*.88}" fill="${fillJ}"/><circle cx="${x}" cy="${y}" r="${r*.88}" fill="url(#gJug)"/><circle cx="${x}" cy="${y}" r="${r*.86}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="${r*.06}"/><ellipse cx="${x-r*.18}" cy="${y-r*.5}" rx="${r*.46}" ry="${r*.18}" fill="#fff" fill-opacity=".3"/>`;
           if(e.n!==undefined&&e.n!=='')s+=h?`<text x="${x}" y="${y+r*.36}" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial" font-weight="800" font-size="${r*1.05}" fill="#fff">${esc(e.n)}</text>`:`<text x="${x}" y="${y+r*.37}" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial" font-weight="800" font-size="${String(e.n).length>2?r*.8:r*1.08}" fill="#fff" stroke="#141412" stroke-width="${r*.24}" stroke-linejoin="round" paint-order="stroke">${esc(e.n)}</text>`;
-          if(e.nombre&&!mini){const fs=r*.58,nm=String(e.nombre),w=Math.max(r*1.6,nm.length*fs*.56+fs*.9);s+=`<rect x="${x-w/2}" y="${y+r*1.22}" width="${w}" height="${fs*1.45}" rx="${fs*.72}" fill="rgba(18,19,16,.85)"/><text x="${x}" y="${y+r*1.22+fs*1.06}" text-anchor="middle" font-family="Barlow,Arial" font-weight="700" font-size="${fs}" fill="#fff">${esc(nm)}</text>`}
+          if(e.nombre&&(!mini||nombres)){const fs=r*.58,nm=String(e.nombre),w=Math.max(r*1.6,nm.length*fs*.56+fs*.9);s+=`<rect x="${x-w/2}" y="${y+r*1.22}" width="${w}" height="${fs*1.45}" rx="${fs*.72}" fill="rgba(18,19,16,.85)"/><text x="${x}" y="${y+r*1.22+fs*1.06}" text-anchor="middle" font-family="Barlow,Arial" font-weight="700" font-size="${fs}" fill="#fff">${esc(nm)}</text>`}
           return s})();
       case 'IMG':{const w=r*12,h=w/(e.ar||1);return `<image href="${e.img}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"${rot}/>`}
       case 'I':{const rr=r*.78,f=c||'#FFFFFF',tx=tintaSobre(f);return `<rect x="${x-rr+r*.1}" y="${y-rr+r*.14}" width="${rr*2}" height="${rr*2}" rx="${rr*.35}" fill="rgba(0,0,0,.28)"/><rect x="${x-rr}" y="${y-rr}" width="${rr*2}" height="${rr*2}" rx="${rr*.35}" fill="${f}" stroke="#141412" stroke-width="${r*.1}"/><text x="${x}" y="${y+rr*.42}" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial" font-weight="700" font-size="${rr*1.3}" fill="${tx}">${esc(e.n??'')}</text>`}
@@ -9574,6 +9656,7 @@ Object.assign(DIC_I18N,{
 let IDIOMA='es';try{IDIOMA=localStorage.getItem('metodika_idioma')||'es'}catch(e){}
 if(!['es','pt','en'].includes(IDIOMA))IDIOMA='es';
 const I18N_HECHOS=new WeakSet();
+Object.assign(DIC_I18N,{"Pecheras por tarea":["Coletes por tarefa","Bibs per drill"],"Pecheras":["Coletes","Bibs"],"Repartir automáticamente":["Distribuir automaticamente","Auto-assign"],"Copiar de la tarea anterior":["Copiar da tarefa anterior","Copy from previous drill"],"Vaciar":["Esvaziar","Clear"],"Listo":["Pronto","Done"],"Tomar asistencia":["Fazer chamada","Take attendance"],"Todavía no tomaste asistencia: se muestra toda la lista de la sesión.":["Você ainda não fez a chamada: aparece toda a lista da sessão.","You haven't taken attendance yet: the whole session list is shown."],"Tocá este grupo y después a quién sumar.":["Toque neste grupo e depois em quem incluir.","Tap this group, then who to add."],"Sin asignar.":["Sem atribuir.","Unassigned."],"Todas las personas disponibles tienen grupo.":["Todas as pessoas disponíveis têm grupo.","Everyone available has a group."],"¿Nombres en los gráficos?":["Nomes nos gráficos?","Names on the diagrams?"],"Con nombres":["Com nomes","With names"],"Solo números":["Só números","Numbers only"],"El PDF suma, en cada tarea, quién va con cada pechera.":["O PDF mostra, em cada tarefa, quem vai com cada colete.","The PDF lists, for each drill, who wears each bib."],"Si armás las pecheras de cada tarea, el PDF las muestra con los nombres.":["Se você montar os coletes de cada tarefa, o PDF os mostra com os nomes.","If you set the bibs for each drill, the PDF shows them with names."],"Compartir (WhatsApp…)":["Compartilhar (WhatsApp…)","Share (WhatsApp…)"],"Descargar PDF":["Baixar PDF","Download PDF"],"PDF de la sesión":["PDF da sessão","Session PDF"],"📄 PDF de la sesión":["📄 PDF da sessão","📄 Session PDF"],"Esta tarea no tiene gráfico: se arma un solo grupo.":["Esta tarefa não tem gráfico: forma-se um único grupo.","This drill has no diagram: one single group."]});
 Object.assign(DIC_I18N,{"Sus recortes": ["Seus clipes", "Their clips"], "▶ Verlos en Videoanálisis": ["▶ Ver na Videoanálise", "▶ Watch in Video analysis"], "Ver este recorte": ["Ver este clipe", "Watch this clip"], "No hay recortes con ese filtro.": ["Não há clipes com esse filtro.", "No clips with that filter."]});
 Object.assign(DIC_I18N,{"Disponibilidad": ["Disponibilidade", "Availability"], "✚ Cambiar estado": ["✚ Mudar estado", "✚ Change status"], "Disponible": ["Disponível", "Available"], "Con molestia": ["Com desconforto", "Niggle"], "Lesionada": ["Lesionada", "Injured"], "Lesionado": ["Lesionado", "Injured"], "Lesionada/o": ["Lesionada/o", "Injured"], "Enferma": ["Doente", "Ill"], "Enfermo": ["Doente", "Ill"], "Enferma/o": ["Doente", "Ill"], "No disponible": ["Indisponível", "Unavailable"], "Puede entrenar y jugar con normalidad.": ["Pode treinar e jogar normalmente.", "Can train and play as normal."], "Estado": ["Estado", "Status"], "Qué tiene": ["O que tem", "What's wrong"], "Desde": ["Desde", "Since"], "Vuelta prevista": ["Retorno previsto", "Expected return"], "Nota para el cuerpo técnico": ["Nota para a comissão técnica", "Note for the staff"], "Guardar": ["Salvar", "Save"], "Estado guardado": ["Estado salvo", "Status saved"], "Objetivos individuales": ["Objetivos individuais", "Individual goals"], "＋ Objetivo": ["＋ Objetivo", "＋ Goal"], "Nuevo objetivo": ["Novo objetivo", "New goal"], "Objetivo": ["Objetivo", "Goal"], "Área": ["Área", "Area"], "Plazo": ["Prazo", "Deadline"], "Conectar con evaluación": ["Conectar com avaliação", "Link to evaluation"], "Acción de Videoanálisis": ["Ação da Videoanálise", "Video analysis action"], "En curso": ["Em andamento", "In progress"], "En pausa": ["Em pausa", "Paused"], "Logrado": ["Alcançado", "Achieved"], "✓ Logrado": ["✓ Alcançado", "✓ Achieved"], "Seguimiento de hoy (opcional)": ["Acompanhamento de hoje (opcional)", "Today's follow-up (optional)"], "Objetivo guardado": ["Objetivo salvo", "Goal saved"], "— Ninguna —": ["— Nenhuma —", "— None —"], "Técnica": ["Técnica", "Technical"], "Táctica": ["Tática", "Tactical"], "Física": ["Física", "Physical"], "Mental": ["Mental", "Mental"], "Otro": ["Outro", "Other"], "Fuera o en duda": ["Fora ou em dúvida", "Out or doubtful"], "Todo el plantel disponible": ["Todo o elenco disponível", "Whole available squad"], "Vence": ["Vence", "Due"], "Venció": ["Venceu", "Overdue"]});
 Object.assign(DIC_I18N,{"Minutos y rotación": ["Minutos e rodízio", "Minutes and rotation"], "Últimos 5": ["Últimos 5", "Last 5"], "Vienen sumando poco": ["Somando poucos minutos", "Low minutes lately"], "Jugaron todo los últimos 3 partidos": ["Jogaram tudo nos últimos 3 jogos", "Played every minute of the last 3"], "Titular": ["Titular", "Starter"], "Entró": ["Entrou", "Sub on"], "Banco": ["Banco", "Unused"], "No conv.": ["Não conv.", "Not called"], "Minutos": ["Minutos", "Minutes"], "% de los minutos posibles": ["% dos minutos possíveis", "% of possible minutes"], "Últ. 3": ["Últ. 3", "Last 3"], "🖼 Ficha en imagen": ["🖼 Ficha em imagem", "🖼 Match card image"], "Ficha del partido": ["Ficha do jogo", "Match card"], "Formato": ["Formato", "Format"], "Figura del partido": ["Destaque do jogo", "Player of the match"], "— Sin figura —": ["— Sem destaque —", "— None —"], "Historia (1080×1920)": ["Story (1080×1920)", "Story (1080×1920)"], "Cuadrado (1080×1080)": ["Quadrado (1080×1080)", "Square (1080×1080)"], "⬇ Descargar imagen": ["⬇ Baixar imagem", "⬇ Download image"], "Compartir…": ["Compartilhar…", "Share…"], "Imagen descargada": ["Imagem baixada", "Image downloaded"], "Imagen lista para mandar por WhatsApp o subir a redes, con el resultado, los goles, la formación y la figura.": ["Imagem pronta para WhatsApp ou redes, com resultado, gols, escalação e destaque.", "Image ready for WhatsApp or social media, with the score, goals, line-up and player of the match."]});
