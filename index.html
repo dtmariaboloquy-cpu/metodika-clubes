@@ -3444,8 +3444,9 @@ async function informeTemporadaPDF(j){
   doc.save(arch);
 }
 function reducirImg(file,cb){const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const m=520,k=Math.max(1,Math.max(img.width,img.height)/m),c=document.createElement('canvas');c.width=Math.round(img.width/k);c.height=Math.round(img.height/k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const png=/png|gif|webp|svg/.test(file.type);let d=c.toDataURL(png?'image/png':'image/jpeg',.8);if(png&&d.length>220000)d=c.toDataURL('image/webp',.85);cb(d,c.width,c.height)};img.onerror=()=>aviso('No se pudo leer esa imagen');img.src=fr.result};fr.readAsDataURL(file)}
+const FOTO_PX=360;
 function reducirFoto(file,cb){
-  const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),m=240,k=Math.max(img.width,img.height)/m;c.width=Math.round(img.width/Math.max(1,k));c.height=Math.round(img.height/Math.max(1,k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};img.src=fr.result};fr.readAsDataURL(file);
+  const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),l=Math.min(img.width,img.height),N=Math.min(FOTO_PX,l);c.width=c.height=N;const q=c.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(img,(img.width-l)/2,Math.max(0,(img.height-l)*.3),l,l,0,0,N,N);cb(c.toDataURL('image/jpeg',.86))};img.src=fr.result};fr.readAsDataURL(file);
 }
 function editarJugador(j){
   const n=!j;j=j||{id:uid(),nombre:'',apellido:'',dorsal:'',posicion:POSICIONES[3],categoria:CATN(),nacimiento:'',pie:'Derecho',altura:'',foto:'',obs:''};
@@ -3860,6 +3861,7 @@ async function sesionPDF(s,btn,op){op=op||{};const etqB=btn?btn.textContent:'';
     T(9,'bold',TX);doc.text(((club.nombre||'')+' · '+CATN()).toUpperCase(),x,15);T(22,'bold',TX);doc.text(doc.splitTextToSize((tituloSes(s)).toUpperCase(),PW-x-M).slice(0,2),x,26);
     T(10,'normal',TX);doc.text(fFecha(s.fecha)+(s.hora?' · '+s.hora:'')+(m?' · '+m.nombre:''),x,40);return 56};
   // imagen de cada diagrama
+  await escudoListo();
   const imgPz=async (pz,tt)=>{try{const nmb=op.nombres&&tt&&tt.pech;const [W,H]=FORMATOS[pz.formato]||[40,30],pad=Math.max(W,H)*.045,ar=(W+pad*2)/(H+pad*2);const conP=tt&&tt.pech&&Object.values(tt.pech).some(l=>l&&l.length);const im=await svgAImagen(conP?svgPizarra(pzConNombres(pz,tt,!!op.nombres),{mini:true,nombres:!!op.nombres}):svgPizarra(JSON.parse(JSON.stringify(pz)),{mini:true}));const c=document.createElement('canvas');c.width=1000;c.height=Math.round(1000/ar);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return {url:c.toDataURL('image/jpeg',.88),ar}}catch(e){return null}};
   // --- Página 1: resumen ---
   let y=cab(false);
@@ -4430,6 +4432,7 @@ function conoJ(e,x,y,r,c){if(e.ori==null||e.ori==='')return '';const L=r*4.4,A=3
 function fotoDeJ(id){const j=S&&S.jugadores&&S.jugadores.find(z=>z.id===id);return j&&j.foto||''}
 /* escudo sin el fondo cuadrado (para la marca de agua de la cancha): se borra el color del borde desde afuera hacia adentro */
 const ESC_L={src:'',url:'',trab:false};
+function escudoListo(){const src=(typeof S!=='undefined'&&S.club&&S.club.escudo)||'';if(!src)return Promise.resolve();escudoLimpio(src);return new Promise(ok=>{let n=0;const v=()=>{if(ESC_L.url||!ESC_L.trab||++n>60)ok();else setTimeout(v,50)};v()})}
 function escudoLimpio(src){if(ESC_L.src===src&&ESC_L.url)return ESC_L.url;if(ESC_L.trab&&ESC_L.src===src)return '';ESC_L.src=src;ESC_L.url='';ESC_L.trab=true;
   const im=new Image();im.onload=()=>{try{const M=360,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);ESC_L.url=quitarFondoPro(c).toDataURL('image/png')}catch(e){ESC_L.url=src}ESC_L.trab=false;try{if(typeof ruta!=='undefined'&&ruta==='pizarra'&&typeof redibujar==='function')redibujar();else if(typeof pintar==='function')pintar()}catch(e){}};
   im.onerror=()=>{ESC_L.url=src;ESC_L.trab=false};im.src=src;return ''}
@@ -5812,13 +5815,23 @@ function estadoFigura(pz,e,frame,over,ahora){
     const ft=Math.max(0,Math.min(1,(ahora%1400)/1400));return {vista:'perfil',dir,accion:ac,t:mov?f:ft}}
   return mov?{...v,accion:lleva||ac==='conduce'?'conduce':'corre',t:fase}:{vista:'frente',dir:1,accion:'parada',t:0}
 }
+/* disco táctico 3D para la vista TV y el video (reemplaza a los muñecos; figura() queda para lesiones) */
+let DISCO_N=0;
+function discoSVG(rol,kit,num,cx,cy,R){
+  const u='dk'+(++DISCO_N),top=kit.c1||'#FFFFFF',rim=rol==='jug'?'#FFD400':rol==='arq'?figOsc(top,.62):figOsc(top,.58),ry=R*.42,h=R*.3;
+  const claro=lumHex(top)>185,tc=claro?'#141412':'#FFFFFF',ts=claro?'rgba(255,255,255,.7)':'rgba(0,0,0,.75)';
+  const e0=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let o=`<defs><radialGradient id="${u}" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></radialGradient><linearGradient id="${u}b" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>`;
+  o+=`<ellipse cx="${cx}" cy="${cy+h*.35}" rx="${R*1.12}" ry="${ry*1.18}" fill="#000" opacity=".34"/>`;
+  o+=`<path d="M${cx-R} ${cy-h} V${cy} A${R} ${ry} 0 0 0 ${cx+R} ${cy} V${cy-h}Z" fill="${rim}"/><path d="M${cx-R} ${cy-h} V${cy} A${R} ${ry} 0 0 0 ${cx+R} ${cy} V${cy-h}Z" fill="url(#${u}b)"/>`;
+  o+=`<ellipse cx="${cx}" cy="${cy-h}" rx="${R}" ry="${ry}" fill="${top}"/><ellipse cx="${cx}" cy="${cy-h}" rx="${R}" ry="${ry}" fill="url(#${u})"/><ellipse cx="${cx}" cy="${cy-h}" rx="${R*.97}" ry="${ry*.95}" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="${R*.05}"/>`;
+  if(num!==undefined&&num!==''){const fs=R*(String(num).length>2?.5:.62);o+=`<text x="${cx}" y="${cy-h+fs*.36}" text-anchor="middle" font-family="Barlow Condensed,Barlow,Arial" font-weight="800" font-size="${fs}" fill="${tc}" stroke="${ts}" stroke-width="${fs*.12}" paint-order="stroke">${e0(num)}</text>`}
+  return o}
 function figuraPieza(pz,e,x,y,r,frame,over,ahora){
   const {rol,kit}=kitPieza(e),st=estadoFigura(pz,e,frame,over,ahora),sc=r*3.5/440,esc=S.club&&S.club.escudo&&rol==='jug'&&(S.club.figura||{}).escudo!==false;
   const e0=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  let s=`<g data-fid="${e0(e.id)}"><ellipse cx="${x}" cy="${y+r*.04}" rx="${r*.62}" ry="${r*.2}" fill="rgba(0,0,0,.38)"/>`;
-  s+=`<g transform="translate(${(x-100*sc).toFixed(2)} ${(y-448*sc).toFixed(2)}) scale(${sc.toFixed(4)})">${figura(lookClub(),kit,{...st,rol,num:e.n,apellido:e.nombre||'',escudo:esc?'escClub':null})}</g>`;
-  if(e.n!==undefined&&e.n!==''){const by=y-436*sc-r*.38,br=r*.3,tx=tintaSobre(kit.c1);s+=`<circle cx="${x}" cy="${by}" r="${br}" fill="${kit.c1}" stroke="#fff" stroke-width="${r*.06}"/><text x="${x}" y="${by+br*.36}" text-anchor="middle" font-family="Barlow Condensed,Arial" font-weight="800" font-size="${br*1.05}" fill="${tx}">${e0(e.n)}</text>`}
-  if(e.nombre){const fs=r*.42,w=Math.max(r*1.2,String(e.nombre).length*fs*.56+fs*.9);s+=`<rect x="${x-w/2}" y="${y+r*.28}" width="${w}" height="${fs*1.45}" rx="${fs*.72}" fill="rgba(18,19,16,.82)"/><text x="${x}" y="${y+r*.28+fs*1.06}" text-anchor="middle" font-family="Barlow,Arial" font-weight="700" font-size="${fs}" fill="#fff">${e0(e.nombre)}</text>`}
+  let s=`<g data-fid="${e0(e.id)}">`+discoSVG(rol,kit,e.n,x,y,r*.82);
+  if(e.nombre){const fs=r*.42,w=Math.max(r*1.2,String(e.nombre).length*fs*.56+fs*.9);s+=`<rect x="${x-w/2}" y="${y+r*.5}" width="${w}" height="${fs*1.45}" rx="${fs*.28}" fill="rgba(18,19,16,.86)"/><text x="${x}" y="${y+r*.5+fs*1.06}" text-anchor="middle" font-family="Barlow,Arial" font-weight="700" font-size="${fs}" fill="#fff">${e0(e.nombre)}</text>`}
   return s+'</g>'}
 /* misma figura convertida en imagen (para el video), con memoria */
 const FIG_CACHE=new Map();
@@ -5826,7 +5839,7 @@ async function figuraImg(e,st){
   const {rol,kit}=kitPieza(e),L=lookClub(),esc=S.club&&S.club.escudo&&rol==='jug'&&(S.club.figura||{}).escudo!==false,tq=st.accion==='parada'?0:Math.floor(st.t*8)/8;
   const key=JSON.stringify([L,kit,rol,e.n,e.nombre,st.vista,st.dir,st.accion,tq,esc]);
   if(FIG_CACHE.has(key))return FIG_CACHE.get(key);
-  const sv=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 470" width="200" height="470"><defs>${esc?`<image id="escClub" href="${S.club.escudo}" width="16" height="16" preserveAspectRatio="xMidYMid meet"/>`:''}</defs>${figura(L,kit,{...st,t:tq,rol,num:e.n,apellido:e.nombre||'',escudo:esc?'escClub':null})}</svg>`;
+  const sv=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 470" width="200" height="470">${discoSVG(rol,kit,e.n,100,448,90)}</svg>`;
   const im=await svgAImagen(sv).catch(()=>null);if(FIG_CACHE.size>600)FIG_CACHE.clear();FIG_CACHE.set(key,im);return im}
 /* ventana para elegir cómo se ven */
 function ajustesMunecos(){
@@ -5980,7 +5993,7 @@ function barraRapida(){
     ${chip('prMia',mia,'＋ '+J('Sg').replace(/^./,c=>c.toUpperCase()),'Tocá y después tocá la cancha: va con el próximo número libre')}${chip('prRiv',riv,'＋ Rival','Rival con el próximo número libre')}${chip('prArq','#F08A24','＋ '+(RAMA()==='M'?'Arquero':'Arquera'),'Arquera con el 1 (o el próximo libre)')}
     <button class="pr-b" id="prBola" title="Pelota">${ic('pelota')}</button><button class="pr-b" id="prEq" title="Equipo completo en un sistema">${ic('equipo')} Equipo</button><button class="pr-b ${PZ.fichaEst==='camiseta'?'on':''}" id="prFicha" title="Fichas como círculo o como camiseta">${ic(PZ.fichaEst==='camiseta'?'camiseta':'jug')} ${PZ.fichaEst==='camiseta'?'Camiseta':'Círculo'}</button><button class="pr-b" id="prCancha" title="Estilo de cancha">${ic('cancha')}</button>
     <span class="pr-sep"></span>
-    <button class="pr-b ${PZ.offside?'on':''}" id="prFj" title="Línea de fuera de juego automática">${ic('bandera')} Fuera de juego</button><button class="pr-b ${PZ_TV?'on':''}" id="prTv" title="Ver la cancha inclinada, como en la TV">${ic('tv')} TV</button>${PZ_TV?`<select class="pr-b" id="prAng" title="Ángulo de cámara">${opts([['22','Cámara alta'],['34','Cámara TV'],['48','Cámara baja'],['lat','Desde el costado']],String(PZ_TVANG))}</select>`:''}<button class="pr-b" id="prMun" title="Cómo se ven las figuras en la vista TV y en el video">${ic('persona')}</button><button class="pr-b ${PZ_FULL?'on':''}" id="prAmp" title="Pizarra a pantalla completa: la cancha bien grande (Esc para salir)">${ic('amplia')} ${PZ_FULL?'Normal':'Amplia'}</button>
+    <button class="pr-b ${PZ.offside?'on':''}" id="prFj" title="Línea de fuera de juego automática">${ic('bandera')} Fuera de juego</button><button class="pr-b ${PZ_TV?'on':''}" id="prTv" title="Ver la cancha inclinada, como en la TV">${ic('tv')} TV</button>${PZ_TV?`<select class="pr-b" id="prAng" title="Ángulo de cámara">${opts([['22','Cámara alta'],['34','Cámara TV'],['48','Cámara baja'],['lat','Desde el costado']],String(PZ_TVANG))}</select>`:''}<button class="pr-b ${PZ_FULL?'on':''}" id="prAmp" title="Pizarra a pantalla completa: la cancha bien grande (Esc para salir)">${ic('amplia')} ${PZ_FULL?'Normal':'Amplia'}</button>
     <span class="pr-z"><button class="pr-b" id="pzZMenos" title="Alejar" ${PZV.s===1?'disabled':''}>−</button><b id="pzZNiv">${Math.round(PZV.s*100)}%</b><button class="pr-b" id="pzZMas" title="Acercar (también con Ctrl + rueda)">＋</button><button class="pr-b" id="pzZ0" title="Ver toda la cancha" ${PZV.s===1?'disabled':''}>⤢</button></span></div>`}
 function abrirElegirJug(){
   const box=$('.cancha-box');if(!box)return;let d=$('#pzPick');if(d)d.remove();d=document.createElement('div');d.id='pzPick';d.className='pz-pick';
@@ -6332,7 +6345,7 @@ function ajustarFotoCapa(src,cb){const capa=document.createElement('div');capa.c
   $('#afZ',capa).oninput=e=>{z=+e.target.value;pin()};let dr=null;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);const r=cv.getBoundingClientRect();dr={x:e.clientX,y:e.clientY,ox,oy,k:N/r.width}};cv.onpointermove=e=>{if(!dr)return;ox=dr.ox+(e.clientX-dr.x)*dr.k;oy=dr.oy+(e.clientY-dr.y)*dr.k;pin()};cv.onpointerup=()=>dr=null;
   cv.onwheel=e=>{e.preventDefault();z=Math.max(.5,Math.min(3,z*(e.deltaY<0?1.06:.94)));$('#afZ',capa).value=z;pin()};
   capa.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>capa.remove());
-  $('#afOk',capa).onclick=()=>{const o=document.createElement('canvas');o.width=o.height=240;o.getContext('2d').drawImage(cv,0,0,240,240);capa.remove();cb(o.toDataURL('image/jpeg',.85))}}
+  $('#afOk',capa).onclick=()=>{const o=document.createElement('canvas');o.width=o.height=FOTO_PX;const q=o.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(cv,0,0,FOTO_PX,FOTO_PX);capa.remove();cb(o.toDataURL('image/jpeg',.86))}}
 function ajustarImagen(src,op,cb){op=op||{};const circ=op.forma==='circulo',OUT=op.tam||320;let z=1,ox=0,oy=0,fondo=op.quitar!==false&&!circ,img=new Image(),limpia=null;
   modal(op.titulo||'Ajustar imagen',`<div class="aj-w"><div class="aj-prev ${circ?'circ':''}" id="ajP"><canvas id="ajC" width="560" height="560"></canvas></div>
     <div class="aj-ctl"><label class="campo">Tamaño<input type="range" id="ajZ" min="0.4" max="3" step="0.02" value="1"></label>
@@ -8650,10 +8663,10 @@ function semanaMicro(m,ses){
 function sesionesModelo(){
   const elegir=(mod,tipo,usados)=>{const c=S.tareas.filter(t=>!t.abp&&t.tipo===tipo&&!usados.has(t.id));return c.find(t=>mod.k.test(t.titulo+' '+t.objetivo+' '+(t.contenido||'')))||c[0]||null};
   modal('Sesiones modelo',`<p class="sub" style="margin:0 0 12px">Sesiones de 4 tareas armadas por contenido. Metodika elige tareas de tu biblioteca: después podés cambiar cualquiera.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px">${SES_MODELO.map((mod,i)=>{const us=new Set(),ts=mod.t.map(tp=>{const x=elegir(mod,tp,us);if(x)us.add(x.id);return [tp,x]});return `<div class="panel" style="padding:12px;margin:0"><b style="font-size:15px">${esc(mod.n)}</b><div style="margin:8px 0;font-size:13px">${ts.map(([tp,x],k)=>`<div style="padding:3px 0"><b>T${k+1}</b> ${esc(tp)}${x?`<div class="sub" style="font-size:12px;margin-left:22px">${esc(x.titulo)}</div>`:'<div class="sub" style="font-size:12px;margin-left:22px;color:#D0402F">sin tarea de este tipo</div>'}</div>`).join('')}</div><button class="btn pri chico" data-usm="${i}">Usar sesión</button></div>`}).join('')}</div>`,{ancho:true,alMontar:m=>{
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px">${SES_MODELO.map((mod,i)=>{const us=new Set(),ts=mod.t.map(tp=>{const x=elegir(mod,tp,us);if(x)us.add(x.id);return [tp,x]});return `<div class="panel" style="padding:12px;margin:0"><b style="font-size:15px">${esc(contLbl(mod.n))}</b><div style="margin:8px 0;font-size:13px">${ts.map(([tp,x],k)=>`<div style="padding:3px 0"><b>T${k+1}</b> ${esc(tp)}${x?`<div class="sub" style="font-size:12px;margin-left:22px">${esc(x.titulo)}</div>`:'<div class="sub" style="font-size:12px;margin-left:22px;color:#D0402F">sin tarea de este tipo</div>'}</div>`).join('')}</div><button class="btn pri chico" data-usm="${i}">Usar sesión</button></div>`}).join('')}</div>`,{ancho:true,alMontar:m=>{
     $$('[data-usm]',m).forEach(b=>b.onclick=()=>{const mod=SES_MODELO[+b.dataset.usm],us=new Set(),tareas=mod.t.map(tp=>{const x=elegir(mod,tp,us);if(x)us.add(x.id);return x}).filter(Boolean).map(x=>({tareaId:x.id,min:+x.duracion||12}));
       const mic=[...SMc()].find(mm=>deIso(mm.inicio)<=HOY&&HOY<=deIso(mm.fin));
-      const s={id:uid(),microId:mic?mic.id:'',fecha:iso(HOY),hora:'18:30',titulo:mod.n,objetivo:mod.n,contenidos:mic?[mic.foco]:[],tareas,rpe:mod.rpe,obs:'',jugadores:SJ().map(j=>j.id)};
+      const s={id:uid(),microId:mic?mic.id:'',fecha:iso(HOY),hora:'18:30',titulo:contLbl(mod.n),objetivo:contLbl(mod.n),contenidos:mic?[mic.foco]:[],tareas,rpe:mod.rpe,obs:'',jugadores:SJ().map(j=>j.id)};
       cerrarModal();editarSesion(s);aviso('Revisá la fecha y las tareas, y tocá Guardar')})}});
 }
 function usarSemanaTipo(){
@@ -9775,5 +9788,15 @@ else{
 
 </script>
 
-<style id="pech-mobile-fix">@media (max-width:760px){.modal{max-height:85vh;overflow-y:auto}}.pc-tabs{position:sticky !important;top:0 !important;background:var(--carta);z-index:99;padding:4px 0;margin-bottom:6px;border-bottom:1px solid #333}.pc-tabs.seg{overflow:visible}</style></body>
+<style id="pech-mobile-fix">@media (max-width:760px){.modal{max-height:85vh;overflow-y:auto}}.pc-tabs{position:sticky !important;top:0 !important;background:var(--carta);z-index:99;padding:4px 0;margin-bottom:6px;border-bottom:1px solid var(--linea)}.pc-tabs.seg{overflow:visible}</style><style id="f1-44px">/* Fase 1 · todos los toques de 44 px o más en pantallas táctiles */
+@media (pointer:coarse){
+ .btn,.btn.chico{min-height:44px}
+ .btn.chico{min-width:44px;justify-content:center}
+ .modal-cab .x,.btn.x{min-width:44px;min-height:44px;justify-content:center}
+ .seg button,.tabs>button,.cal-modo button,.cal-f,.mp-cancha{min-height:44px}
+ .cal-ev{min-height:44px}
+ .cs{min-height:44px}
+ .cn{min-height:44px;display:inline-flex;align-items:center}
+ select,input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],input[type=email],input[type=password],input[type=tel],input[type=url]{min-height:44px}
+}</style></body>
 </html>
