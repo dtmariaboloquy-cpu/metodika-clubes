@@ -3983,7 +3983,36 @@ async function sesionPDF(s,btn,op){op=op||{};const etqB=btn?btn.textContent:'';
     if(ta.objetivo){T(9.5,'bold');const l=doc.splitTextToSize(G(ta.objetivo),tw).slice(0,2);doc.text(l,tx,ty);ty+=l.length*4.4+2}
     const lim=bot-ty;T(8.8,'normal');let ld=doc.splitTextToSize(G(ta.descripcion||''),tw);const maxL=Math.max(4,Math.floor((lim-26)/3.9));if(ld.length>maxL){ld=ld.slice(0,maxL);ld[maxL-1]=ld[maxL-1].replace(/\s*\S*$/,'')+'…'}doc.text(ld,tx,ty);ty+=ld.length*3.9+3;
     const cons=G(ta.consignas||'').split('\n').filter(Boolean).slice(0,6);if(cons.length){T(7.5,'bold',COL);doc.text(tr3('CONSIGNAS','INSTRUÇÕES','INSTRUCTIONS'),tx,ty);ty+=4.5;T(8.8,'normal');cons.forEach(c=>{const l=doc.splitTextToSize('• '+c,tw).slice(0,2);if(ty+l.length*3.9<bot){doc.text(l,tx,ty);ty+=l.length*3.9}})}
-    {const P=t.pech||{},GG=gruposTarea(ta).filter(g=>(P[g.c]||[]).length);if(GG.length){T(7.5,'bold',COL);if(ty+6<bot){doc.text(G(tr3('PECHERAS','COLETES','BIBS')),tx,ty+1.5);ty+=6}GG.forEach(g=>{const l=doc.splitTextToSize(G(g.n)+': '+P[g.c].map(id=>{const j=jugador(id);return j?((j.dorsal?j.dorsal+' ':'')+(j.apellido||j.nombre)):''}).filter(Boolean).join(', '),tw).slice(0,3);if(ty+l.length*3.9<bot){T(8.8,'normal');doc.text(l,tx,ty);ty+=l.length*3.9+1}})}}
+    const P=t.pech||{},grupos=gruposTarea(ta).filter(g=>(P[g.c]||[]).length);
+    if(grupos.length){
+      const encabezado=tr3('PECHERAS','COLETES','BIBS');
+      const textos=grupos.map(g=>G(g.n)+': '+P[g.c].map(jugador).filter(Boolean)
+        .map(j=>(j.dorsal?j.dorsal+' ':'')+(j.apellido||j.nombre)).join(', '));
+      T(8.8,'normal');
+      const renglones=textos.map(texto=>doc.splitTextToSize(texto,tw));
+      const alto=6+renglones.reduce((total,lineas)=>total+lineas.length*3.9+1,0);
+      if(ty+alto<=bot){
+        T(7.5,'bold',COL);doc.text(encabezado,tx,ty+1.5);ty+=6;
+        T(8.8,'normal');
+        for(const lineas of renglones){doc.text(lineas,tx,ty);ty+=lineas.length*3.9+1}
+      }else{
+        const continuar=()=>{
+          pie(String(pag));doc.addPage();pag++;ty=cab(true);
+          T(10,'bold',COL);doc.text(encabezado+' · '+tr3('TAREA','TAREFA','DRILL')+' '+(i+1),M,ty);ty+=6;
+          T(12,'bold');const titulo=doc.splitTextToSize(G(ta.titulo),PW-2*M);
+          doc.text(titulo,M,ty);ty+=titulo.length*5+4;T(8.8,'normal');
+        };
+        continuar();
+        for(const texto of textos){
+          for(const linea of doc.splitTextToSize(texto,PW-2*M)){
+            if(ty>PH-18)continuar();
+            doc.text(linea,M,ty);ty+=3.9;
+          }
+          ty+=1;
+        }
+        pie(String(pag));slot=0;continue;
+      }
+    }
     if(slot===0&&i<tareas.length-1){doc.setDrawColor(225,222,214);doc.setLineDashPattern([1.5,1.5],0);doc.line(M,PH/2,PW-M,PH/2);doc.setLineDashPattern([],0)}
     slot=slot?0:1;if(slot===0||i===tareas.length-1)pie(String(pag))}
   const nom=((s.titulo||'sesion')+'-'+(s.fecha||'')).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
