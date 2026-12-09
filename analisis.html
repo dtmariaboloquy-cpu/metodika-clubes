@@ -591,6 +591,8 @@ document.addEventListener("DOMContentLoaded", ()=>{
   function newId(){ return (Date.now().toString(36) + Math.random().toString(36).slice(2,10)); }
 
   const assets = {
+    /* 72 · Espacio del club: cada trozo suma su tamaño al contador del club (clubes/{c}/uso/espacio)
+       en la misma escritura. Las reglas de Firebase controlan que la cuenta sea exacta y que no pase el tope. */
     async upload(file, opts){
       const db = getFs();
       const type = (opts && opts.type) || file.type || "application/octet-stream";
@@ -598,10 +600,24 @@ document.addEventListener("DOMContentLoaded", ()=>{
       const id = newId();
       const n = Math.max(1, Math.ceil(u8.length / CHUNK));
       const base = db.collection(P()+"scouting-blobs").doc(id);
-      for (let i=0;i<n;i++){
-        await base.collection("partes").doc(String(i)).set({d: bytesToB64(u8.subarray(i*CHUNK,(i+1)*CHUNK))});
+      const trozos = []; for (let i=0;i<n;i++) trozos.push(bytesToB64(u8.subarray(i*CHUNK,(i+1)*CHUNK)));
+      const total = trozos.reduce((a,t)=>a+t.length,0);
+      const esp = await espacio.leer();
+      if (esp && esp.bytes + total > esp.tope) { const e = new Error("tope"); e.code = "tope"; e.esp = esp; throw e; }
+      const hechos = [];
+      try {
+        for (let i=0;i<n;i++){
+          const b = db.batch();
+          b.set(base.collection("partes").doc(String(i)), {d: trozos[i]});
+          b.set(espacio.ref(), {bytes: firebase.firestore.FieldValue.increment(trozos[i].length)}, {merge:true});
+          await b.commit(); hechos.push(i);
+        }
+        await base.set({type, size:u8.length, partes:n, creado:new Date().toISOString()});
+      } catch(e) {
+        for (const i of hechos) { try { await espacio.borrarTrozo(base.collection("partes").doc(String(i)), id, String(i), trozos[i].length); } catch(x) {} }
+        if (e && e.code === "permission-denied") { const x = new Error("tope"); x.code = "tope"; x.esp = await espacio.leer().catch(()=>null); throw x; }
+        throw e;
       }
-      await base.set({type, size:u8.length, partes:n, creado:new Date().toISOString()});
       urls[id] = URL.createObjectURL(new Blob([u8],{type}));
       return {id, url: urls[id]};
     },
@@ -610,11 +626,34 @@ document.addEventListener("DOMContentLoaded", ()=>{
       const db = getFs();
       const base = db.collection(P()+"scouting-blobs").doc(id);
       const partes = await base.collection("partes").get();
-      for (const d of partes.docs) await d.ref.delete();
+      for (const d of partes.docs) await espacio.borrarTrozo(d.ref, id, d.id, String((d.data()||{}).d||"").length);
       await base.delete();
       if (urls[id]) { URL.revokeObjectURL(urls[id]); delete urls[id]; }
     }
   };
+  const espacio = {
+    ref(){ return getFs().doc(P()+"uso/espacio"); },
+    /* uso actual y tope del club; si el contador no existe, se crea con lo que ya hay guardado */
+    async leer(){
+      const fsx = getFs(); const s = await espacio.ref().get();
+      let tope = 100*1048576;
+      try { const cid = (P().match(/^clubes\/([^/]+)\//)||[])[1]; if (cid) { const pl = await fsx.collection("planes").doc(cid).get(); const t = pl.exists && pl.data().topeMB; if (Number.isInteger(t) && t > 0) tope = t*1048576; } } catch(e) {}
+      if (s.exists) return {bytes: +s.data().bytes || 0, tope};
+      let bytes = 0;
+      try { const q = await fsx.collection(P()+"scouting-blobs").get();
+        q.docs.forEach(x=>{ const m = x.data()||{}, sz = +m.size||0, k = Math.max(1, Math.ceil(sz/CHUNK)); for (let i=0;i<k;i++){ const L = Math.min(CHUNK, sz - i*CHUNK); bytes += 4*Math.ceil(Math.max(0,L)/3); } }); } catch(e) {}
+      try { await espacio.ref().set({bytes}); } catch(e) {}
+      return {bytes, tope};
+    },
+    /* borra un trozo y descuenta exactamente su tamaño, en la misma escritura */
+    async borrarTrozo(ref, bid, bp, largo){
+      const b = getFs().batch(); b.delete(ref);
+      const s = await espacio.ref().get();
+      if (s.exists) b.set(espacio.ref(), {bytes: firebase.firestore.FieldValue.increment(-largo), bid, bp}, {merge:true});
+      await b.commit();
+    }
+  };
+  window.__mtkEspacio = espacio;
 
   const db = {
     collection: p => getFs().collection(P()+p),
@@ -1886,7 +1925,7 @@ async function uploadFiles(files, secId){
       changed(); refreshShots(secId);
     } catch(e) {
       setStatus("err","No se pudo subir el recorte");
-      msg().textContent = e && e.code==="quota_exceeded" ? "Se llenó el espacio de recortes. Quitá alguno que no uses." : "No se pudo subir. Probá de nuevo en un rato.";
+      msg().textContent = e && e.code==="tope" ? "El club llegó al tope de espacio en la nube" + (e.esp ? " (" + Math.round(e.esp.bytes/1048576) + " de " + Math.round(e.esp.tope/1048576) + " MB)" : "") + ". Quitá recortes que no uses o pedí más espacio a Metodika." : e && e.code==="quota_exceeded" ? "Se llenó el espacio de recortes. Quitá alguno que no uses." : "No se pudo subir. Probá de nuevo en un rato.";
     }
   }
 }
