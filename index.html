@@ -62,6 +62,8 @@
 @media(max-width:600px){.t1-serie.t34-sello,.t1-serie.t35-poli{font-size:12.5px;padding:5px 5px 5px 10px;gap:6px}.t1-serie.t34-sello button,.t1-serie.t35-poli button{padding:0 10px}}
 
 .t36-seg{flex-wrap:wrap}.t36-seg button{min-height:36px}#pzBurb .t36b{min-width:44px;min-height:44px}#pzBurb .t36b.activo{background:#FFD400;color:#141412}
+
+.t37-seg{flex-wrap:wrap}.t37-seg button{min-height:40px}.t37-seg small{opacity:.7;font-weight:600}
 </style>
 <style>.bus-q{display:inline-flex;gap:6px;align-items:center;flex-wrap:nowrap;max-width:100%}.bus-q input{min-width:0;flex:1 1 auto}.bus-q .btn{flex:none;min-height:44px}#pizWrap.rap-off .pz-rapida>button.pr-b.pr-3d{display:inline-flex!important}</style>
 <style>.cancha-box:has(.pz-onb){position:relative}.pz-onb{pointer-events:none;position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:40;width:min(560px,calc(100% - 16px));box-sizing:border-box;margin:0;padding:8px 10px;border-radius:12px;background:rgba(20,20,18,.86);color:#fff;border:1px solid rgba(255,212,0,.55);font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25)}.pz-onb-t{display:flex;align-items:center;gap:8px}.pz-onb-t b{flex:1}.pz-onb-x{border:0;background:transparent;color:inherit;opacity:.8;cursor:pointer;min-width:44px;min-height:36px;font-size:15px}.pz-onb ol{display:flex;gap:6px;list-style:none;margin:6px 0;padding:0;flex-wrap:wrap}.pz-onb li{display:flex;align-items:center;gap:6px;padding:3px 9px 3px 4px;border-radius:999px;background:rgba(255,255,255,.08);opacity:.75}.pz-onb li i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:12px;font-weight:800}.pz-onb li.act{opacity:1;background:rgba(255,212,0,.18);outline:1px solid rgba(255,212,0,.6)}.pz-onb li.act i{background:#FFD400;color:#141412}.pz-onb li.ok{opacity:1}.pz-onb li.ok i{background:#2E9E4F;color:#fff}.pz-onb button{pointer-events:auto}.pz-onb-tx{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pz-onb-tx span{flex:1;min-width:180px}.pz-onb .btn{min-height:40px}.pz-onb.fin{border-color:#2E9E4F}@media (max-width:600px){.pz-onb{font-size:12.5px;padding:6px 8px}.pz-onb ol{margin:4px 0}.pz-onb li span{font-size:12px}}@media (max-height:500px){.pz-onb{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;top:4px;font-size:12px;width:min(520px,calc(100% - 16px))}.pz-onb ol{display:none}.pz-onb-t{order:2}.pz-onb-t b{display:none}.pz-onb.fin .pz-onb-t b{display:inline}.pz-onb.fin .pz-onb-tx{display:none}.pz-onb-tx{flex:1;flex-wrap:nowrap}.pz-onb-tx span{min-width:0}.pz-onb .btn{min-height:36px;padding:4px 10px}.pz-onb-x{min-height:36px}}</style>
@@ -4997,7 +4999,7 @@ const ESTILOS_CANCHA={
   tactica:{n:'Táctica azul',a:'#0E2A47',b:'#11304F',l:'#9CC3EA'},
   blanca:{n:'Blanca (para imprimir)',a:'#F7F6F1',b:'#EEECE4',l:'#2B3440'}
 };
-function estiloPz(){const e=(typeof S!=='undefined'&&S&&S.club&&S.club.pizarraEstilo)||{};const tipo=ESTILOS_CANCHA[e.tipo]?e.tipo:'cesped',b=ESTILOS_CANCHA[tipo];return {tipo,...b,l:e.lineas||b.l,logo:e.logo!==false,op:e.op??7,tam:e.tam??45}}
+function estiloPz(){const e=(typeof S!=='undefined'&&S&&S.club&&S.club.pizarraEstilo)||{};const tipo=ESTILOS_CANCHA[e.tipo]?e.tipo:'cesped',b=ESTILOS_CANCHA[tipo],hx=(v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v)?v.toUpperCase():'');return {tipo,...b,a:hx(e.a)||b.a,b:hx(e.b)||b.b,l:e.lineas||b.l,logo:e.logo!==false,op:e.op??7,tam:e.tam??45}}
 function tono(hex,f){if(!hex||hex[0]!=='#'||hex.length<7)return hex;const n=parseInt(hex.slice(1,7),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,a=Math.abs(f);r=Math.round(r+(t-r)*a);g=Math.round(g+(t-g)*a);b=Math.round(b+(t-b)*a);return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}
 const DEFS_MAT=`<radialGradient id="gBola" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient><pattern id="redMat" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="rgba(255,255,255,.12)"/><path d="M0 0L3 3M3 0L0 3" stroke="#fff" stroke-opacity=".6" stroke-width=".35"/></pattern>`;
 let _idMat=0;
@@ -5562,15 +5564,16 @@ VISTAS.pizarra=el=>{
   conectarCancha();pintarSel();
 };
 function configCancha(){
-  const e0=estiloPz();let T={tipo:e0.tipo,lineas:e0.l,logo:e0.logo,op:e0.op,tam:e0.tam};const hayEsc=!!S.club.escudo;const CAM={...camisetaClub()};
+  const e0=estiloPz();let T={tipo:e0.tipo,lineas:e0.l,logo:e0.logo,op:e0.op,tam:e0.tam,ca:e0.a,cb:e0.b};const hayEsc=!!S.club.escudo;const CAM={...camisetaClub()};
   const vacio=normalizar({formato:'11 vs 11',elementos:[],flechas:[],zonas:[],textos:[],pasos:[],lineas:[],fondo:''});
-  const est=()=>{const b=ESTILOS_CANCHA[T.tipo];return {tipo:T.tipo,...b,l:T.lineas||b.l,logo:T.logo,op:T.op,tam:T.tam}};
+  const est=()=>{const b=ESTILOS_CANCHA[T.tipo];return {tipo:T.tipo,...b,a:T.ca||b.a,b:T.cb||b.b,l:T.lineas||b.l,logo:T.logo,op:T.op,tam:T.tam}};
   modal('Diseño de la cancha',`<p class="sub" style="margin:0 0 10px">Se aplica a todas las pizarras, fichas PDF y videos del club.</p>
     <div class="etq">Tipo de campo</div>
     <div class="estilos-cancha" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:6px 0 14px">${Object.entries(ESTILOS_CANCHA).map(([k2,v])=>`<button type="button" class="ct" data-est="${k2}" style="padding:6px;font:inherit;cursor:pointer;text-align:center;border:2px solid ${k2===T.tipo?'var(--tinta)':'transparent'}"><div style="border-radius:6px;overflow:hidden">${svgPizarra(vacio,{mini:true,estilo:{tipo:k2,...v,logo:T.logo,op:T.op,tam:T.tam}})}</div><span style="font-size:12.5px;font-weight:600">${v.n}</span></button>`).join('')}</div>
     <div style="display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:16px;align-items:start" class="cfg-cancha">
       <div class="cfg-ctl" style="display:flex;flex-direction:column;gap:14px;font-size:14px">
         <label>Color de las líneas<span style="display:flex;gap:8px;align-items:center;margin-top:4px"><input type="color" id="ccLin" value="${T.lineas}" style="width:48px;height:34px;padding:2px"><button type="button" class="btn chico" id="ccLinR">Original</button></span></label>
+        <div class="t37-col"><span>${T37('Colores del campo')}</span><span style="display:flex;gap:8px;align-items:center;margin-top:4px;flex-wrap:wrap"><label title="${T37('Franja 1')}"><input type="color" id="ccA" value="${T.ca}" style="width:48px;height:34px;padding:2px"></label><label title="${T37('Franja 2')}"><input type="color" id="ccB" value="${T.cb}" style="width:48px;height:34px;padding:2px"></label><button type="button" class="btn chico" id="ccSinF">${T37('Sin franjas')}</button><button type="button" class="btn chico" id="ccColR">${T37('Original')}</button></span><span class="sub" style="display:block;font-size:12px;margin-top:4px">${T37('Elegí los dos tonos de las franjas. Con «Sin franjas» queda de un solo color.')}</span></div>
         <label class="chip" style="cursor:pointer;align-self:flex-start;${hayEsc?'':'opacity:.55'}"><input type="checkbox" id="ccLogo" ${T.logo&&hayEsc?'checked':''} ${hayEsc?'':'disabled'}> Escudo del club de fondo</label>
         ${hayEsc?'':'<p class="sub" style="margin:0;font-size:12px">Para usarlo, subí el escudo en Ajustes → Datos del club.</p>'}
         <label>Opacidad del escudo <b id="ccOpV">${T.op}%</b><input type="range" id="ccOp" style="width:100%;display:block" min="0" max="40" value="${T.op}"></label>
@@ -5584,15 +5587,17 @@ function configCancha(){
     </div>
     <div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn pri" id="ccOk">Guardar diseño</button></div>`,{ancho:true,alMontar:m=>{
       const prev=()=>{const e=est();$('#ccPrev',m).style.background=e.a;$('#ccPrev',m).innerHTML=svgPizarra(PZ||vacio,{estilo:e,frame:FR||0});$('#ccOpV',m).textContent=T.op+'%';$('#ccTamV',m).textContent=T.tam+'%'};
-      $$('[data-est]',m).forEach(b=>b.onclick=()=>{T.tipo=b.dataset.est;T.lineas=ESTILOS_CANCHA[T.tipo].l;$('#ccLin',m).value=T.lineas;$$('[data-est]',m).forEach(x=>x.style.borderColor=x===b?'var(--tinta)':'transparent');prev()});
+      $$('[data-est]',m).forEach(b=>b.onclick=()=>{T.tipo=b.dataset.est;T.lineas=ESTILOS_CANCHA[T.tipo].l;$('#ccLin',m).value=T.lineas;T.ca=ESTILOS_CANCHA[T.tipo].a;T.cb=ESTILOS_CANCHA[T.tipo].b;$('#ccA',m).value=T.ca;$('#ccB',m).value=T.cb;$$('[data-est]',m).forEach(x=>x.style.borderColor=x===b?'var(--tinta)':'transparent');prev()});
       $('#ccLin',m).oninput=e=>{T.lineas=e.target.value.toUpperCase();prev()};
+      $('#ccA',m).oninput=e=>{T.ca=e.target.value.toUpperCase();prev()};$('#ccB',m).oninput=e=>{T.cb=e.target.value.toUpperCase();prev()};
+      $('#ccSinF',m).onclick=()=>{T.cb=T.ca;$('#ccB',m).value=T.cb;prev()};$('#ccColR',m).onclick=()=>{T.ca=ESTILOS_CANCHA[T.tipo].a;T.cb=ESTILOS_CANCHA[T.tipo].b;$('#ccA',m).value=T.ca;$('#ccB',m).value=T.cb;prev()};
       $('#ccLinR',m).onclick=()=>{T.lineas=ESTILOS_CANCHA[T.tipo].l;$('#ccLin',m).value=T.lineas;prev()};
       $('#ccLogo',m).onchange=e=>{T.logo=e.target.checked;prev()};
       $('#ccOp',m).oninput=e=>{T.op=+e.target.value;prev()};
       $('#ccTam',m).oninput=e=>{T.tam=+e.target.value;prev()};
       const camV=()=>{$('#ccCamV',m).style.background=cssCamiseta(CAM)};camV();
       $('#ccCamT',m).onchange=e=>{CAM.t=e.target.value;camV()};$('#ccCam1',m).oninput=e=>{CAM.c1=e.target.value.toUpperCase();camV()};$('#ccCam2',m).oninput=e=>{CAM.c2=e.target.value.toUpperCase();camV()};
-      $('#ccOk',m).onclick=()=>{S.club.camiseta={...CAM};S.club.pizarraEstilo={...T,lineas:T.lineas===ESTILOS_CANCHA[T.tipo].l?'':T.lineas};guardar();cerrarModal();aviso('Diseño de cancha guardado');pintar()};
+      $('#ccOk',m).onclick=()=>{S.club.camiseta={...CAM};{const B=ESTILOS_CANCHA[T.tipo],{ca,cb,...R}=T;S.club.pizarraEstilo={...R,lineas:T.lineas===B.l?'':T.lineas};if(ca&&ca!==B.a)S.club.pizarraEstilo.a=ca;if(cb&&cb!==B.b)S.club.pizarraEstilo.b=cb}guardar();cerrarModal();aviso('Diseño de cancha guardado');pintar()};
       prev()}});
 }
 function snap(){if(PZ)PZ.editado=1;hist.push(JSON.parse(JSON.stringify(PZ)));if(hist.length>60)hist.shift();fut=[];const d=$('#pzDeshacer');if(d)d.disabled=false;const f=$('#pzRehacer');if(f)f.disabled=true}
@@ -6640,11 +6645,11 @@ function exportarVideoPizarra(){
     <button class="ct" id="vVoz" style="padding:16px;text-align:left;font:inherit;color:inherit"><b style="font-size:16px">🎙 Con mi voz</b><span class="sub" style="display:block;margin-top:4px;font-size:13px">Hablás mientras ves la jugada y tu explicación queda grabada en el video. Te va a pedir permiso para el micrófono.</span></button></div>
     <div class="etq" style="margin-top:14px">Vista</div><div class="seg" style="margin-top:6px;flex-wrap:wrap">${[['plana','Plana (desde arriba)'],['tv','📺 TV con discos 3D']].map(([k2,t])=>`<button data-vv="${k2}" class="${VVISTA===k2?'activo':''}">${t}</button>`).join('')}</div>
     <div class="etq" style="margin-top:14px">Formato</div><div class="seg" style="margin-top:6px;flex-wrap:wrap">${[['h','Horizontal 16:9 · presentaciones y cursos'],['cuad','Cuadrado 1:1 · feed'],['vert','Vertical 9:16 · reels e historias'],['cancha','Solo la cancha']].map(([k2,t])=>`<button data-vf="${k2}" class="${VFMT===k2?'activo':''}">${t}</button>`).join('')}</div>
-    <div class="t34-exp" style="margin-top:12px"><div class="seg">${[['oscuro','Oscuro · redes'],['claro','Claro · cursos e impresión']].map(([k,t])=>`<button data-vt="${k}" class="${EXP_TEMA===k?'activo':''}">${t}</button>`).join('')}</div><label class="pzA-chk" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="vDatos" ${EXP_DATOS?'checked':''}> <span>Con los datos de la tarea</span></label></div>
+    <div class="t34-exp" style="margin-top:12px"><div class="seg">${[['oscuro','Oscuro · redes'],['claro','Claro · cursos e impresión']].map(([k,t])=>`<button data-vt="${k}" class="${EXP_TEMA===k?'activo':''}">${t}</button>`).join('')}</div><label class="pzA-chk" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="vDatos" ${EXP_DATOS?'checked':''}> <span>Con los datos de la tarea</span></label></div>${calHtml('vid')}
      <div class="etq" style="margin-top:14px">Efectos</div><div class="t34-exp"><label class="pzA-chk" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="vEst" ${(PZ.fx||{}).estela?'checked':''}> <span>✨ Estelas</span></label><label class="pzA-chk" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="vTray" ${(PZ.fx||{}).tray?'checked':''}> <span>〰 Trayectorias</span></label></div>
      <p class="sub" style="margin:12px 0 0;font-size:12.5px">Consejo: para explicar con calma, elegí la velocidad 🐢 Lenta antes de grabar.</p>`,{ancho:true,alMontar:m=>{
       $$('[data-vt]',m).forEach(b=>b.onclick=()=>{EXP_TEMA=b.dataset.vt;try{localStorage.setItem('mtk_exp_tema',EXP_TEMA)}catch(e){}$$('[data-vt]',m).forEach(x=>x.classList.toggle('activo',x===b))});
-      {const d=$('#vDatos',m);if(d)d.onchange=()=>{EXP_DATOS=d.checked;try{localStorage.setItem('mtk_exp_datos',EXP_DATOS?'1':'0')}catch(e){}}}
+      {const d=$('#vDatos',m);if(d)d.onchange=()=>{EXP_DATOS=d.checked;try{localStorage.setItem('mtk_exp_datos',EXP_DATOS?'1':'0')}catch(e){}}}calBind(m);
       ['vEst','vTray'].forEach(id=>{const x=$('#'+id,m);if(x)x.onchange=()=>{PZ.fx=PZ.fx||{};PZ.fx[id==='vEst'?'estela':'tray']=x.checked}});$$('[data-vv]',m).forEach(b=>b.onclick=()=>{VVISTA=b.dataset.vv;$$('[data-vv]',m).forEach(x=>x.classList.toggle('activo',x===b))});$$('[data-vf]',m).forEach(b=>b.onclick=()=>{VFMT=b.dataset.vf;try{localStorage.setItem('mtk_vfmt',VFMT)}catch(e){}$$('[data-vf]',m).forEach(x=>x.classList.toggle('activo',x===b))});$('#vSin',m).onclick=()=>{cerrarModal();grabarVideoPizarra(false)};$('#vVoz',m).onclick=()=>{cerrarModal();grabarVideoPizarra(true)}}});
 }
 function tipoVideoAudio(){for(const t of ['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm']){try{if(window.MediaRecorder&&MediaRecorder.isTypeSupported(t))return t}catch(e){}}return ''}
@@ -6654,12 +6659,12 @@ async function grabarVideoPizarra(conVoz){
   const pz=JSON.parse(JSON.stringify(PZ));pararAnim();
   const TV=VVISTA==='tv',[W,H]=FORMATOS[pz.formato],pad=Math.max(W,H)*.045,ar=TV?16/9:(W+pad*2)/(H+pad*2);
   let CW=1280,CH=Math.round(1280/ar);if(CH>1280){CH=1280;CW=Math.round(1280*ar)}
-  const tvc=TV?document.createElement('canvas'):null;if(tvc){tvc.width=1280;tvc.height=720}{const D=EXP_DIM[VFMT];if(D){CW=D[0];CH=D[1]}}CW+=CW%2;CH+=CH%2;const escImg=await escudoImg();
+  const tvc=TV?document.createElement('canvas'):null;if(tvc){tvc.width=1280;tvc.height=720}{const D=EXP_DIM[VFMT];if(D){[CW,CH]=dimCal(D,'vid')}else{const f=calF('vid');CW=Math.round(CW*f);CH=Math.round(CH*f)}}CW+=CW%2;CH+=CH%2;const escImg=await escudoImg();
   const marco=(im,sub,nota,pi)=>{if(VFMT==='cancha'){g.drawImage(im,0,0,CW,CH);return}marcoMarca(g,CW,CH,im,TV?16/9:ar,pz,{fmt:VFMT,esc:escImg,sub,nota,pi,N:pz.pasos.length,fr:Math.min(pi,pz.pasos.length),video:true})};
   const c=document.createElement('canvas');c.width=CW;c.height=CH;const g=c.getContext('2d');
   let stream=c.captureStream(0),track=stream.getVideoTracks()[0];if(!track.requestFrame){stream=c.captureStream(30);track=stream.getVideoTracks()[0]}
   let mic=null;if(conVoz){try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});mic.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){aviso('No se pudo usar el micrófono. Revisá el permiso del navegador.');return}}
-  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:CW*CH>=1900000?12000000:9000000});const partes=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)partes.push(e.data)};
+  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.min(25000000,Math.max(5000000,Math.round(CW*CH*6)))});const partes=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)partes.push(e.data)};
   let cancel=false;
   modal(conVoz?'🎙 Grabando con tu voz':'Generando video',`<p class="sub" style="margin:0 0 10px">${conVoz?'Cuando termine la cuenta regresiva, explicá la jugada mientras la ves. Se graba tu voz con el video.':'Se arma en tiempo real: dejá esta pantalla abierta.'}</p><div id="vprev" style="margin-bottom:10px"></div><div class="barra"><i id="vbar" style="width:0%"></i></div><div class="modal-pie"><button class="btn peligro" id="vcan">Cancelar</button></div>`,{ancho:true,alMontar:m=>$('#vcan',m).onclick=()=>{cancel=true}});
   {const vp=$('#vprev');if(vp){c.style.cssText='width:100%;max-height:52vh;object-fit:contain;border-radius:8px;display:block;background:#141412';vp.appendChild(c)}}
@@ -6745,22 +6750,22 @@ async function exportarPng(){
   const nom=(pz.nombre||'ejercicio').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'ejercicio';
   const escImg=await escudoImg(),imS=await svgAImagen(svgPizarra(pz,{frame:fr0,sinNota:true}));
   const render=f=>{const c=document.createElement('canvas'),g=c.getContext('2d');
-    if(f==='orig'){const L=2400;c.width=L;c.height=Math.round(L/ar);if(ar<1){c.height=L;c.width=Math.round(L*ar)}g.drawImage(im,0,0,c.width,c.height);marcaGratis(c);return c.toDataURL('image/png')}
-    const [CW,CH]=EXP_DIM[f]||EXP_DIM.h;c.width=CW;c.height=CH;
+    if(f==='orig'){const L=Math.round(2400*calF('img'));c.width=L;c.height=Math.round(L/ar);if(ar<1){c.height=L;c.width=Math.round(L*ar)}g.drawImage(im,0,0,c.width,c.height);marcaGratis(c);return c.toDataURL('image/png')}
+    const [CW,CH]=dimCal(EXP_DIM[f]||EXP_DIM.h,'img');c.width=CW;c.height=CH;
     marcoMarca(g,CW,CH,imS,ar,pz,{fmt:f,esc:escImg,fr:fr0,N:pz.pasos.length,pi:fr0,sub:pz.pasos.length?T34('Paso')+' '+(fr0+1)+' '+T34('de')+' '+(pz.pasos.length+1):'',nota:((pz.notas||[])[fr0]||'').trim()});
     marcaGratis(c);return c.toDataURL('image/png')};
   const sufijo=f=>f==='orig'?'':'-'+({h:'horizontal',c:'cuadrado',v:'vertical'}[f]||f);
   let url=render(fmtImg);
   modal('Imagen del ejercicio',`<div class="seg" style="margin-bottom:12px;flex-wrap:wrap">${FORMATOS_IMG.map(([k,t])=>`<button data-fi="${k}" class="${fmtImg===k?'activo':''}">${t}</button>`).join('')}</div>
     <div style="background:var(--carta2);border-radius:8px;padding:8px;text-align:center"><img id="fiImg" src="${url}" alt="${esc(pz.nombre)}" style="max-width:100%;max-height:60vh;border-radius:6px"></div>
-    <div class="t34-exp"><div class="seg">${[['oscuro','Oscuro · redes'],['claro','Claro · cursos e impresión']].map(([k,t])=>`<button data-ft="${k}" class="${EXP_TEMA===k?'activo':''}">${t}</button>`).join('')}</div><label class="pzA-chk" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="fiDatos" ${EXP_DATOS?'checked':''}> <span>Con los datos de la tarea</span></label></div>
+    <div class="t34-exp"><div class="seg">${[['oscuro','Oscuro · redes'],['claro','Claro · cursos e impresión']].map(([k,t])=>`<button data-ft="${k}" class="${EXP_TEMA===k?'activo':''}">${t}</button>`).join('')}</div><label class="pzA-chk" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="fiDatos" ${EXP_DATOS?'checked':''}> <span>Con los datos de la tarea</span></label></div>${calHtml('img')}
     <p class="sub" style="margin:12px 0 0">Horizontal para presentaciones, cursos y charlas; cuadrado para el feed; vertical para historias y reels. Llevan el escudo y el nombre del club y la firma de METODIKA. ${pz.pasos.length?'Se exporta el paso que estás viendo. ':''}En el celular también podés mantener apretada la imagen para guardarla.</p>
     <div class="modal-pie" style="flex-wrap:wrap"><button class="btn" id="fiPdf">📄 PDF profesional</button>${pz.pasos.length?'<button class="btn" id="fiGif">🎞 GIF animado</button><button class="btn" id="fiVid">🎬 Video MP4</button>':''}<a class="btn pri" id="fiDesc" href="${url}" download="${nom}${sufijo(fmtImg)}.png">Descargar imagen</a></div>`,{ancho:true,alMontar:m=>{
       $('#fiPdf',m).onclick=()=>{cerrarModal();configPdf()};{const gb=$('#fiGif',m);if(gb)gb.onclick=()=>{cerrarModal();exportarGif()}}{const vb=$('#fiVid',m);if(vb)vb.onclick=()=>{cerrarModal();if(esGratis())candado('Video de la jugada','El video para compartir está en el plan.');else exportarVideoPizarra()}}
       const rehacer=()=>{url=render(fmtImg);$('#fiImg',m).src=url;const a=$('#fiDesc',m);a.href=url;a.download=nom+sufijo(fmtImg)+'.png'};
       $$('[data-fi]',m).forEach(b=>b.onclick=()=>{fmtImg=b.dataset.fi;try{localStorage.setItem('mtk_fmt_img',fmtImg)}catch(e){}$$('[data-fi]',m).forEach(x=>x.classList.toggle('activo',x===b));rehacer()});
       $$('[data-ft]',m).forEach(b=>b.onclick=()=>{EXP_TEMA=b.dataset.ft;try{localStorage.setItem('mtk_exp_tema',EXP_TEMA)}catch(e){}$$('[data-ft]',m).forEach(x=>x.classList.toggle('activo',x===b));rehacer()});
-      {const d=$('#fiDatos',m);if(d)d.onchange=()=>{EXP_DATOS=d.checked;try{localStorage.setItem('mtk_exp_datos',EXP_DATOS?'1':'0')}catch(e){}rehacer()}}
+      {const d=$('#fiDatos',m);if(d)d.onchange=()=>{EXP_DATOS=d.checked;try{localStorage.setItem('mtk_exp_datos',EXP_DATOS?'1':'0')}catch(e){}rehacer()}}calBind(m,rehacer);
     }});
 }
 /* ================= FIGURAS (jugadoras / jugadores) =================
@@ -7277,7 +7282,7 @@ function b64u(b){let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.
 function desB64u(t){const s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}
 async function codificarJugada(pz){
   const e0=S.club.pizarraEstilo||{};
-  const d={v:1,n:pz.nombre||'',f:pz.formato,fo:pz.fondo||'',vd:pz.verDist!==false,es:pz.escala||1,e:pz.elementos.filter(e=>e.t!=='IMG').map(({foto,img,...e})=>e),a:pz.flechas,z:pz.zonas,t:pz.textos,p:pz.pasos,l:pz.lineas||[],no:pz.notas||[],ve:pz.vel||1,bq:pz.bloque||null,cam:camisetaClub(),c:S.club.nombre||'',r:RAMA()||'',st:e0.tipo||'',lc:e0.lineas||''};
+  const d={v:1,n:pz.nombre||'',f:pz.formato,fo:pz.fondo||'',vd:pz.verDist!==false,es:pz.escala||1,e:pz.elementos.filter(e=>e.t!=='IMG').map(({foto,img,...e})=>e),a:pz.flechas,z:pz.zonas,t:pz.textos,p:pz.pasos,l:pz.lineas||[],no:pz.notas||[],ve:pz.vel||1,bq:pz.bloque||null,cam:camisetaClub(),c:S.club.nombre||'',r:RAMA()||'',st:e0.tipo||'',lc:e0.lineas||'',ca:e0.a||'',cb:e0.b||''};
   const bytes=new TextEncoder().encode(JSON.stringify(d));
   if(window.CompressionStream){const st=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u(new Uint8Array(await new Response(st).arrayBuffer()))}
   return 'j'+b64u(bytes);
@@ -7303,7 +7308,7 @@ function limpiarJugada(d){
   pz.lineas=arr(d.l).filter(Boolean).map(l=>{const o={id:sid(l.id),a:sid(l.a),b:sid(l.b)};const c=col(l.c);if(c)o.c=c;return o});
   pz.notas=arr(d.no).slice(0,61).map(t=>str(t,90));pz.vel=[.6,1,1.7].includes(+d.ve)?+d.ve:1;if(d.bq&&col(d.bq.color))pz.bloque={color:col(d.bq.color)};
   const hx=v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v)?v:undefined;const cam=d.cam&&typeof d.cam==='object'?{t:str(d.cam.t,12),c1:hx(d.cam.c1),c2:hx(d.cam.c2)}:null;
-  return {pz,cam,club:str(d.c,60),rama:['F','M','X'].includes(d.r)?d.r:'',estilo:ESTILOS_CANCHA[d.st]?d.st:'',lineas:col(d.lc)||''};
+  return {pz,cam,club:str(d.c,60),rama:['F','M','X'].includes(d.r)?d.r:'',estilo:ESTILOS_CANCHA[d.st]?d.st:'',lineas:col(d.lc)||'',ca:(v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v)?v.toUpperCase():'')(d.ca),cb:(v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v)?v.toUpperCase():'')(d.cb)};
 }
 async function compartirJugada(){
   const btn=$('#pzShare');if(btn)btn.disabled=true;
@@ -7323,7 +7328,7 @@ async function compartirJugada(){
 async function paginaJugada(code){
   document.body.classList.add('sin-menu');
   let d;try{if(!/^[zj][A-Za-z0-9_-]{4,}$/.test(code))throw 0;d=await decodificarJugada(code)}catch(e){pantallaCompleta(`${marcaGrande()}<div class="acc-caja"><h1>Link no válido</h1><p class="sub">Pedile a tu cuerpo técnico que te mande el link de nuevo.</p></div>`);return}
-  S.club={...S.club,nombre:d.club,escudo:'',rama:d.rama||RAMA(),camiseta:d.cam||S.club.camiseta,pizarraEstilo:{tipo:d.estilo||'cesped',lineas:d.lineas,logo:false}};
+  S.club={...S.club,nombre:d.club,escudo:'',rama:d.rama||RAMA(),camiseta:d.cam||S.club.camiseta,pizarraEstilo:{tipo:d.estilo||'cesped',lineas:d.lineas,logo:false,...(d.ca?{a:d.ca}:{}),...(d.cb?{b:d.cb}:{})}};
   const pz=d.pz,N=pz.pasos.length;let fr=0,anim=null;
   pantallaCompleta(`${marcaGrande()}<div class="panel" style="width:100%;max-width:1100px;text-align:left">${d.club?`<div class="etq">${esc(d.club)}</div>`:''}<h1 style="margin:4px 0 12px">${esc(pz.nombre)}</h1>
     <div class="cancha" id="pjC" style="padding:6px"></div>
@@ -11971,6 +11976,30 @@ function t36Modal(t){modal(T36('En qué pasos se ve'),`<div id="t36M">${t36Html(
   'Para que se mueva, andá a otro paso y arrastralo: en la animación se desliza.':['Para que se mova, vá a outro passo e arraste: na animação ele desliza.','To make it move, go to another step and drag it: it slides in the animation.'],
   'Cuando sumes pasos, en cada uno lo podés poner en otro lugar y se desliza.':['Quando somar passos, em cada um pode colocá-lo em outro lugar e ele desliza.','When you add steps, you can place it somewhere else in each one and it slides.'],
   'Estás en el paso 1: elegí el paso desde el que aparece y tocá de nuevo':['Você está no passo 1: escolha o passo a partir do qual aparece e toque de novo','You are on step 1: choose the step it appears from and tap again']};
+  for(const k in X)if(!DIC_I18N[k])DIC_I18N[k]=X[k]})();
+
+/* ===== t37 · Pizarra: colores propios de la cancha y calidad de exportación =====
+   1) Colores propios (como «Custom 2D pitch colors» / «Advanced Field Colors» de TacticalPad): en «Diseño de la cancha»
+      se eligen los dos tonos de las franjas (o sin franjas) además del color de las líneas que ya existía.
+   2) Calidad de exportación (como «Export Quality Settings»): Estándar, Alta (la de siempre) y Máxima, en imagen y video. */
+const T37=s=>{try{return (typeof IDIOMA==='undefined'||IDIOMA==='es')?s:(trI18n(s)||s)}catch(e){return s}};
+const colOk=v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v)?v.toUpperCase():'';
+/* calidad: imagen Estándar 0,75 (1440×810) · Alta 1 (1920×1080) · Máxima 2 (3840×2160, 4K)
+            video  Estándar 0,67 (1280×720) · Alta 1 (1920×1080) · Máxima 1,33 (2560×1440) */
+let EXP_CAL=(()=>{try{const v=localStorage.getItem('mtk_exp_cal');return ['est','alta','max'].includes(v)?v:'alta'}catch(e){return 'alta'}})();
+const CAL_F={img:{est:.75,alta:1,max:2},vid:{est:2/3,alta:1,max:4/3}};
+const calF=t=>(CAL_F[t]||CAL_F.img)[EXP_CAL]||1;
+function dimCal(D,t){const f=calF(t);let w=Math.round(D[0]*f),h=Math.round(D[1]*f);w+=w%2;h+=h%2;return [w,h]}
+function calHtml(t){const dim=t==='vid'?{est:'1280×720',alta:'1920×1080',max:'2560×1440'}:{est:'1440×810',alta:'1920×1080',max:'3840×2160 · 4K'};
+  return `<div class="etq" style="margin-top:12px">${T37('Calidad')}</div><div class="seg t37-seg">${[['est','Estándar'],['alta','Alta'],['max','Máxima']].map(([k,n])=>`<button type="button" data-cal="${k}" class="${EXP_CAL===k?'activo':''}">${T37(n)} <small>${dim[k]}</small></button>`).join('')}</div>
+  <p class="sub" style="margin:4px 0 0;font-size:12.5px">${T37(t==='vid'?'Máxima pesa más y tarda más en grabarse; Alta alcanza para redes y presentaciones.':'Máxima es para imprimir o proyectar en pantalla grande; Alta alcanza para redes y presentaciones.')}</p>`}
+function calBind(m,despues){$$('[data-cal]',m).forEach(b=>b.onclick=()=>{EXP_CAL=b.dataset.cal;try{localStorage.setItem('mtk_exp_cal',EXP_CAL)}catch(e){}$$('[data-cal]',m).forEach(x=>x.classList.toggle('activo',x===b));despues&&despues()})}
+/* ---------- Traducciones ---------- */
+(()=>{const X={'Colores del campo':['Cores do campo','Pitch colors'],'Franja 1':['Faixa 1','Stripe 1'],'Franja 2':['Faixa 2','Stripe 2'],'Sin franjas':['Sem faixas','No stripes'],'Original':['Original','Original'],
+  'Calidad':['Qualidade','Quality'],'Estándar':['Padrão','Standard'],'Alta':['Alta','High'],'Máxima':['Máxima','Maximum'],
+  'Máxima pesa más y tarda más en grabarse; Alta alcanza para redes y presentaciones.':['Máxima pesa mais e demora mais para gravar; Alta basta para redes e apresentações.','Maximum is heavier and takes longer to record; High is enough for social media and presentations.'],
+  'Máxima es para imprimir o proyectar en pantalla grande; Alta alcanza para redes y presentaciones.':['Máxima é para imprimir ou projetar em tela grande; Alta basta para redes e apresentações.','Maximum is for printing or projecting on a big screen; High is enough for social media and presentations.'],
+  'Elegí los dos tonos de las franjas. Con «Sin franjas» queda de un solo color.':['Escolha os dois tons das faixas. Com «Sem faixas» fica de uma cor só.','Choose the two stripe tones. With «No stripes» it is a single color.']};
   for(const k in X)if(!DIC_I18N[k])DIC_I18N[k]=X[k]})();
 </script></body>
 </html>
