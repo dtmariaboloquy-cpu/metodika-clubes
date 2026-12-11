@@ -11183,13 +11183,13 @@ function traducirArbol(root){if(IDIOMA==='es'||!root)return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const cambios=[];
   while(n=w.nextNode()){if(I18N_HECHOS.has(n))continue;const pe=n.parentElement;if(!pe||pe.closest('textarea,script,style,[data-noi18n],[contenteditable="true"]'))continue;const r=trI18n(n.nodeValue);I18N_HECHOS.add(n);if(r!=null)cambios.push([n,r])}
   cambios.forEach(([n,r])=>{n.nodeValue=r;I18N_HECHOS.add(n)});
-  const els=root.querySelectorAll?root.querySelectorAll('[placeholder],[title],[aria-label]'):[];
-  [root,...els].forEach(e=>{if(!e.getAttribute||I18N_HECHOS.has(e))return;['placeholder','title','aria-label'].forEach(a=>{const v=e.getAttribute(a);if(v){const r=trI18n(v);if(r!=null)e.setAttribute(a,r)}});I18N_HECHOS.add(e)})}
+  const els=root.querySelectorAll?root.querySelectorAll('[placeholder],[title],[aria-label],img[alt]'):[];
+  [root,...els].forEach(e=>{if(!e.getAttribute||I18N_HECHOS.has(e))return;['placeholder','title','aria-label','alt'].forEach(a=>{const v=e.getAttribute(a);if(v){const r=trI18n(v);if(r!=null)e.setAttribute(a,r)}});I18N_HECHOS.add(e)})}
 function iniciarI18n(){if(!PAT_I18N.p17){PAT_I18N.p17=1;PAT_I18N.unshift([new RegExp("^Consigna: (.+)$"),["Instrução: $1","Instruction: $1"]],[new RegExp("^Próximo: paso (\\d+) · (.+)$"),["Próximo: passo $1 · $2","Next: step $1 · $2"]],[new RegExp("^Próximo: paso (\\d+)$"),["Próximo: passo $1","Next: step $1"]])}document.documentElement.lang=IDIOMA==='pt'?'pt-BR':IDIOMA==='en'?'en':'es-AR';if(IDIOMA==='es')return;
   traducirArbol(document.body);let pend=false;const cola=new Set();
   new MutationObserver(ms=>{ms.forEach(m=>{m.addedNodes.forEach(x=>cola.add(x.nodeType===3?x.parentElement:x));if(m.type==='attributes'&&m.target)I18N_HECHOS.delete(m.target),cola.add(m.target)});
     if(!pend){pend=true;queueMicrotask(()=>{pend=false;const l=[...cola];cola.clear();l.forEach(x=>{if(x&&x.isConnected)traducirArbol(x)})})}})
-   .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['placeholder','title','aria-label']})}
+   .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['placeholder','title','aria-label','alt']})}
 function cambiarIdioma(v){try{localStorage.setItem('metodika_idioma',v)}catch(e){}location.reload()}
 function selectorIdiomaHtml(){return `<div class="seg idiomas">${IDIOMAS.map(([v,t,f])=>`<button type="button" data-idioma="${v}" class="${IDIOMA===v?'activo':''}" data-noi18n>${f} ${t}</button>`).join('')}</div>`}
 function conectarIdioma(root){$$('[data-idioma]',root||document).forEach(b=>b.onclick=()=>{if(b.dataset.idioma!==IDIOMA)cambiarIdioma(b.dataset.idioma)})}
@@ -12000,6 +12000,40 @@ function calBind(m,despues){$$('[data-cal]',m).forEach(b=>b.onclick=()=>{EXP_CAL
   'Máxima pesa más y tarda más en grabarse; Alta alcanza para redes y presentaciones.':['Máxima pesa mais e demora mais para gravar; Alta basta para redes e apresentações.','Maximum is heavier and takes longer to record; High is enough for social media and presentations.'],
   'Máxima es para imprimir o proyectar en pantalla grande; Alta alcanza para redes y presentaciones.':['Máxima é para imprimir ou projetar em tela grande; Alta basta para redes e apresentações.','Maximum is for printing or projecting on a big screen; High is enough for social media and presentations.'],
   'Elegí los dos tonos de las franjas. Con «Sin franjas» queda de un solo color.':['Escolha os dois tons das faixas. Com «Sem faixas» fica de uma cor só.','Choose the two stripe tones. With «No stripes» it is a single color.']};
+  for(const k in X)if(!DIC_I18N[k])DIC_I18N[k]=X[k]})();
+
+/* ===== t38 · Bienvenida de club nuevo: traducciones que faltaban (PT y EN) =====
+   Antes, en portugués e inglés quedaban en español casi todos los textos de los pasos 1, 2 y 3.
+   Además, el traductor ahora también traduce la descripción de las imágenes (alt), como ya hacía con placeholder, title y aria-label. */
+;(()=>{const X={
+  'Paso 1 de 3 · Contanos cómo se llama tu club.':['Passo 1 de 3 · Conte para nós o nome do seu clube.','Step 1 of 3 · Tell us your club’s name.'],
+  '⬆ Subir escudo':['⬆ Enviar escudo','⬆ Upload crest'],
+  '⬆ Cambiar escudo':['⬆ Trocar escudo','⬆ Change crest'],
+  'Acomodá el escudo':['Ajuste o escudo','Adjust the crest'],
+  'Siguiente →':['Próxima →','Next →'],
+  '← Atrás':['← Voltar','← Back'],
+  '⚽ Tu plantel':['⚽ Seu elenco','⚽ Your squad'],
+  '👥 Tu plantel':['👥 Seu elenco','👥 Your squad'],
+  'Paso 2 de 3 · ¿Tu plantel es femenino, masculino o mixto? Así la app te habla bien (jugadoras, jugadores o ambos).':['Passo 2 de 3 · Seu elenco é feminino, masculino ou misto? Assim o app fala do jeito certo (jogadoras, jogadores ou ambos).','Step 2 of 3 · Is your squad women’s, men’s or mixed? That way the app uses the right words for your players.'],
+  'Jugadoras, arquera, extrema…':['Jogadoras, goleira, ponta…','Players, goalkeeper, winger…'],
+  'Jugadores, arquero, extremo…':['Jogadores, goleiro, ponta…','Players, goalkeeper, winger…'],
+  'Jugadoras y jugadores':['Jogadoras e jogadores','Women and men players'],
+  'Nombre de la categoría o equipo':['Nome da categoria ou equipe','Category or team name'],
+  'Ej.: Primera, Sub 19, Reserva':['Ex.: Principal, Sub-19, Reserva','E.g.: First team, U19, Reserves'],
+  'Paso 3 de 3 · Cargá tu plantel. Con eso ya funcionan los partidos, la asistencia y las estadísticas.':['Passo 3 de 3 · Cadastre seu elenco. Com isso já funcionam os jogos, a presença e as estatísticas.','Step 3 of 3 · Add your squad. With that, matches, attendance and stats are ready to use.'],
+  'Importar desde Excel':['Importar do Excel','Import from Excel'],
+  'Una fila por jugadora: nombre, apellido, dorsal y puesto.':['Uma linha por jogadora: nome, sobrenome, número e posição.','One row per player: first name, last name, shirt number and position.'],
+  'Una fila por jugador: nombre, apellido, dorsal y puesto.':['Uma linha por jogador: nome, sobrenome, número e posição.','One row per player: first name, last name, shirt number and position.'],
+  'Una fila por jugador/a: nombre, apellido, dorsal y puesto.':['Uma linha por jogador/a: nome, sobrenome, número e posição.','One row per player: first name, last name, shirt number and position.'],
+  'Cargar a mano':['Cadastrar manualmente','Add manually'],
+  'De a jugadora, con foto si querés.':['Uma jogadora por vez, com foto se quiser.','One player at a time, with a photo if you like.'],
+  'De a jugador, con foto si querés.':['Um jogador por vez, com foto se quiser.','One player at a time, with a photo if you like.'],
+  'De a jugador/a, con foto si querés.':['Um/a jogador/a por vez, com foto se quiser.','One player at a time, with a photo if you like.'],
+  'Lo hago después':['Faço depois','I’ll do it later'],
+  'Escudo':['Escudo','Crest'],'Carta':['Carta','Card'],'Dibujo de la tarea':['Desenho da tarefa','Drill diagram'],
+  'Formulario de consentimiento firmado':['Formulário de consentimento assinado','Signed consent form'],
+  'Vista previa del formulario firmado':['Pré-visualização do formulário assinado','Signed form preview'],
+  'Cuando quieras, cargá el plantel desde Equipo → Plantel':['Quando quiser, cadastre o elenco em Equipe → Elenco','Whenever you want, add the squad from Team → Squad']};
   for(const k in X)if(!DIC_I18N[k])DIC_I18N[k]=X[k]})();
 </script></body>
 </html>
