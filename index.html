@@ -74,6 +74,18 @@
 .t39-chip.fav .t39-ic[data-t39f]{color:var(--acento,#F5C518)}
 .t39-chip .t39-ic.conf{background:#c0392b;color:#fff}
 .t39-nom{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.t39-nom[hidden]{display:none}.t39-nom input{flex:1;min-width:140px}
+#pizWrap .pzA-stage>.pz-burb.t42:not([hidden]){position:absolute!important;left:var(--t42l,8px)!important;right:var(--t42r,8px)!important;top:auto!important;bottom:var(--t42b,8px)!important;width:fit-content!important;max-width:calc(100% - var(--t42l,8px) - var(--t42r,8px))!important;transform:none!important;z-index:30;margin:0 auto!important;padding:4px!important;display:flex!important;flex-direction:column-reverse;gap:6px;background:rgba(20,20,18,.94)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:14px!important;box-shadow:0 8px 24px rgba(0,0,0,.45);align-self:auto}
+#pizWrap .pzA-stage>.pz-burb.t42.t42-arriba:not([hidden]){top:var(--t42t,8px)!important;bottom:auto!important;flex-direction:column}
+#pizWrap .pz-burb.t42 .t42-fila{display:flex;height:44px;min-height:0;padding:0!important;margin:0!important;flex-wrap:nowrap!important;align-items:center;justify-content:flex-start;gap:4px;overflow-x:auto;scrollbar-width:none}
+#pizWrap .pz-burb.t42 .t42-fila::-webkit-scrollbar{display:none}
+#pizWrap .pz-burb.t42 .t42-pan{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:0 0 6px;border-bottom:1px solid rgba(255,255,255,.12)}
+#pizWrap .pz-burb.t42.t42-arriba .t42-pan{padding:6px 0 0;border-bottom:0;border-top:1px solid rgba(255,255,255,.12)}
+#pizWrap .pz-burb.t42 button{min-width:44px;height:44px;flex:0 0 auto;margin:0}
+#pizWrap .pz-burb.t42 .val{align-self:center;line-height:44px}
+#pizWrap .pz-burb.t42 .t42-masb{padding:0 10px;font-weight:700;margin-left:6px!important}
+#pizWrap .pz-burb.t42 .t42-pan{max-width:min(440px,100%)}
+#pizWrap .pz-burb.t42 .t42-masb.activo{background:#FFD400;color:#141412}
+@media (max-width:360px){#pizWrap .pz-burb.t42 .t42-masb span{display:none}}
 </style>
 <style>.bus-q{display:inline-flex;gap:6px;align-items:center;flex-wrap:nowrap;max-width:100%}.bus-q input{min-width:0;flex:1 1 auto}.bus-q .btn{flex:none;min-height:44px}#pizWrap.rap-off .pz-rapida>button.pr-b.pr-3d{display:inline-flex!important}</style>
 <style>.cancha-box:has(.pz-onb){position:relative}.pz-onb{pointer-events:none;position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:40;width:min(560px,calc(100% - 16px));box-sizing:border-box;margin:0;padding:8px 10px;border-radius:12px;background:rgba(20,20,18,.86);color:#fff;border:1px solid rgba(255,212,0,.55);font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25)}.pz-onb-t{display:flex;align-items:center;gap:8px}.pz-onb-t b{flex:1}.pz-onb-x{border:0;background:transparent;color:inherit;opacity:.8;cursor:pointer;min-width:44px;min-height:36px;font-size:15px}.pz-onb ol{display:flex;gap:6px;list-style:none;margin:6px 0;padding:0;flex-wrap:wrap}.pz-onb li{display:flex;align-items:center;gap:6px;padding:3px 9px 3px 4px;border-radius:999px;background:rgba(255,255,255,.08);opacity:.75}.pz-onb li i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:12px;font-weight:800}.pz-onb li.act{opacity:1;background:rgba(255,212,0,.18);outline:1px solid rgba(255,212,0,.6)}.pz-onb li.act i{background:#FFD400;color:#141412}.pz-onb li.ok{opacity:1}.pz-onb li.ok i{background:#2E9E4F;color:#fff}.pz-onb button{pointer-events:auto}.pz-onb-tx{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pz-onb-tx span{flex:1;min-width:180px}.pz-onb .btn{min-height:40px}.pz-onb.fin{border-color:#2E9E4F}@media (max-width:600px){.pz-onb{font-size:12.5px;padding:6px 8px}.pz-onb ol{margin:4px 0}.pz-onb li span{font-size:12px}}@media (max-height:500px){.pz-onb{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;top:4px;font-size:12px;width:min(520px,calc(100% - 16px))}.pz-onb ol{display:none}.pz-onb-t{order:2}.pz-onb-t b{display:none}.pz-onb.fin .pz-onb-t b{display:inline}.pz-onb.fin .pz-onb-tx{display:none}.pz-onb-tx{flex:1;flex-wrap:nowrap}.pz-onb-tx span{min-width:0}.pz-onb .btn{min-height:36px;padding:4px 10px}.pz-onb-x{min-height:36px}}</style>
@@ -12125,5 +12137,75 @@ function pzParcheHijos(svg,str){const n=pzLeerSvg(str);if(!n){svg.innerHTML=new 
 function pzPintar(c,str){const v=c.firstElementChild,solo=v&&c.childNodes.length===1&&v.nodeName.toLowerCase()==='svg';
   const n=solo&&pzLeerSvg(str);if(!n){c.innerHTML=str;return}
   v.onpointerdown=v.onpointermove=v.onpointerup=v.onpointercancel=null;pzDifAttrs(v,n);pzDifHijos(v,n)}
+
+/* ===== t42 · Pizarra en celular y tablet: barra flotante de una fila, encima de la cancha =====
+   Pedido de Majo (14/12): la cancha es la protagonista; la barra no cambia su tamaño, posición ni escala.
+   - Una sola fila con las acciones más usadas; las demás en «Más» (nada se quita, solo se reordena).
+   - Va encima de la cancha, abajo; si lo elegido queda debajo de la barra, pasa arriba sola (solo al elegir, sin movimientos de más).
+   - Mientras se dibuja (cualquier herramienta que no sea Mover) no aparece, para no tapar trayectorias ni zonas nuevas.
+   - En la compu ancha (puntero fino y más de 900 px) no cambia nada: sigue el panel lateral. */
+;let T42_MAS=false,T42_CLAVE='',T42_LADO='abajo';
+function t42Modo(){return !(matchMedia('(pointer:fine)').matches&&innerWidth>900)}
+/* qué es cada botón de la barra */
+function t42Clave(n){if(n.dataset.b)return n.dataset.b;if(n.dataset.bm)return n.dataset.bm;
+  if(n.classList.contains('t36b'))return 'pasos';
+  if(n.classList.contains('t34b')){const t=n.textContent.trim();return t==='🔦'?'foco':t==='👥'?'ubicar':t.indexOf('＋')>=0?'dupzona':'t34'}
+  if(n.classList.contains('val'))return 'val';return ''}
+/* acciones que quedan a mano, según lo elegido; el resto va a «Más» */
+function t42Primarias(){
+  if(!SEL&&MULTI.size)return ['val','agr','desag','dup','del','ok'];
+  const o=objSel();if(!o)return null;if(o.lock)return null;
+  if(SEL.tipo==='el'){if(o.t==='J')return ['col','edit','dup','del'];if(o.t==='P')return ['pos','dup','del'];return ['col','rot','dup','del']}
+  if(SEL.tipo==='fl')return o.f?['col','tam','del']:['col','trazo','punta','recta','del'];
+  if(SEL.tipo==='zo')return ['col','op','edit','del'];
+  if(SEL.tipo==='tx')return ['edit','col','tam','del'];
+  if(SEL.tipo==='tr')return ['col','tam','del'];
+  return null}
+/* junta «− 100% +» (o «− +») en una sola unidad */
+function t42Unidades(nodos){const U=[];for(let i=0;i<nodos.length;i++){const n=nodos[i],k=t42Clave(n);
+  if(k==='menos'){const g=[n];let j=i+1;if(nodos[j]&&t42Clave(nodos[j])==='val'){g.push(nodos[j]);j++}if(nodos[j]&&t42Clave(nodos[j])==='mas'){g.push(nodos[j]);j++}U.push({k:'tam',n:g});i=j-1;continue}
+  U.push({k,n:[n]})}return U}
+/* dónde está lo elegido en la pantalla (arriba y abajo, en píxeles de la pantalla) */
+function t42Alto(){const svg=$('#cancha svg');if(!svg)return null;const M=svg.getScreenCTM(),pt=svg.createSVGPoint(),k=10;
+  const scr=(x,y)=>{if(svg.dataset.rot){pt.x=y*k;pt.y=-x*k}else{pt.x=x*k;pt.y=y*k}return pt.matrixTransform(M).y};
+  let ys=[];
+  if(SEL){const o=objSel();const an=o&&anclaSel(o);if(an){ys=[scr(an[0],an[1]),scr(an[0],an[2])];if(SEL.tipo==='zo'){ys.push(scr(o.x,o.y),scr(o.x+o.w,o.y+o.h),scr(o.x+o.w,o.y),scr(o.x,o.y+o.h))}}}
+  else if(MULTI.size){const r=radioPz(PZ);[...MULTI].forEach(k2=>{const e=PZ.elementos.find(x=>x.id===k2);if(e){const [x,y]=posEn(PZ,e,FR);ys.push(scr(x,y-r),scr(x,y+r),scr(x-r,y),scr(x+r,y))}})}
+  if(!ys.length)return null;return [Math.min(...ys),Math.max(...ys)]}
+function t42Armar(){
+  const bu=$('#pzBurb');if(!bu)return;
+  if(!t42Modo()){bu.classList.remove('t42','t42-arriba');return}
+  if(bu.hidden)return;
+  /* mientras se dibuja con otra herramienta, la barra no aparece (no tapa el lugar donde se empieza a dibujar) */
+  if(typeof herr!=='undefined'&&herr!=='mover'){bu.hidden=true;return}
+  const clave=SEL?SEL.tipo+':'+SEL.id:'multi:'+[...MULTI].sort().join(',');if(clave!==T42_CLAVE){T42_MAS=false}
+  const filas=[...bu.children].filter(f=>f.classList&&f.classList.contains('fila'));
+  const pal=filas.find(f=>f.querySelector('[data-b="setcol"]'));
+  const nodos=[];filas.filter(f=>f!==pal).forEach(f=>[...f.children].forEach(n=>nodos.push(n)));
+  const prim=t42Primarias(),U=t42Unidades(nodos);
+  const fila=document.createElement('div');fila.className='fila t42-fila';
+  const mas=document.createElement('div');mas.className='t42-pan';
+  U.forEach(u=>{(!prim||prim.includes(u.k)?fila:mas).append(...u.n)});
+  const hayMas=mas.children.length>0;
+  if(hayMas){const b=document.createElement('button');b.type='button';b.className='t42-masb'+(T42_MAS?' activo':'');b.title='Más opciones';b.setAttribute('aria-label','Más opciones');b.setAttribute('aria-expanded',T42_MAS?'true':'false');b.innerHTML='⋯ <span>Más</span>';
+    b.onclick=ev=>{ev.stopPropagation();T42_MAS=!T42_MAS;if(T42_MAS&&typeof BURB_COL!=='undefined'&&BURB_COL){BURB_COL=false}pintarBurbuja()};fila.appendChild(b)}
+  bu.innerHTML='';bu.appendChild(fila);
+  /* panel que se abre: los colores (si se tocó Color) o lo de «Más» */
+  if(pal){pal.className='t42-pan';bu.appendChild(pal);T42_MAS=false}
+  else if(hayMas&&T42_MAS)bu.appendChild(mas);
+  bu.classList.add('t42');
+  /* lado: abajo, salvo que lo elegido quede debajo de la barra; se decide solo cuando cambia lo elegido */
+  if(clave!==T42_CLAVE){const sv0=$('#cancha svg'),st=(sv0||bu.parentElement).getBoundingClientRect(),h=Math.max(52,bu.querySelector('.t42-fila').getBoundingClientRect().height+10),y=t42Alto();
+    let lado='abajo';if(y){const tapaAbajo=y[1]>st.bottom-h-22,tapaArriba=y[0]<st.top+h+22;if(tapaAbajo&&!tapaArriba)lado='arriba';else if(tapaAbajo&&tapaArriba)lado=(st.bottom-y[1])>(y[0]-st.top)?'abajo':'arriba'}
+    T42_LADO=lado;T42_CLAVE=clave}
+  bu.classList.toggle('t42-arriba',T42_LADO==='arriba');
+  /* se apoya sobre la cancha (no sobre la fila de botones de arriba ni los márgenes): mismo ancho que la cancha si entra */
+  const sv=$('#cancha svg'),st=bu.parentElement.getBoundingClientRect();if(sv){const c=sv.getBoundingClientRect(),m=8,ancho=c.width>=340;
+    bu.style.setProperty('--t42t',Math.max(0,c.top-st.top+m)+'px');bu.style.setProperty('--t42b',Math.max(0,st.bottom-c.bottom+m)+'px');
+    bu.style.setProperty('--t42l',(ancho?Math.max(0,c.left-st.left+m):m)+'px');bu.style.setProperty('--t42r',(ancho?Math.max(0,st.right-c.right+m):m)+'px')}}
+{const b0=pintarBurbuja;pintarBurbuja=function(){b0.apply(this,arguments);try{t42Armar()}catch(e){console.warn('t42',e)}}}
+/* al soltar la selección, la próxima vez se vuelve a decidir el lado */
+{const p0=pintarSel;pintarSel=function(){const r=p0.apply(this,arguments);try{if(!SEL&&!MULTI.size){T42_CLAVE='';T42_MAS=false}}catch(e){}return r}}
+(()=>{const X={'Más opciones':['Mais opções','More options']};for(const k in X)if(!DIC_I18N[k])DIC_I18N[k]=X[k]})();
 </script></body>
 </html>
