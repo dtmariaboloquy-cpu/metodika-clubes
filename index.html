@@ -64,6 +64,16 @@
 .t36-seg{flex-wrap:wrap}.t36-seg button{min-height:36px}#pzBurb .t36b{min-width:44px;min-height:44px}#pzBurb .t36b.activo{background:#FFD400;color:#141412}
 
 .t37-seg{flex-wrap:wrap}.t37-seg button{min-height:40px}.t37-seg small{opacity:.7;font-weight:600}
+.t39-box{border:1px solid var(--linea);border-radius:10px;padding:10px 12px}
+.t39-chips{display:flex;flex-wrap:wrap;gap:6px}
+.t39-chip{display:inline-flex;align-items:center;border:1px solid var(--linea);border-radius:999px;overflow:hidden}
+.t39-chip.on{outline:2px solid var(--acento,#F5C518)}
+.t39-chip button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;min-height:36px;padding:4px 8px}
+.t39-chip .t39-usar small{opacity:.75}
+.t39-chip .t39-ic{padding:4px 9px;border-left:1px solid var(--linea)}
+.t39-chip.fav .t39-ic[data-t39f]{color:var(--acento,#F5C518)}
+.t39-chip .t39-ic.conf{background:#c0392b;color:#fff}
+.t39-nom{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.t39-nom[hidden]{display:none}.t39-nom input{flex:1;min-width:140px}
 </style>
 <style>.bus-q{display:inline-flex;gap:6px;align-items:center;flex-wrap:nowrap;max-width:100%}.bus-q input{min-width:0;flex:1 1 auto}.bus-q .btn{flex:none;min-height:44px}#pizWrap.rap-off .pz-rapida>button.pr-b.pr-3d{display:inline-flex!important}</style>
 <style>.cancha-box:has(.pz-onb){position:relative}.pz-onb{pointer-events:none;position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:40;width:min(560px,calc(100% - 16px));box-sizing:border-box;margin:0;padding:8px 10px;border-radius:12px;background:rgba(20,20,18,.86);color:#fff;border:1px solid rgba(255,212,0,.55);font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25)}.pz-onb-t{display:flex;align-items:center;gap:8px}.pz-onb-t b{flex:1}.pz-onb-x{border:0;background:transparent;color:inherit;opacity:.8;cursor:pointer;min-width:44px;min-height:36px;font-size:15px}.pz-onb ol{display:flex;gap:6px;list-style:none;margin:6px 0;padding:0;flex-wrap:wrap}.pz-onb li{display:flex;align-items:center;gap:6px;padding:3px 9px 3px 4px;border-radius:999px;background:rgba(255,255,255,.08);opacity:.75}.pz-onb li i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:12px;font-weight:800}.pz-onb li.act{opacity:1;background:rgba(255,212,0,.18);outline:1px solid rgba(255,212,0,.6)}.pz-onb li.act i{background:#FFD400;color:#141412}.pz-onb li.ok{opacity:1}.pz-onb li.ok i{background:#2E9E4F;color:#fff}.pz-onb button{pointer-events:auto}.pz-onb-tx{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pz-onb-tx span{flex:1;min-width:180px}.pz-onb .btn{min-height:40px}.pz-onb.fin{border-color:#2E9E4F}@media (max-width:600px){.pz-onb{font-size:12.5px;padding:6px 8px}.pz-onb ol{margin:4px 0}.pz-onb li span{font-size:12px}}@media (max-height:500px){.pz-onb{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;top:4px;font-size:12px;width:min(520px,calc(100% - 16px))}.pz-onb ol{display:none}.pz-onb-t{order:2}.pz-onb-t b{display:none}.pz-onb.fin .pz-onb-t b{display:inline}.pz-onb.fin .pz-onb-tx{display:none}.pz-onb-tx{flex:1;flex-wrap:nowrap}.pz-onb-tx span{min-width:0}.pz-onb .btn{min-height:36px;padding:4px 10px}.pz-onb-x{min-height:36px}}</style>
@@ -6417,7 +6427,7 @@ function agregarEquipo(){
   if(!COMPLETAS.includes(PZ.formato)){aviso('Para cargar un equipo completo elegí una cancha de 11, 9, 8, 7 o 5.');return}
   const sist=SISTEMAS[PZ.formato],prox=proximoPartido(),hayTit=prox&&prox.titulares&&prox.titulares.length;
   const colRival=colorJ==='#FFFFFF'?'#E23B2E':'#FFFFFF',yaHay=PZ.elementos.filter(e=>e.t==='J'&&e.color===colorJ).length>=4,col0=yaHay?(colorJ==='#E23B2E'?'#FFFFFF':'#E23B2E'):colorJ;
-  modal('Agregar equipo completo',`<form class="form" id="fEq">
+  modal('Agregar equipo completo',`<form class="form" id="fEq">${t39Html()}
     <label class="campo">Sistema<select id="eqS" name="sistema">${opts(sist,sist[0])}</select></label>
     <label class="campo">Ataca hacia<select id="eqL" name="lado">${opts([['der','La derecha →'],['izq','← La izquierda']],yaHay?'izq':'der')}</select></label>
     <div class="campo ancho">Color de camiseta<div class="colores" id="eqC">${PALETA_J.map(c=>`<button type="button" class="sw ${col0===c?'activo':''}" data-c="${c}" style="${swBg(c)}"></button>`).join('')}</div></div>
@@ -6426,8 +6436,8 @@ function agregarEquipo(){
     <div class="ancho" style="border-top:1px solid var(--linea);padding-top:10px"><label style="display:flex;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="eqR" name="rival"> Sumar el rival enfrentado</label></div>
     <label class="campo">Sistema del rival<select id="eqRS" name="sistRival">${opts(sist,sist[0])}</select></label>
     <div class="campo">Color del rival<div class="colores" id="eqRC">${PALETA.filter(c=>c!=='hueco').map(c=>`<button type="button" class="sw ${colRival===c?'activo':''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div></div>
-  </form><div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn pri" id="okEq">Agregar a la cancha</button></div>`,{alMontar:m=>{
-    let col=col0,colR=colRival;
+  </form><div class="modal-pie"><button class="btn" id="t39G" type="button" style="margin-right:auto">💾 Guardar este equipo</button><button class="btn" data-cerrar>Cancelar</button><button class="btn pri" id="okEq">Agregar a la cancha</button></div>`,{alMontar:m=>{
+    let col=col0,colR=colRival;t39Inicio(m,{col:()=>col,colR:()=>colR,setCol:c=>{col=c;$$('#eqC .sw',m).forEach(x=>x.classList.toggle('activo',x.dataset.c===c))},setColR:c=>{colR=c;$$('#eqRC .sw',m).forEach(x=>x.classList.toggle('activo',x.dataset.c===c))}},yaHay);
     $$('#eqC [data-c]',m).forEach(b=>b.onclick=()=>{col=b.dataset.c;$$('#eqC .sw',m).forEach(x=>x.classList.toggle('activo',x===b))});
     $$('#eqRC [data-c]',m).forEach(b=>b.onclick=()=>{colR=b.dataset.c;$$('#eqRC .sw',m).forEach(x=>x.classList.toggle('activo',x===b))});
     $('#okEq',m).onclick=()=>{
@@ -12035,5 +12045,57 @@ function calBind(m,despues){$$('[data-cal]',m).forEach(b=>b.onclick=()=>{EXP_CAL
   'Vista previa del formulario firmado':['Pré-visualização do formulário assinado','Signed form preview'],
   'Cuando quieras, cargá el plantel desde Equipo → Plantel':['Quando quiser, cadastre o elenco em Equipe → Elenco','Whenever you want, add the squad from Team → Squad']};
   for(const k in X)if(!DIC_I18N[k])DIC_I18N[k]=X[k]})();
+
+/* ===== t39 · Pizarra: equipos guardados y favorito en «Agregar equipo completo» =====
+   Como «Save, load and set your favorite teams» de TacticalPad: se guarda lo que ya se elige en la ventana
+   (sistema, hacia dónde ataca, camiseta, arquera/o naranja, nombres y rival). Un toque lo vuelve a cargar; la ★ lo deja elegido al abrir.
+   Dónde se guarda: en el club si quien lo guarda puede editar los datos del club (administración); si no, en este dispositivo.
+   El favorito es de cada dispositivo. No toca reglas de Firebase. */
+;const T39_MAX=20,T39_LK='mtk_eq_pz',T39_FK='mtk_eq_pz_fav';
+function t39Loc(){try{const v=JSON.parse(localStorage.getItem(T39_LK)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+function t39SetLoc(v){try{localStorage.setItem(T39_LK,JSON.stringify(v))}catch(e){}}
+function t39Fav(){try{return localStorage.getItem(T39_FK)||''}catch(e){return ''}}
+function t39SetFav(id){try{id?localStorage.setItem(T39_FK,id):localStorage.removeItem(T39_FK)}catch(e){}}
+function t39EnClub(){try{if(typeof MODO!=='undefined'&&MODO==='nube')return typeof puedeEscribirBin==='function'&&puedeEscribirBin('club');return true}catch(e){return false}}
+function t39Todos(){const c=(S&&S.club&&Array.isArray(S.club.equiposPz)?S.club.equiposPz:[]).map(e=>({...e,_o:'club'}));return [...c,...t39Loc().map(e=>({...e,_o:'loc'}))]}
+function t39Lista(){const f=PZ&&PZ.formato;return t39Todos().filter(e=>e&&e.id&&e.fmt===f)}
+function t39Html(){const L=t39Lista(),fav=t39Fav();
+  return `<div class="ancho t39-box" id="t39Box"><div class="etq" style="margin:0 0 6px">Mis equipos</div>${L.length?`<div class="t39-chips">${L.map(e=>`<span class="t39-chip ${e.id===fav?'fav':''}" data-t39="${esc(e.id)}"><button type="button" class="t39-usar" data-t39u="${esc(e.id)}"><span data-noi18n>${esc(e.nom)}</span> <small data-noi18n>${esc(e.sistema)}</small></button><button type="button" class="t39-ic" data-t39f="${esc(e.id)}" title="${e.id===fav?'Quitar de favorito':'Marcar como favorito'}" aria-pressed="${e.id===fav}">${e.id===fav?'★':'☆'}</button><button type="button" class="t39-ic" data-t39b="${esc(e.id)}" title="Borrar este equipo">✕</button></span>`).join('')}</div><p class="sub" style="margin:6px 0 0;font-size:12.5px">Tocá un equipo para cargarlo. La ★ lo deja elegido cada vez que abrís esta ventana.</p>`:`<p class="sub" style="margin:0;font-size:12.5px">Todavía no guardaste equipos. Elegí todo abajo y tocá «Guardar este equipo».</p>`}<div class="t39-nom" id="t39Nom" hidden><input type="text" id="t39NomI" maxlength="40" placeholder="Nombre del equipo"><button type="button" class="btn chico pri" id="t39NomOk">Guardar</button><button type="button" class="btn chico" id="t39NomNo">Cancelar</button></div></div>`}
+function t39Bind(m,F){
+  const sel=(id,v)=>{const s=$(id,m);if(s&&v!=null&&[...s.options].some(o=>o.value===String(v)))s.value=String(v)};
+  const aplicar=e=>{sel('#eqS',e.sistema);sel('#eqL',e.lado);sel('#eqN',e.nombres||'');if(!$('#eqN',m)||$('#eqN',m).value!==(e.nombres||''))sel('#eqN','');
+    if(e.col&&PALETA_J.includes(e.col))F.setCol(e.col);const a=$('#eqArq',m);if(a)a.checked=e.arq!==false;
+    const r=$('#eqR',m);if(r)r.checked=!!e.rival;sel('#eqRS',e.sistRival);if(e.colR&&PALETA.includes(e.colR))F.setColR(e.colR);
+    $$('.t39-chip',m).forEach(x=>x.classList.toggle('on',x.dataset.t39===e.id))};
+  const repintar=()=>{const b=$('#t39Box',m);if(b){b.outerHTML=t39Html();t39Bind(m,F)}};
+  $$('[data-t39u]',m).forEach(b=>b.onclick=()=>{const e=t39Lista().find(x=>x.id===b.dataset.t39u);if(e)aplicar(e)});
+  $$('[data-t39f]',m).forEach(b=>b.onclick=()=>{const id=b.dataset.t39f;t39SetFav(t39Fav()===id?'':id);repintar()});
+  $$('[data-t39b]',m).forEach(b=>b.onclick=()=>{
+    if(!b.classList.contains('conf')){b.classList.add('conf');b.textContent='Borrar';setTimeout(()=>{if(b.isConnected&&b.classList.contains('conf')){b.classList.remove('conf');b.textContent='✕'}},4000);return}
+    const id=b.dataset.t39b,e=t39Todos().find(x=>x.id===id);if(!e)return;
+    if(e._o==='club'){if(!t39EnClub()){aviso('Solo la administración del club puede borrar este equipo.');return}S.club.equiposPz=(S.club.equiposPz||[]).filter(x=>x.id!==id);guardar()}
+    else t39SetLoc(t39Loc().filter(x=>x.id!==id));
+    if(t39Fav()===id)t39SetFav('');repintar();aviso('Equipo borrado')});
+  const g=$('#t39G',m),nb=$('#t39Nom',m),ni=$('#t39NomI',m);
+  if(g)g.onclick=()=>{if(t39Todos().length>=T39_MAX){aviso('Llegaste a '+T39_MAX+' equipos guardados. Borrá alguno para guardar otro.');return}
+    if(nb){nb.hidden=false;const d=leerForm($('#fEq',m));if(ni){ni.value=ni.value||d.sistema;ni.focus();ni.select()}nb.scrollIntoView({block:'nearest'})}};
+  const ok=$('#t39NomOk',m);if(ok)ok.onclick=()=>{const nom=(ni&&ni.value||'').trim();if(!nom){aviso('Escribí un nombre para el equipo.');ni&&ni.focus();return}
+    const d=leerForm($('#fEq',m)),e={id:'eq'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nom:nom.slice(0,40),fmt:PZ.formato,sistema:d.sistema,lado:d.lado,col:F.col(),arq:!!d.arq,nombres:d.nombres||'',rival:!!d.rival,sistRival:d.sistRival,colR:F.colR()};
+    if(t39EnClub()){S.club.equiposPz=[...(S.club.equiposPz||[]),e];guardar()}else t39SetLoc([...t39Loc(),e]);
+    repintar();$$('.t39-chip',m).forEach(x=>x.classList.toggle('on',x.dataset.t39===e.id));aviso('Equipo guardado: '+e.nom)};
+  const no=$('#t39NomNo',m);if(no)no.onclick=()=>{if(nb)nb.hidden=true};
+  if(ni)ni.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();ok&&ok.click()}};
+  return aplicar}
+/* al abrir: si hay favorito para esta cancha y todavía no hay un equipo en la cancha, se carga solo */
+function t39Inicio(m,F,yaHay){const ap=t39Bind(m,F);if(yaHay)return;const fav=t39Fav(),e=fav&&t39Lista().find(x=>x.id===fav);if(e)ap(e)}
+(()=>{const X={'Mis equipos':['Meus times','My teams'],'💾 Guardar este equipo':['💾 Salvar este time','💾 Save this team'],
+  'Tocá un equipo para cargarlo. La ★ lo deja elegido cada vez que abrís esta ventana.':['Toque um time para carregá-lo. A ★ o deixa escolhido sempre que você abre esta janela.','Tap a team to load it. The ★ keeps it selected every time you open this window.'],
+  'Todavía no guardaste equipos. Elegí todo abajo y tocá «Guardar este equipo».':['Você ainda não salvou times. Escolha tudo abaixo e toque em «Salvar este time».','You haven’t saved any teams yet. Choose everything below and tap «Save this team».'],
+  'Nombre del equipo':['Nome do time','Team name'],'Guardar':['Salvar','Save'],'Cancelar':['Cancelar','Cancel'],'Borrar':['Apagar','Delete'],
+  'Marcar como favorito':['Marcar como favorito','Mark as favourite'],'Quitar de favorito':['Tirar dos favoritos','Remove favourite'],'Borrar este equipo':['Apagar este time','Delete this team'],
+  'Equipo borrado':['Time apagado','Team deleted'],'Escribí un nombre para el equipo.':['Digite um nome para o time.','Enter a name for the team.'],
+  'Solo la administración del club puede borrar este equipo.':['Só a administração do clube pode apagar este time.','Only the club admin can delete this team.']};
+  for(const k in X)if(!DIC_I18N[k])DIC_I18N[k]=X[k];
+  PAT_I18N.unshift([/^Equipo guardado: (.+)$/,['Time salvo: $1','Team saved: $1']],[/^Llegaste a (\d+) equipos guardados\. Borrá alguno para guardar otro\.$/,['Você chegou a $1 times salvos. Apague algum para salvar outro.','You reached $1 saved teams. Delete one to save another.']])})();
 </script></body>
 </html>
