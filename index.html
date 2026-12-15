@@ -86,6 +86,21 @@
 #pizWrap .pz-burb.t42 .t42-pan{max-width:min(440px,100%)}
 #pizWrap .pz-burb.t42 .t42-masb.activo{background:#FFD400;color:#141412}
 @media (max-width:360px){#pizWrap .pz-burb.t42 .t42-masb span{display:none}}
+
+.aviso-t{pointer-events:none!important}
+
+#pizWrap .pzA-tl{overflow-x:auto!important;min-width:0;max-width:100%;scrollbar-width:thin;overscroll-behavior-x:contain}
+
+.t48-hueco{visibility:hidden;pointer-events:none;min-height:30px}
+.t48-pan{position:fixed;left:8px;right:8px;z-index:85;display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:16px;background:rgba(20,23,28,.97);border:1px solid #2E343D;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.t48-pan[hidden]{display:none!important}
+.t48-pan>button{min-height:44px;min-width:44px;background:var(--carta2,#22262D);color:inherit;border:1px solid #2E343D;border-radius:12px;padding:0 14px;font-weight:600}
+.t48-pan>button:disabled{opacity:.4}
+:root[data-theme="light"] .t48-pan>button{background:#F2F3F5;border-color:#D9DDE2}
+.t48-pan>select{min-height:44px;flex:1 1 140px}
+:root[data-theme="light"] .t48-pan{background:#FFFFFF;border-color:#D9DDE2;box-shadow:0 10px 30px rgba(20,23,27,.18)}
+.t48-masb{min-height:44px}
+.t48-masb.on{border-color:var(--met,#FFD400)!important;color:var(--met,#FFD400)}
 </style>
 <style>.bus-q{display:inline-flex;gap:6px;align-items:center;flex-wrap:nowrap;max-width:100%}.bus-q input{min-width:0;flex:1 1 auto}.bus-q .btn{flex:none;min-height:44px}#pizWrap.rap-off .pz-rapida>button.pr-b.pr-3d{display:inline-flex!important}</style>
 <style>.cancha-box:has(.pz-onb){position:relative}.pz-onb{pointer-events:none;position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:40;width:min(560px,calc(100% - 16px));box-sizing:border-box;margin:0;padding:8px 10px;border-radius:12px;background:rgba(20,20,18,.86);color:#fff;border:1px solid rgba(255,212,0,.55);font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25)}.pz-onb-t{display:flex;align-items:center;gap:8px}.pz-onb-t b{flex:1}.pz-onb-x{border:0;background:transparent;color:inherit;opacity:.8;cursor:pointer;min-width:44px;min-height:36px;font-size:15px}.pz-onb ol{display:flex;gap:6px;list-style:none;margin:6px 0;padding:0;flex-wrap:wrap}.pz-onb li{display:flex;align-items:center;gap:6px;padding:3px 9px 3px 4px;border-radius:999px;background:rgba(255,255,255,.08);opacity:.75}.pz-onb li i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:12px;font-weight:800}.pz-onb li.act{opacity:1;background:rgba(255,212,0,.18);outline:1px solid rgba(255,212,0,.6)}.pz-onb li.act i{background:#FFD400;color:#141412}.pz-onb li.ok{opacity:1}.pz-onb li.ok i{background:#2E9E4F;color:#fff}.pz-onb button{pointer-events:auto}.pz-onb-tx{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pz-onb-tx span{flex:1;min-width:180px}.pz-onb .btn{min-height:40px}.pz-onb.fin{border-color:#2E9E4F}@media (max-width:600px){.pz-onb{font-size:12.5px;padding:6px 8px}.pz-onb ol{margin:4px 0}.pz-onb li span{font-size:12px}}@media (max-height:500px){.pz-onb{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;top:4px;font-size:12px;width:min(520px,calc(100% - 16px))}.pz-onb ol{display:none}.pz-onb-t{order:2}.pz-onb-t b{display:none}.pz-onb.fin .pz-onb-t b{display:inline}.pz-onb.fin .pz-onb-tx{display:none}.pz-onb-tx{flex:1;flex-wrap:nowrap}.pz-onb-tx span{min-width:0}.pz-onb .btn{min-height:36px;padding:4px 10px}.pz-onb-x{min-height:36px}}</style>
@@ -2636,7 +2651,7 @@ function modal(titulo,html,{ancho=false,alMontar}={}){
   const capa=$('#capaModal');
   capa.innerHTML=`<div class="velo"><div class="modal ${ancho?'ancho':''}" role="dialog" aria-modal="true" aria-label="${esc(titulo)}"><div class="modal-cab"><h2>${esc(titulo)}</h2><button class="btn fantasma chico x" data-cerrar aria-label="Cerrar">✕</button></div><div class="modal-cuerpo">${html}</div></div></div>`;
   const velo=$('.velo',capa);
-  velo.addEventListener('click',e=>{if(e.target===velo||e.target.closest('[data-cerrar]'))pedirCerrarModal()});
+  const t46T0=performance.now();velo.addEventListener('click',e=>{if((e.target===velo&&performance.now()-t46T0>400)||e.target.closest('[data-cerrar]'))pedirCerrarModal()});
   document.removeEventListener('keydown',escModal);document.addEventListener('keydown',escModal);MODAL_SUCIO=false;marcaModalH();
   if(alMontar)alMontar($('.modal',capa));
   const f=$('input,select,textarea,button:not(.x)',$('.modal-cuerpo',capa));if(f)f.focus();
@@ -5266,7 +5281,7 @@ function svgPizarra(pz,{nombres=false,mini=false,frame=0,over=null,previa=null,s
   const fle=a=>{if(a.f)return fleEsp(a);const c=colF(a),w=r*(a.k==='tiro'?.38:.27)*(a.g||1),tr=a.d||(a.k==='pase'?'dash':'solid'),da=tr==='dash'?`stroke-dasharray="${w*3.4} ${w*2.2}"`:tr==='dot'?`stroke-dasharray="${w*.05} ${w*1.9}"`:'',d=dFlecha(a,k,r/k);
     if(mini)return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${da} stroke-linecap="round" stroke-linejoin="round" ${a.sp?'':`marker-end="url(#${mkId(c)})"`}/>`;
     return `<path d="${d}" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="${w*1.3}" ${da} stroke-linecap="round" stroke-linejoin="round" transform="translate(${r*.08} ${r*.12})"/><path d="${d}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="${w*1.75}" ${da} stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${da} stroke-linecap="round" stroke-linejoin="round" ${a.sp?'':`marker-end="url(#${mkId(c)})"`}/>`};
-  const el=e=>elR(e,r*(e.s||1));const elR=(e,r)=>{const [px,py]=pos(e),x=px*k,y=py*k,c=e.color==='club'&&e.foto?camisetaClub().c1:(e.color||'#fff'),rot=e.rot?` transform="rotate(${e.rot} ${x} ${y})"`:'';
+  const el=e=>{if(!mini&&(e.t==='J'||e.t==='P')){const [qx,qy]=pos(e);return `<g transform="translate(${qx*k} ${qy*k})">${elR(e,r*(e.s||1),[0,0])}</g>`}return elR(e,r*(e.s||1))};const elR=(e,r,o0)=>{const [px,py]=o0||pos(e),x=px*k,y=py*k,c=e.color==='club'&&e.foto?camisetaClub().c1:(e.color||'#fff'),rot=e.rot?` transform="rotate(${e.rot} ${x} ${y})"`:'';
     switch(e.t){
       case 'J':{
         // miniatura: ficha plana (se ve igual a 180 px y pesa una fracción de la completa)
@@ -5447,7 +5462,7 @@ function ajustarPzAlto(){const w=$('#pizWrap'),sv=$('#cancha>svg');if(!w||!sv)re
   const arriba=Math.max(sv.getBoundingClientRect().top,cab+off);
   w.style.setProperty('--pzh',Math.max(280,Math.round(innerHeight-arriba-abajo-altoBarraInf()))+'px')}
 window.addEventListener('resize',()=>{if(ruta!=='pizarra')return;const w=$('#pizWrap');if(w&&!PZ_FULL&&w.classList.contains('pz-emb')!==pzEmb()){pintar();return}ajustarPzAlto()});
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&PZ_FULL&&ruta==='pizarra'&&!document.getElementById('presOv'))ponerAmplia(false)});
+let T47_FS='';document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&PZ_FULL&&ruta==='pizarra'&&!document.getElementById('presOv')&&T47_FS!=='presOv')ponerAmplia(false)});document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)T47_FS=document.fullscreenElement.id||'otro'});
 VISTAS.pizarra=el=>{
   if(param||PZ_SESION||PZ_PARTIDO||PZ_FULL)PZ_TAB='editar';
   {let d=null;try{d=localStorage.getItem('metodika_pz_pendiente')}catch(e){}if(d)setTimeout(revisarPizarraPendiente,0)}
@@ -12169,7 +12184,7 @@ function t42Unidades(nodos){const U=[];for(let i=0;i<nodos.length;i++){const n=n
 function t42Alto(){const svg=$('#cancha svg');if(!svg)return null;const M=svg.getScreenCTM(),pt=svg.createSVGPoint(),k=10;
   const scr=(x,y)=>{if(svg.dataset.rot){pt.x=y*k;pt.y=-x*k}else{pt.x=x*k;pt.y=y*k}return pt.matrixTransform(M).y};
   let ys=[];
-  if(SEL){const o=objSel();const an=o&&anclaSel(o);if(an){ys=[scr(an[0],an[1]),scr(an[0],an[2])];if(SEL.tipo==='zo'){ys.push(scr(o.x,o.y),scr(o.x+o.w,o.y+o.h),scr(o.x+o.w,o.y),scr(o.x,o.y+o.h))}}}
+  if(SEL){const o=objSel();const an=o&&anclaSel(o);if(an){ys=[scr(an[0],an[1]),scr(an[0],an[2])];if(SEL.tipo==='zo'){ys.push(scr(o.x,o.y),scr(o.x+o.w,o.y+o.h),scr(o.x+o.w,o.y),scr(o.x,o.y+o.h))}if(SEL.tipo==='fl'){for(let i=0;i<=12;i++){const q=puntoCurva(o,i/12);ys.push(scr(q[0],q[1]))}}if(SEL.tipo==='tr'&&o.pts){o.pts.forEach(q=>ys.push(scr(q[0],q[1])))}}}
   else if(MULTI.size){const r=radioPz(PZ);[...MULTI].forEach(k2=>{const e=PZ.elementos.find(x=>x.id===k2);if(e){const [x,y]=posEn(PZ,e,FR);ys.push(scr(x,y-r),scr(x,y+r),scr(x-r,y),scr(x+r,y))}})}
   if(!ys.length)return null;return [Math.min(...ys),Math.max(...ys)]}
 function t42Armar(){
@@ -12207,5 +12222,73 @@ function t42Armar(){
 /* al soltar la selección, la próxima vez se vuelve a decidir el lado */
 {const p0=pintarSel;pintarSel=function(){const r=p0.apply(this,arguments);try{if(!SEL&&!MULTI.size){T42_CLAVE='';T42_MAS=false}}catch(e){}return r}}
 (()=>{const X={'Más opciones':['Mais opções','More options']};for(const k in X)if(!DIC_I18N[k])DIC_I18N[k]=X[k]})();
+
+;/* t46 · Carteles de «Forma libre» y «Fichas en serie» sin tapar la cancha (revisión 14/12).
+   Se ubican afuera del campo si hay lugar (arriba o abajo); si no, sobre el borde de la cancha del lado
+   donde no se está marcando, y no se mueven mientras no haga falta. */
+let T46_LADO=null;
+function t46Ys(){const g=$('#cancha svg');if(!g||!g.getScreenCTM())return [];const m=g.getScreenCTM();const y=(a,b)=>{const pt=g.createSVGPoint();if(g.dataset.rot){pt.x=b*10;pt.y=-a*10}else{pt.x=a*10;pt.y=b*10}return pt.matrixTransform(m).y};
+  if(herr==='poli'&&typeof POLI!=='undefined'&&POLI&&POLI.pts)return POLI.pts.map(q=>y(q[0],q[1]));
+  if(herr==='J'&&PZ&&PZ.elementos.length){const e=PZ.elementos[PZ.elementos.length-1];const p=posEn(PZ,e,FR);return [y(p[0],p[1])]}return []}
+function t46Ubicar(){const st=$('#pizWrap .pzA-stage');const c=st&&$('.t1-serie',st);const g=$('#cancha svg');if(!c||!g){if(!c)T46_LADO=null;return}
+  const rs=st.getBoundingClientRect(),rc=g.getBoundingClientRect(),h=c.offsetHeight,m=6;if(!h||!rc.height)return;
+  const fuera=[['afuera-arriba',rc.top-rs.top-h-m,rc.top-rs.top>=h+2*m],['afuera-abajo',rc.bottom-rs.top+m,rs.bottom-rc.bottom>=h+2*m]];
+  let op=fuera.find(o=>o[2]);
+  if(!op){const ys=t46Ys(),banda=h+3*m;const enArr=ys.filter(y=>y<rc.top+banda).length,enAb=ys.filter(y=>y>rc.bottom-banda).length;
+    const arr=['adentro-arriba',rc.top-rs.top+m],ab=['adentro-abajo',rc.bottom-rs.top-h-m];
+    const actual=T46_LADO==='adentro-abajo'?ab:T46_LADO==='adentro-arriba'?arr:null;
+    if(actual&&(actual===arr?enArr:enAb)===0)op=actual;else op=enArr<=enAb?(enArr===0||!actual?arr:(enAb<enArr?ab:actual)):ab}
+  T46_LADO=op[0];c.style.setProperty('top',Math.round(op[1])+'px','important');c.style.setProperty('bottom','auto','important');c.dataset.t46=op[0]}
+{const b0=t35PoliChip;t35PoliChip=function(){b0.apply(this,arguments);try{t46Ubicar()}catch(e){console.warn('t46',e)}}}
+{const b0=t1ChipSerie;t1ChipSerie=function(){b0.apply(this,arguments);try{t46Ubicar()}catch(e){console.warn('t46',e)}}}
+addEventListener('resize',()=>{try{t46Ubicar()}catch(e){}});
+
+
+;/* t47 · Animar: la fila de pasos y controles de abajo siempre se puede usar entera (revisión 14/12).
+   - Si no entra a lo ancho, se desliza (dedo o rueda del mouse) en vez de quedar cortada.
+   - Al tocar un control no vuelve al principio.
+   - Si la barra de herramientas flotante de la izquierda la tapa, la fila arranca a su derecha. */
+let T47_TL=null,T47_SL=0,T47_RAF=0;
+function t47Ajustar(){const tl=$('#pizWrap .pzA-tl');if(!tl)return;tl.style.removeProperty('margin-left');tl.style.removeProperty('max-width');
+  const dk=$('#pizWrap .pzA-dock');if(!dk||getComputedStyle(dk).position!=='absolute'||!dk.getClientRects().length)return;
+  const a=dk.getBoundingClientRect(),b=tl.getBoundingClientRect();
+  if(a.width&&a.height&&a.right>b.left&&a.left<b.right&&a.bottom>b.top&&a.top<b.bottom){const m=Math.ceil(a.right-b.left+8);tl.style.setProperty('margin-left',m+'px','important');tl.style.setProperty('max-width','calc(100% - '+m+'px)','important')}}
+const T47_RO=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{try{t47Ajustar()}catch(e){}}):null;
+function t47Revisar(){T47_RAF=0;const tl=$('#pizWrap .pzA-tl');if(tl===T47_TL)return;if(T47_RO){T47_RO.disconnect();if(tl)T47_RO.observe(tl);const dk=$('#pizWrap .pzA-dock');if(dk)T47_RO.observe(dk)}T47_TL=tl;if(!tl){T47_SL=0;return}
+  try{t47Ajustar();if(T47_SL)tl.scrollLeft=T47_SL;setTimeout(t47Ajustar,250)}catch(e){console.warn('t47',e)}}
+new MutationObserver(()=>{if(!T47_RAF)T47_RAF=requestAnimationFrame(t47Revisar)}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('pzA-tl'))T47_SL=t.scrollLeft},true);
+addEventListener('resize',()=>{try{t47Ajustar()}catch(e){}});
+document.addEventListener('click',()=>{requestAnimationFrame(()=>{try{t47Ajustar()}catch(e){}})},true);
+addEventListener('wheel',e=>{const tl=e.target&&e.target.closest&&e.target.closest('#pizWrap .pzA-tl');if(!tl||e.target.closest('select'))return;if(tl.scrollWidth<=tl.clientWidth+1||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;tl.scrollLeft+=e.deltaY;e.preventDefault()},{passive:false});
+
+
+;/* t48 · Animar sin movimientos y con la cancha grande en el celular (decisión 14/12).
+   1. El lugar de la línea de tiempo queda reservado desde que se entra a Animar: al agregar el primer paso la cancha no se corre.
+   2. Celu vertical: queda a la vista una sola fila (◀ Paso ▶ y «⋯ Más»); Quitar, Duplicar, ⇠ ⇢, ◐, 🔁 y las velocidades
+      pasan a «Más», que se abre encima de la fila sin achicar la cancha. Los botones son los mismos (se mueven, no se copian). */
+let T48_RAF=0,T48_ABIERTO=false;
+const T48_SEC=['#frQuitar','#frDup','#frIzq','#frDer','#frCeb','#frBucle','#frVel','#pzVel'];
+function t48Celu(){return !!$('#pizWrap.t1-full')&&innerWidth<=600&&innerHeight>innerWidth}
+function t48Hueco(tl){const sc=$('.pz-scrub:not(.t48-hueco)',tl),h=$('.t48-hueco',tl);
+  if(sc){if(h)h.remove();return}
+  if(!h)tl.insertAdjacentHTML('afterbegin','<div class="pz-scrub t48-hueco" aria-hidden="true"></div>')}
+function t48Pan(){let p=$('#t48Pan');if(!p){document.body.insertAdjacentHTML('beforeend','<div id="t48Pan" class="t48-pan" hidden></div>');p=$('#t48Pan')}return p}
+function t48Ubicar(){const p=$('#t48Pan'),tl=$('#pizWrap .pzA-tl');if(!p||!tl)return;const r=tl.getBoundingClientRect();p.style.bottom=Math.round(innerHeight-r.top+6)+'px'}
+function t48Abrir(v){T48_ABIERTO=v;const p=t48Pan(),b=$('#pizWrap .t48-masb');p.hidden=!v;if(b){b.classList.toggle('on',v);b.setAttribute('aria-expanded',String(v))}if(v)t48Ubicar()}
+function t48Armar(){T48_RAF=0;const tl=$('#pizWrap .pzA-tl');const p=$('#t48Pan');
+  if(!tl||!tl.getClientRects().length){if(p){p.hidden=true;p.innerHTML=''}return}
+  try{t48Hueco(tl)}catch(e){console.warn('t48',e)}
+  const tlc=$('.pzA-tlc',tl);
+  if(!t48Celu()||!tlc){if(p&&p.children.length&&tlc){[...p.children].forEach(n=>tlc.appendChild(n))}if(p)p.hidden=true;const b=tlc&&$('.t48-masb',tlc);if(b)b.remove();return}
+  const pan=t48Pan();let movi=false;
+  T48_SEC.forEach(s=>{const n=$(s,tlc);if(n){if(!movi){pan.innerHTML='';movi=true}pan.appendChild(n)}});
+  if(!$('.t48-masb',tlc)){tlc.insertAdjacentHTML('beforeend','<button type="button" class="pa chico t48-masb" aria-expanded="false" aria-controls="t48Pan" aria-label="Más opciones" title="Más opciones">⋯ <span>Más</span></button>');
+    $('.t48-masb',tlc).onclick=e=>{e.stopPropagation();t48Abrir(!T48_ABIERTO)}}
+  t48Abrir(T48_ABIERTO&&pan.children.length>0)}
+new MutationObserver(()=>{if(!T48_RAF)T48_RAF=requestAnimationFrame(t48Armar)}).observe(document.body,{childList:true,subtree:true});
+addEventListener('resize',()=>{if(!T48_RAF)T48_RAF=requestAnimationFrame(t48Armar)});
+document.addEventListener('pointerdown',e=>{if(!T48_ABIERTO)return;const t=e.target;if(t.closest&&(t.closest('#t48Pan')||t.closest('.t48-masb')))return;t48Abrir(false)},true);
+
 </script></body>
 </html>
