@@ -8931,7 +8931,8 @@ async function resolverPedidoClub(ref,uid,aprobar){
 /* ---------- Cerrar sesión y salir del club sin dejar datos del club en la compu (compus compartidas) ---------- */
 function conTiempo(p,ms){return Promise.race([Promise.resolve(p).then(()=>true),new Promise(r=>setTimeout(()=>r(false),ms))])}
 /* sube a la nube lo que falte; devuelve false si no pudo (por ejemplo, sin internet) */
-async function subirPendientes(){let ok=true;try{if(tSync){clearTimeout(tSync);tSync=null;ok=await conTiempo(sincronizar(),8000)}}catch(e){ok=false}try{ok=(await conTiempo(db.waitForPendingWrites(),8000))&&ok}catch(e){ok=false}return ok&&navigator.onLine}
+let SYNC_FALLO=null,AVISO_ALMAC=false;
+async function subirPendientes(){let ok=true;try{if(tSync){clearTimeout(tSync);tSync=null;ok=await conTiempo(sincronizar(),8000)}}catch(e){ok=false}try{ok=(await conTiempo(db.waitForPendingWrites(),8000))&&ok}catch(e){ok=false}return ok&&!SYNC_FALLO&&navigator.onLine}
 /* borra de la compu lo guardado de un club. Análisis de rival: solo los rivales que ya están en la nube de ese club */
 async function limpiarDatosClubLocales(club,cerrandoSesion){
   let nube=null;
@@ -9021,6 +9022,7 @@ function abrirDatos3(ref,listo,sinConexion){
       if(clave==='|'){const bins=binsPermitidos().filter(b=>!KS.includes(b));prepararBins(bins);suscribir(bins);suscribirCiclo(ref)}
       if(Object.values(grupos).every(x=>x.listo)&&!datosHechos){datosHechos=true;listo('datos');setTimeout(revisarRescate,3000)}
       else if(datosHechos)repintarRemoto();
+      if(datosHechos&&clave!=='|'&&puedeEditar())programarSync();
       return}
     let cambio=tocados.has('contenidos');tocados.forEach(k=>{if(k==='contenidos')return;recalcTam(k);if(aplicarRemoto(k,false))cambio=true});
     if(tocados.size)leerPapelera();
@@ -9544,7 +9546,7 @@ async function sincronizar(){
   COL_ITEMS.forEach(k=>{const vivos=new Set();S[k].forEach(it=>{vivos.add(it.id);const s=JSON.stringify(it);if(s!==ultimoItems[k][it.id]){ultimoItems[k][it.id]=s;PAPEL=PAPEL.filter(x=>!(x.k===k&&x.id===it.id));const cx=FMT>=3&&k==='partidos'?{cat:catDeItem('partidos',it)}:{};ops.push({n:s.length,ks:[k+'|'+it.id],f:b=>b.set(ref.collection(k).doc(it.id),{v:s,t:ts,por:uidU,...cx})})}});
     Object.keys(ultimoItems[k]).forEach(id=>{if(!vivos.has(id)){const v=ultimoItems[k][id],tb=Date.now();delete ultimoItems[k][id];PAPEL.push({k,id,v,t:tb,por:uidU});let cx={};if(FMT>=3&&k==='partidos'){try{cx={cat:catDeItem('partidos',JSON.parse(v))}}catch(e){cx={cat:cat0()}}}ops.push({n:v.length,ks:[k+'|'+id],f:b=>b.set(ref.collection(k).doc(id),{v,borrado:true,tb,t:ts,por:uidU,...cx})})}})});
   S.jugadores.forEach(j=>{const f=j.foto||'';if(f!==(ultimoFoto[j.id]||'')){ultimoFoto[j.id]=f;FOTOS[j.id]=f;const cf=FMT>=3?{cat:catDeItem('jugadores',j)}:{};ops.push({n:f.length,ks:['fotos|'+j.id],f:b=>f?b.set(ref.collection('fotos').doc(j.id),{d:f,...cf}):b.delete(ref.collection('fotos').doc(j.id))})}});
-  if(!ops.length){if(!sincronizando)estadoNube('guardado');return}
+  if(!ops.length){SYNC_FALLO=null;if(!sincronizando)estadoNube('guardado');return}
   sincronizando=true;
   const marca={};ops.forEach(o=>(o.ks||[]).forEach(x=>INF.set(x,marca)));
   const soltar=ok=>{const ks=new Set(),its=[];ops.forEach(o=>(o.ks||[]).forEach(x=>{if(INF.get(x)===marca){INF.delete(x);const [k,id]=x.split('|');if(KS.includes(k))ks.add(k);else if(COL_ITEMS.includes(k))its.push([k,id])}}));
@@ -9555,9 +9557,9 @@ async function sincronizar(){
       if(sv===undefined){S[k]=S[k].filter(x=>x.id!==id);delete ultimoItems[k][id]}else{const v=JSON.parse(sv);if(k==='pizarras')normalizar(v);const i=S[k].findIndex(x=>x.id===id);if(i>=0)S[k][i]=v;else S[k].push(v);ultimoItems[k][id]=sv}c=true});
     if(c)repintarRemoto()};
   try{let i=0;while(i<ops.length){const b=db.batch();let n=0,c=0;while(i<ops.length&&c<400&&(c===0||n+ops[i].n<8000000)){ops[i].f(b);n+=ops[i].n;c++;i++}await b.commit()}
-    soltar(true);
+    soltar(true);SYNC_FALLO=null;
     sincronizando=false;if(!tSync)estadoNube(navigator.onLine===false?'offline':'guardado')}
-  catch(e){sincronizando=false;console.warn(e);estadoNube('error');aviso('No se pudo guardar en la nube: '+errTxt(e)+'. Lo que hiciste sigue en pantalla y se vuelve a intentar solo.');
+  catch(e){sincronizando=false;console.warn(e);estadoNube('error');SYNC_FALLO=e||'error';if(!AVISO_ALMAC&&/IndexedDb|AsyncQueue|persist/i.test(String((e&&(e.message||e.name))||e))){AVISO_ALMAC=true;try{guardarRescate()}catch(x){}try{confirmar('Hay que recargar para seguir guardando','El navegador no pudo guardar los cambios en este dispositivo (pasa en ventanas privadas o con poco espacio). Lo que hiciste quedó copiado aparte. Tocá Recargar para seguir; si el problema sigue, usá una ventana normal.','Recargar',()=>location.reload())}catch(x){}}aviso('No se pudo guardar en la nube: '+errTxt(e)+'. Lo que hiciste sigue en pantalla y se vuelve a intentar solo.');
     // Lo que el servidor tiene de verdad vuelve a ser la referencia, así se reintenta todo lo que faltó
     KS.forEach(k=>{const R=remoto(k);LAST[k]={...R.it};LOC[k]={...R.n}});ultimo={contenidos:RAW[DOC_CONT()]&&RAW[DOC_CONT()].v};COL_ITEMS.forEach(k=>ultimoItems[k]={...SRVI[k]});ultimoFoto={...FOTOS};soltar(false);
     clearTimeout(tReintento);tReintento=setTimeout(()=>{if(MODO==='nube')sincronizar()},15000)}
