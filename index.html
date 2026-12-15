@@ -101,6 +101,8 @@
 :root[data-theme="light"] .t48-pan{background:#FFFFFF;border-color:#D9DDE2;box-shadow:0 10px 30px rgba(20,23,27,.18)}
 .t48-masb{min-height:44px}
 .t48-masb.on{border-color:var(--met,#FFD400)!important;color:var(--met,#FFD400)}
+
+@media (pointer:fine){#pizWrap .colores.mini .sw{width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important}}
 </style>
 <style>.bus-q{display:inline-flex;gap:6px;align-items:center;flex-wrap:nowrap;max-width:100%}.bus-q input{min-width:0;flex:1 1 auto}.bus-q .btn{flex:none;min-height:44px}#pizWrap.rap-off .pz-rapida>button.pr-b.pr-3d{display:inline-flex!important}</style>
 <style>.cancha-box:has(.pz-onb){position:relative}.pz-onb{pointer-events:none;position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:40;width:min(560px,calc(100% - 16px));box-sizing:border-box;margin:0;padding:8px 10px;border-radius:12px;background:rgba(20,20,18,.86);color:#fff;border:1px solid rgba(255,212,0,.55);font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25)}.pz-onb-t{display:flex;align-items:center;gap:8px}.pz-onb-t b{flex:1}.pz-onb-x{border:0;background:transparent;color:inherit;opacity:.8;cursor:pointer;min-width:44px;min-height:36px;font-size:15px}.pz-onb ol{display:flex;gap:6px;list-style:none;margin:6px 0;padding:0;flex-wrap:wrap}.pz-onb li{display:flex;align-items:center;gap:6px;padding:3px 9px 3px 4px;border-radius:999px;background:rgba(255,255,255,.08);opacity:.75}.pz-onb li i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:12px;font-weight:800}.pz-onb li.act{opacity:1;background:rgba(255,212,0,.18);outline:1px solid rgba(255,212,0,.6)}.pz-onb li.act i{background:#FFD400;color:#141412}.pz-onb li.ok{opacity:1}.pz-onb li.ok i{background:#2E9E4F;color:#fff}.pz-onb button{pointer-events:auto}.pz-onb-tx{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pz-onb-tx span{flex:1;min-width:180px}.pz-onb .btn{min-height:40px}.pz-onb.fin{border-color:#2E9E4F}@media (max-width:600px){.pz-onb{font-size:12.5px;padding:6px 8px}.pz-onb ol{margin:4px 0}.pz-onb li span{font-size:12px}}@media (max-height:500px){.pz-onb{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;top:4px;font-size:12px;width:min(520px,calc(100% - 16px))}.pz-onb ol{display:none}.pz-onb-t{order:2}.pz-onb-t b{display:none}.pz-onb.fin .pz-onb-t b{display:inline}.pz-onb.fin .pz-onb-tx{display:none}.pz-onb-tx{flex:1;flex-wrap:nowrap}.pz-onb-tx span{min-width:0}.pz-onb .btn{min-height:36px;padding:4px 10px}.pz-onb-x{min-height:36px}}</style>
@@ -2347,7 +2349,7 @@ function pintar(){
   else if(S.demo)$('#salirDemo').onclick=()=>confirmar('¿Empezar con tu club?','Se borran los datos de ejemplo y la app queda vacía para que cargues tu plantel. La biblioteca trae '+baseTareas().tareas.length+' tareas de base para arrancar.','Empezar de cero',()=>{S=clubVacio();guardar();ir('inicio');setTimeout(()=>bienvenidaClub(1),80)});
   document.body.classList.toggle('en-pizarra',ruta==='pizarra');document.body.dataset.pilar=pilarDe(ruta)||'';document.body.dataset.ruta=ruta;
   (VISTAS[ruta]||VISTAS.inicio)($('#cont'));
-  if(ruta==='pizarra'){requestAnimationFrame(ajustarPzAlto);if(typeof tvVigilar==='function')tvVigilar()}else if(TV_OBS){TV_OBS.disconnect();TV_OBS=null}
+  if(ruta!=='pizarra'){document.body.classList.remove('t1-full-on','pz-edit')}if(ruta==='pizarra'){requestAnimationFrame(ajustarPzAlto);if(typeof tvVigilar==='function')tvVigilar()}else if(TV_OBS){TV_OBS.disconnect();TV_OBS=null}
 }
 
 /* ================= CALENDARIO ================= */
@@ -12289,6 +12291,26 @@ function t48Armar(){T48_RAF=0;const tl=$('#pizWrap .pzA-tl');const p=$('#t48Pan'
 new MutationObserver(()=>{if(!T48_RAF)T48_RAF=requestAnimationFrame(t48Armar)}).observe(document.body,{childList:true,subtree:true});
 addEventListener('resize',()=>{if(!T48_RAF)T48_RAF=requestAnimationFrame(t48Armar)});
 document.addEventListener('pointerdown',e=>{if(!T48_ABIERTO)return;const t=e.target;if(t.closest&&(t.closest('#t48Pan')||t.closest('.t48-masb')))return;t48Abrir(false)},true);
+
+
+;/* t50 · Revisión independiente de OpenCode sobre v75 (14/12 21:47), 2 hallazgos menores en PC con mouse:
+   (2) el panel de la derecha («Panel»: consigna, fichas, espacio, ficha de la tarea) quedaba abierto al pasar a Animar
+       y tapaba ⇢, ◐, 🔁 y las velocidades de la fila: ahora la fila termina antes del panel (mismo criterio que la barra
+       de la izquierda en t47). */
+function t50Der(){const tl=$('#pizWrap .pzA-tl');if(!tl)return;
+  if(tl.dataset.t50){tl.style.removeProperty('align-self');delete tl.dataset.t50}
+  const p=$('#pizWrap .pzA-props');if(!p||!p.getClientRects().length)return;const cs=getComputedStyle(p);
+  if(cs.position!=='absolute'||cs.display==='none'||cs.visibility==='hidden')return;
+  const a=p.getBoundingClientRect(),b=tl.getBoundingClientRect();
+  if(!(a.width&&a.height&&a.left<b.right&&a.right>b.left&&a.bottom>b.top&&a.top<b.bottom))return;
+  const ml0=tl.style.getPropertyValue('margin-left');tl.dataset.t50='1';
+  tl.style.setProperty('align-self','flex-start','important');
+  const b2=tl.getBoundingClientRect(),ml=(parseFloat(ml0)||0)+(b.left-b2.left);
+  tl.style.setProperty('margin-left',Math.round(ml)+'px','important');
+  tl.style.setProperty('max-width',Math.max(160,Math.floor(a.left-8-b.left))+'px','important')}
+{const b0=t47Ajustar;t47Ajustar=function(){b0.apply(this,arguments);try{t50Der()}catch(e){console.warn('t50',e)}}}
+document.addEventListener('click',()=>{setTimeout(()=>{try{t47Ajustar()}catch(e){}},260)},true);
+if(typeof ResizeObserver!=='undefined'){const t50RO=new ResizeObserver(()=>{try{t47Ajustar()}catch(e){}});new MutationObserver(()=>{const p=$('#pizWrap .pzA-props');if(p&&!p._t50){p._t50=1;t50RO.observe(p)}}).observe(document.body,{childList:true,subtree:true})}
 
 </script></body>
 </html>
