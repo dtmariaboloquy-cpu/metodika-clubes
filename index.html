@@ -104,6 +104,17 @@
 
 @media (pointer:fine){#pizWrap .colores.mini .sw{width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important}}
 #pizWrap .t53-undo{min-width:44px;min-height:44px;font-size:20px;line-height:1;padding:0 10px}
+.pzA .t55-nom{display:flex;align-items:center;gap:6px;min-width:0}.pzA .t55-nom input[type=text]{flex:1 1 auto;min-width:0;border-bottom-color:rgba(255,255,255,.28)!important;border-bottom-style:dashed!important}
+.pzA .t55-nom input[type=text]:focus{border-bottom-color:#FFD400!important}.pzA .t55-lapiz{flex:0 0 auto;background:transparent;border:0;color:#FFD400;font-size:18px;line-height:1;padding:6px 4px;cursor:pointer;min-width:32px;min-height:32px}
+#pizWrap .t56-rec small{white-space:nowrap}#pizWrap .t56-rec:not(.on){opacity:.75}
+[data-qc]{min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center}.cal-ev{min-height:26px}
+.t59-pie{position:sticky;bottom:-22px;z-index:6;background:var(--carta);margin-top:14px;padding:10px 0 22px;margin-bottom:-18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;border-top:1px solid var(--linea)}
+.t59-pie>.btn,.t59-pie>details>summary{min-height:44px}.t59-mas .mp-menu{top:auto;bottom:calc(100% + 6px)}.t59-comp{border-color:var(--amarillo)!important;color:var(--amarillo)!important}
+@media(max-width:600px){.modal .modal-pie.t59-pie{display:grid!important;grid-template-columns:1fr 1fr;flex-direction:initial}.t59-pie>*{width:100%}.t59-pie>details>summary{width:100%;justify-content:center}.t59-pie #mcS{grid-column:1/-1}}
+.t59-link{display:flex;gap:8px;align-items:center;background:var(--carta2);border:1px solid var(--linea);border-radius:10px;padding:6px 6px 6px 10px;margin:10px 0 0}.t59-link input{flex:1;min-width:0;border:0;background:none;color:var(--tinta);font-size:13px}
+.t59-acc{display:grid;gap:8px;margin-top:12px}.t59-acc .btn{width:100%;justify-content:center;min-height:46px}.t59-wa{background:#25D366!important;border-color:#25D366!important;color:#0A2E17!important;font-weight:800;font-size:16px}
+.t59-prev{background:#0F3B2C;color:#EAF7EE;border-radius:12px;padding:10px 12px;white-space:pre-wrap;font-size:13.5px;line-height:1.4;max-height:200px;overflow:auto;word-break:break-word}
+#vista:has(>.acceso){padding-inline:0}#vista>.acceso{margin-inline:0}
 </style>
 <style>.bus-q{display:inline-flex;gap:6px;align-items:center;flex-wrap:nowrap;max-width:100%}.bus-q input{min-width:0;flex:1 1 auto}.bus-q .btn{flex:none;min-height:44px}#pizWrap.rap-off .pz-rapida>button.pr-b.pr-3d{display:inline-flex!important}</style>
 <style>.cancha-box:has(.pz-onb){position:relative}.pz-onb{pointer-events:none;position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:40;width:min(560px,calc(100% - 16px));box-sizing:border-box;margin:0;padding:8px 10px;border-radius:12px;background:rgba(20,20,18,.86);color:#fff;border:1px solid rgba(255,212,0,.55);font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25)}.pz-onb-t{display:flex;align-items:center;gap:8px}.pz-onb-t b{flex:1}.pz-onb-x{border:0;background:transparent;color:inherit;opacity:.8;cursor:pointer;min-width:44px;min-height:36px;font-size:15px}.pz-onb ol{display:flex;gap:6px;list-style:none;margin:6px 0;padding:0;flex-wrap:wrap}.pz-onb li{display:flex;align-items:center;gap:6px;padding:3px 9px 3px 4px;border-radius:999px;background:rgba(255,255,255,.08);opacity:.75}.pz-onb li i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:12px;font-weight:800}.pz-onb li.act{opacity:1;background:rgba(255,212,0,.18);outline:1px solid rgba(255,212,0,.6)}.pz-onb li.act i{background:#FFD400;color:#141412}.pz-onb li.ok{opacity:1}.pz-onb li.ok i{background:#2E9E4F;color:#fff}.pz-onb button{pointer-events:auto}.pz-onb-tx{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pz-onb-tx span{flex:1;min-width:180px}.pz-onb .btn{min-height:40px}.pz-onb.fin{border-color:#2E9E4F}@media (max-width:600px){.pz-onb{font-size:12.5px;padding:6px 8px}.pz-onb ol{margin:4px 0}.pz-onb li span{font-size:12px}}@media (max-height:500px){.pz-onb{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;top:4px;font-size:12px;width:min(520px,calc(100% - 16px))}.pz-onb ol{display:none}.pz-onb-t{order:2}.pz-onb-t b{display:none}.pz-onb.fin .pz-onb-t b{display:inline}.pz-onb.fin .pz-onb-tx{display:none}.pz-onb-tx{flex:1;flex-wrap:nowrap}.pz-onb-tx span{min-width:0}.pz-onb .btn{min-height:36px;padding:4px 10px}.pz-onb-x{min-height:36px}}</style>
@@ -4149,14 +4160,16 @@ function datosSemana(m){const club=S.club||{},dias=planMicro(m);
     dias:dias.map(o=>{const pp=SP().find(p=>p.fecha===o.f),g=guiaMD(o.md);return {f:o.f,md:o.md,g:g?g.n:'',c:g?g.c:'',partido:pp?{rival:pp.rival,hora:pp.hora||'',cond:pp.condicion||''}:null,
       ses:o.ses.map(s=>({titulo:sinMD(s.titulo)||'Sesión',hora:s.hora||'',min:durSesion(s),tareas:(s.tareas||[]).map(x=>{const t=tarea(x.tareaId);if(!t)return null;const pz=S.pizarras.find(p=>p.id===t.diagrama);let z=pzPublica(pz);return {titulo:t.titulo,min:x.min,tipo:t.tipo||'',esp:t.espacio||'',desc:String(t.descripcion||'').slice(0,900),pz:z}}).filter(Boolean)}))}}).filter(d=>d.ses.length||d.partido)}}
 function textoSemana(m,url){const d=datosSemana(m);return `📋 *${G(m.nombre)}${m.foco?' · '+G(m.foco):''}*\n${fFecha(m.inicio)} al ${fFecha(m.fin)}\n`+d.dias.map(x=>x.partido?`\n⚽ ${fFecha(x.f)} · vs ${G(x.partido.rival)}${x.partido.hora?' · '+x.partido.hora+' h':''}`:x.ses.map(s=>`\n*${x.md?x.md+' · ':''}${fFecha(x.f)}${s.hora?' · '+s.hora:''}* · ${G(s.titulo)}\n`+s.tareas.map((t,k)=>`  ${k+1}. ${G(t.titulo)} (${t.min}′)`).join('\n')).join('')).join('')+(url?'\n\nVer la semana con los gráficos: '+url:'')}
-async function compartirSemana(m,btn){
-  if(typeof MODO==='undefined'||MODO!=='nube'){window.open('https://wa.me/?text='+encodeURIComponent(textoSemana(m)),'_blank');aviso('En el club de ejemplo se comparte solo el texto. Con tu club en la nube va con un link a los gráficos.');return}
-  const t0=btn.textContent;btn.disabled=true;btn.textContent='Preparando…';
-  try{const d={...datosSemana(m),clubId:CLUB,cat:catDeItem('microciclos',m),vence:venceEn(m.fin,7,91)};if(!m.compartido){m.compartido=Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');guardar()}
-    await db.collection('partidos-compartidos').doc(m.compartido).set(d);const url=location.origin+location.pathname+'?'+mtkQS()+'semana='+m.compartido;
-    window.open('https://wa.me/?text='+encodeURIComponent(textoSemana(m,url)),'_blank');try{await navigator.clipboard.writeText(url)}catch(e){}aviso('Link listo (también quedó copiado). Si cambiás la semana, volvé a compartir y el link se actualiza.')}
-  catch(e){console.warn(e);aviso('No se pudo crear el link. Revisá que esté publicada la regla de “partidos-compartidos” en Firebase.')}
-  btn.disabled=false;btn.textContent=t0}
+function compartirSemana(m,btn){
+  const demo=typeof MODO==='undefined'||MODO!=='nube',url=t=>location.origin+location.pathname+'?'+mtkQS()+'semana='+t;
+  const subir=async()=>{if(!m.compartido){m.compartido=Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');guardar()}await db.collection('partidos-compartidos').doc(m.compartido).set({...datosSemana(m),clubId:CLUB,cat:catDeItem('microciclos',m),vence:venceEn(m.fin,7,91)});return url(m.compartido)};
+  t59Compartir({titulo:'📤 Compartir la semana',
+    explica:demo?'En el club de ejemplo se manda solo el texto. Con tu club en la nube va con un link a los gráficos, que se abre <b>sin cuenta</b>.':'Cualquiera con el link ve la semana <b>sin cuenta</b>, con las sesiones y sus gráficos. Si cambiás la semana, al compartir de nuevo el link se actualiza.',
+    url:!demo&&m.compartido?url(m.compartido):'',crear:demo?null:subir,refrescar:demo?null:subir,
+    texto:u=>textoSemana(m,u),pdf:()=>hojaSemana(m),pdfTxt:'📄 Descargar la hoja de la semana',
+    revocar:demo?null:async()=>{await db.collection('partidos-compartidos').doc(m.compartido).delete();delete m.compartido;guardar()},
+    revTxt:'Quien tenga el link ya no va a poder abrir la semana. Si después hace falta, compartís de nuevo.',
+    error:'No se pudo crear el link. Revisá la conexión y probá de nuevo.',reabrir:()=>compartirSemana(m,btn)})}
 
 /* ===== Link para ver la sesión sin cuenta (requisito antes de vender, aprobado por Majo el 04/12) =====
    Seguro: token aleatorio de 15 caracteres, solo lectura, vence solo y se revoca con un toque.
@@ -4172,23 +4185,18 @@ function datosSesionPublica(s,dias){const md=mdDe(s.fecha),g=guiaMD(md),esc0=S.c
 function urlSesionPublica(t){return location.origin+location.pathname+'?'+mtkQS()+'sesion='+t}
 function textoSesionPublica(s,url){return `🏃 *${G(tituloSes(s))}*\n${fFecha(s.fecha)}${s.hora?' · '+s.hora:''}\n`+(s.tareas||[]).map((x,k)=>{const t=tarea(x.tareaId);return t?`  ${k+1}. ${G(t.titulo)} (${x.min}′)`:''}).filter(Boolean).join('\n')+(url?'\n\nVer la sesión con los gráficos: '+url:'')}
 function compartirSesion(s){
-  if(typeof MODO==='undefined'||MODO!=='nube'){modal('🔗 Link para ver la sesión',`<p style="margin:0 0 10px">Con tu club en la nube, este botón crea un link que se abre sin cuenta: muestra las tareas con sus gráficos, minutos y consignas.</p><p class="sub" style="margin:0 0 12px;font-size:13px">En el club de ejemplo solo se puede mandar el texto.</p><div class="modal-pie"><button class="btn" data-cerrar>Cerrar</button><button class="btn pri" id="lsTxt">Mandar el texto por WhatsApp</button></div>`,{alMontar:m=>{$('#lsTxt',m).onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(textoSesionPublica(s)),'_blank')}}});return}
-  const activo=!!s.compartido;
-  modal('🔗 Link para ver la sesión',`<p style="margin:0 0 10px">Se abre <b>sin cuenta</b>, solo para mirar: las tareas con sus gráficos, minutos, objetivos y consignas.</p>
-    <div class="ls-priv"><b>No se comparte:</b> nombres ni fotos de ${J('pl')}, pecheras, asistencia, RPE ni notas.</div>
-    ${activo?`<div class="ls-act"><span class="chip ok">Link activo</span><input type="text" readonly id="lsUrl" value="${esc(urlSesionPublica(s.compartido))}" aria-label="Link de la sesión"></div>`:`<p style="margin:12px 0 6px">¿Hasta cuándo?</p><div class="seg ls-v" role="group" aria-label="Vencimiento">${[[2,'2 días después de la sesión'],[7,'Una semana'],[30,'Un mes']].map(([d,t],i)=>`<button type="button" data-lv="${d}" class="${i?'':'activo'}" aria-pressed="${!i}">${t}</button>`).join('')}</div>`}
-    <div class="modal-pie" style="flex-wrap:wrap">${activo?`<button class="btn pj-del" id="lsRev">Revocar link</button><button class="btn" id="lsCop">Copiar</button><button class="btn pri" id="lsWa">WhatsApp</button>`:`<button class="btn" data-cerrar>Cancelar</button><button class="btn pri" id="lsOk">Crear link</button>`}</div>`,{alMontar:m=>{
-    let dias=2;$$('[data-lv]',m).forEach(b=>b.onclick=()=>{dias=+b.dataset.lv;$$('[data-lv]',m).forEach(o=>{o.classList.toggle('activo',o===b);o.setAttribute('aria-pressed',o===b)})});
-    const ok=$('#lsOk',m);if(ok)ok.onclick=async()=>{ok.disabled=true;ok.textContent='Preparando…';
-      try{const tok=Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
-        await db.collection('partidos-compartidos').doc(tok).set(datosSesionPublica(s,dias));s.compartido=tok;s.compartidoDias=dias;guardar();
-        const url=urlSesionPublica(tok);try{await navigator.clipboard.writeText(url)}catch(e){}window.open('https://wa.me/?text='+encodeURIComponent(textoSesionPublica(s,url)),'_blank');
-        aviso('Link listo (también quedó copiado)');compartirSesion(s)}
-      catch(e){console.warn(e);ok.disabled=false;ok.textContent='Crear link';aviso('No se pudo crear el link. Revisá la conexión.')}};
-    const cop=$('#lsCop',m);if(cop)cop.onclick=async()=>{try{await navigator.clipboard.writeText(urlSesionPublica(s.compartido));aviso('Link copiado')}catch(e){$('#lsUrl',m).select()}};
-    const wa=$('#lsWa',m);if(wa)wa.onclick=async()=>{try{await db.collection('partidos-compartidos').doc(s.compartido).set(datosSesionPublica(s,s.compartidoDias||2))}catch(e){}window.open('https://wa.me/?text='+encodeURIComponent(textoSesionPublica(s,urlSesionPublica(s.compartido))),'_blank')};
-    const rv=$('#lsRev',m);if(rv)rv.onclick=()=>confirmar('¿Revocar el link?','Quien lo tenga ya no va a poder abrir la sesión. Si después hace falta, creás uno nuevo.','Revocar',async()=>{
-      try{await db.collection('partidos-compartidos').doc(s.compartido).delete();delete s.compartido;delete s.compartidoDias;guardar();aviso('Link revocado: ya no se abre')}catch(e){console.warn(e);aviso('No se pudo revocar. Revisá la conexión y probá de nuevo.')}})}})}
+  const demo=typeof MODO==='undefined'||MODO!=='nube';
+  t59Compartir({titulo:'📤 Compartir la sesión',
+    explica:demo?'En el club de ejemplo se manda solo el texto. Con tu club en la nube va con un link a los gráficos, que se abre <b>sin cuenta</b>.':'Cualquiera con el link la ve <b>sin cuenta</b>, solo para mirar: tareas con sus gráficos, minutos, objetivos y consignas.',
+    priv:demo?'':`<b>No se comparte:</b> nombres ni fotos de ${J('pl')}, pecheras, asistencia, RPE ni notas.`,
+    url:!demo&&s.compartido?urlSesionPublica(s.compartido):'',
+    vence:[[2,'2 días después de la sesión'],[7,'Una semana'],[30,'Un mes']],
+    crear:demo?null:async dias=>{const tok=Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');await db.collection('partidos-compartidos').doc(tok).set(datosSesionPublica(s,dias));s.compartido=tok;s.compartidoDias=dias;guardar();return urlSesionPublica(tok)},
+    refrescar:demo?null:async()=>{await db.collection('partidos-compartidos').doc(s.compartido).set(datosSesionPublica(s,s.compartidoDias||2))},
+    texto:u=>textoSesionPublica(s,u),pdf:()=>opcionesPDFSesion(s),
+    revocar:demo?null:async()=>{await db.collection('partidos-compartidos').doc(s.compartido).delete();delete s.compartido;delete s.compartidoDias;guardar()},
+    revTxt:'Quien tenga el link ya no va a poder abrir la sesión. Si después hace falta, compartís de nuevo y se crea uno nuevo.',
+    reabrir:()=>compartirSesion(s)})}
 async function paginaSesion(t){document.body.classList.add('sin-menu');pantallaCompleta(`${marcaGrande()}<p class="sub">Cargando…</p>`);
   let d;try{const x=await db.collection('partidos-compartidos').doc(t).get();if(!x.exists||x.data().tipo!=='sesion'||linkVencido(x.data()))throw 0;d=x.data()}catch(e){pantallaCompleta(`${marcaGrande()}<div class="acc-caja"><h1>Link no válido</h1><p class="sub">Puede que haya vencido o que el cuerpo técnico lo haya revocado. Pedí que te lo manden de nuevo.</p></div>`);return}
   S.club={...S.club,nombre:d.club,escudo:d.escudo,pizarraEstilo:d.estilo,rama:d.rama};const s=d.ses||{};
@@ -4523,7 +4531,7 @@ function verSesion(id){
   ${s.obs?`<p style="margin-top:14px"><b>Observaciones:</b> ${esc(s.obs)}</p>`:''}
   ${bloqueRPE(s)}
   ${s.fecha<=iso(HOY)?bloqueRealizado(s):''}
-  <div class="modal-pie" style="flex-wrap:wrap"><button class="btn" id="mvS">↔ Mover</button><button class="btn" id="dpS">⧉ Duplicar</button><button class="btn" id="pdfS">📄 PDF</button>${puedeEditar()?'<button class="btn" id="lnkS">🔗 Link</button>':''}<button class="btn" id="asS">Asistencia</button><button class="btn" id="pcS">Pecheras</button>${puedeEditar()&&(s.tareas||[]).length?'<button class="btn" id="gmS">⭐ <span>Guardar como modelo</span></button>':''}<button class="btn" id="edS">Editar</button><button class="btn pri" id="mcS">▶ Modo cancha</button></div>`,{ancho:true,alMontar:x=>{
+  <div class="modal-pie t59-pie"><details class="mp-mas t59-mas"><summary class="btn">⋯ Más</summary><div class="mp-menu"><button class="btn" id="mvS">↔ Mover</button><button class="btn" id="dpS">⧉ Duplicar</button><button class="btn" id="asS">✓ Asistencia</button><button class="btn" id="pcS">🎽 Pecheras</button>${puedeEditar()&&(s.tareas||[]).length?'<button class="btn" id="gmS">⭐ <span>Guardar como modelo</span></button>':''}</div></details><button class="btn" id="pdfS">📄 Descargar PDF</button>${puedeEditar()?'<button class="btn t59-comp" id="lnkS">📤 Compartir</button>':''}<button class="btn" id="edS">Editar</button><button class="btn pri" id="mcS">▶ Modo cancha</button></div>`,{ancho:true,alMontar:x=>{
     conectarRPE(s,x);if(s.fecha<=iso(HOY))conectarRealizado(s,x);
     $('#mcS',x).onclick=()=>modoCancha(s.id);$('#mvS',x).onclick=()=>{cerrarModal();moverSesionModal(s)};$('#dpS',x).onclick=()=>{cerrarModal();duplicarSesion(s)};
     $('#pdfS',x).onclick=()=>opcionesPDFSesion(s);{const l=$('#lnkS',x);if(l)l.onclick=()=>compartirSesion(s)}$('#pcS',x).onclick=()=>pecherasSesion(s,0);
@@ -4846,7 +4854,7 @@ function verTarea(id){
   ${t.material?`<h3 style="margin:18px 0 6px">Material</h3><p style="margin:0">${esc(t.material)}</p>`:''}
   ${t.abp?abpInfoHtml(t):''}
   ${t.video?`<h3 style="margin:18px 0 6px">Video</h3>${ytIdLink(t.video)?`<div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin-bottom:8px"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(ytIdLink(t.video))}?rel=0" title="Video de la tarea" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:''}<a class="btn chico" href="${esc(t.video)}" target="_blank" rel="noopener">▶ Abrir el video</a>`:''}
-  <div class="modal-pie"><button class="btn peligro" id="bT" style="margin-right:auto">Eliminar</button><button class="btn" id="sesT">＋ A una sesión</button><button class="btn" id="pdfT">Ficha PDF</button><button class="btn" id="favT">${t.fav?'★ Favorita':'☆ Favorita'}</button><button class="btn" id="dupT">Hacer una copia</button><button class="btn pri" id="eT">Editar</button></div>`,{ancho:true,alMontar:m=>{
+  <div class="modal-pie"><button class="btn peligro" id="bT" style="margin-right:auto">Eliminar</button><button class="btn" id="sesT">＋ A una sesión</button>${puedeEditar()?`<button class="btn t59-comp" data-cmpt="${esc(t.id)}">📤 Compartir</button>`:''}<button class="btn" id="pdfT">Ficha PDF</button><button class="btn" id="favT">${t.fav?'★ Favorita':'☆ Favorita'}</button><button class="btn" id="dupT">Hacer una copia</button><button class="btn pri" id="eT">Editar</button></div>`,{ancho:true,alMontar:m=>{
     {const bp=$('#vtPlay',m),box=$('#vtCancha',m);if(bp&&box&&pz){let an=null;const fin=()=>{an=null;bp.textContent='▶ Ver animación';box.innerHTML=svgPizarra(pz,{mini:true})};
       bp.onclick=()=>{if(an){cancelAnimationFrame(an);fin();return}bp.textContent='■ Detener';box.innerHTML=svgPizarra(pz,{frame:0});const t0=performance.now()+400;
         const loop=now=>{if(!document.body.contains(box))return;const st=estadoAnim(pz,Math.max(0,now-t0));if(st.fin){box.innerHTML=svgPizarra(pz,{frame:pz.pasos.length});an=null;bp.textContent='↻ Repetir';return}box.innerHTML=svgPizarra(pz,{frame:st.seg,over:st.over});an=requestAnimationFrame(loop)};an=requestAnimationFrame(loop)}}}
@@ -5275,7 +5283,7 @@ function svgPizarra(pz,{nombres=false,mini=false,frame=0,over=null,previa=null,s
     return s};
   const numOn=pz.numerar??!!pz.auto;let ordenF=null;
   const numF=a=>{if(!numOn||a.k==='mov'||a.sp)return '';if(!ordenF)ordenF=flechasV.filter(x=>x.k!=='mov'&&!x.sp);const nro=pz.pasos&&pz.pasos.length?(a.fr||0)+1:ordenF.indexOf(a)+1;const [mx,my]=puntoCurva(a,.5),rr=r*.62;return `<circle cx="${mx*k}" cy="${my*k}" r="${rr}" fill="#FFFFFF" stroke="#141412" stroke-width="${r*.08}"/><text x="${mx*k}" y="${my*k+rr*.42}" text-anchor="middle" font-family="Barlow Condensed,Arial" font-weight="700" font-size="${rr*1.25}" fill="#141412">${nro}</text>`};
-  let estela='';if(pz.pasos&&pz.pasos.length&&!(mini&&!over)&&(frame>0||over)){const f0=over?frame:frame-1;pz.elementos.filter(e=>e.t==='J'||e.t==='P').forEach(e=>{const a=posEn(pz,e,f0),b=pos(e);if(Math.hypot(a[0]-b[0],a[1]-b[1])<.3)return;const esP=e.t==='P',esR=(pz.rivIds||[]).includes(e.id),col=esP?'#FFFFFF':'#E23B2E',cc=e.color==='club'?camisetaClub().c1:(e.color||'#FFFFFF');if(esR){estela+=`<line x1="${a[0]*k}" y1="${a[1]*k}" x2="${b[0]*k}" y2="${b[1]*k}" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="${r*.08}" stroke-dasharray="${r*.2} ${r*.25}"/>`;return}
+  let estela='';if(pz.pasos&&pz.pasos.length&&!(mini&&!over)&&(frame>0||over)&&(over||!pz.sinRecorrido)){const f0=over?frame:frame-1;pz.elementos.filter(e=>e.t==='J'||e.t==='P').forEach(e=>{const a=posEn(pz,e,f0),b=pos(e);if(Math.hypot(a[0]-b[0],a[1]-b[1])<.3)return;const esP=e.t==='P',esR=(pz.rivIds||[]).includes(e.id),col=esP?'#FFFFFF':'#E23B2E',cc=e.color==='club'?camisetaClub().c1:(e.color||'#FFFFFF');if(esR){estela+=`<line x1="${a[0]*k}" y1="${a[1]*k}" x2="${b[0]*k}" y2="${b[1]*k}" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="${r*.08}" stroke-dasharray="${r*.2} ${r*.25}"/>`;return}
     {const pf=pz.pasos[f0]||{};let cc0=(pf.cur||{})[e.id];if(!cc0&&esP&&pf.pega&&pf.pega[e.id]){const jj=pz.elementos.find(x=>x.id===pf.pega[e.id]),cj=jj&&(pf.cur||{})[jj.id];if(cj){const ja=posEn(pz,jj,f0),jb=posEn(pz,jj,f0+1);cc0=[cj[0]+((a[0]-ja[0])+(b[0]-jb[0]))/2,cj[1]+((a[1]-ja[1])+(b[1]-jb[1]))/2]}}const dP=cc0?`M${a[0]*k} ${a[1]*k} Q${cc0[0]*k} ${cc0[1]*k} ${b[0]*k} ${b[1]*k}`:`M${a[0]*k} ${a[1]*k} L${b[0]*k} ${b[1]*k}`;estela+=`<path d="${dP}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="${r*(esP?.2:.3)}" stroke-dasharray="${r*.3} ${r*.28}" stroke-linecap="round"/><path d="${dP}" fill="none" stroke="${col}" stroke-opacity="${esP?.8:.95}" stroke-width="${r*(esP?.1:.16)}" stroke-dasharray="${r*.3} ${r*.28}" stroke-linecap="round"/>`;
        if(!mini&&!over&&sel&&sel.tipo==='el'&&sel.id===e.id){const m=cc0?bez(a,cc0,b,.5):[(a[0]+b[0])/2,(a[1]+b[1])/2];estela+=`<circle cx="${m[0]*k}" cy="${m[1]*k}" r="${r*.55}" fill="#FFD400" stroke="#141412" stroke-width="${r*.1}"><title>Arrastrá para curvar el recorrido</title></circle>`};if(!esP)estela+=`<circle cx="${a[0]*k}" cy="${a[1]*k}" r="${r}" fill="${cc}" fill-opacity=".42" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="${r*.1}" stroke-dasharray="${r*.28} ${r*.2}"/>`}})}
   const fleEsp=a=>{const x1=a.x1*k,y1=a.y1*k,x2=a.x2*k,y2=a.y2*k,c=a.c||'#FFD400',L=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/L,uy=(y2-y1)/L;
@@ -5428,7 +5436,7 @@ function guiaAnim(){
   const nJ=PZ.elementos.filter(e=>e.t==='J'||e.t==='P').length,n=PZ.pasos.length,fl=PZ.flechas.filter(a=>a.k==='mov'||a.k==='pase'||a.k==='cond').length;let t;
   if(!nJ)t=(typeof t1Full==='function'&&t1Full())?`<b>1.</b> Volvé a <b>Dibujar</b> y poné ${J('pl')==='jugadores'?'los':'las'} ${J('pl')} y la pelota con el botón <b>Fichas</b> (${innerHeight<=500?'a la izquierda':'abajo'}) o con <b>Agregar rápido</b>. Después vas a poder animar la jugada.`:`<b>1.</b> Poné ${J('pl')==='jugadores'?'los':'las'} ${J('pl')} y la pelota en la cancha (botón <b>${J('Pl')}</b> a la izquierda). Después vas a poder animar la jugada.`;
   else if(!n)t=`<b>Para que se muevan:</b> tocá <b>＋ Paso 2</b> (abajo) y <b>arrastrá</b> a cada ${J('sg')} y la pelota adonde van.${fl?' O, como ya dibujaste flechas, tocá <b>✨ Mover según flechas</b> y se arma sola.':''}`;
-  else if(FR>0)t=`<b>Estás en el paso ${FR+1}:</b> arrastrá a cada ${J('sg')} y la pelota a su nuevo lugar. La línea punteada muestra de dónde vienen. ¿Listo? Tocá <b>▶</b> para verla. Para seguir, <b>＋ Paso ${n+2}</b>.`;
+  else if(FR>0)t=`<b>Estás en el paso ${FR+1}:</b> arrastrá a cada ${J('sg')} y la pelota a su nuevo lugar. ${PZ.sinRecorrido?'El recorrido está apagado: tocá <b>Recorrido</b> para verlo.':'La línea punteada muestra de dónde vienen.'} ¿Listo? Tocá <b>▶</b> para verla. Para seguir, <b>＋ Paso ${n+2}</b>.`;
   else t=`La jugada tiene <b>${plu(n+1,'paso','pasos')}</b>. Tocá <b>▶</b> para verla moverse, o tocá un paso (abajo) para cambiarlo.`;
   let oc=false;try{oc=localStorage.getItem('mtk_pz_guia')==='1'}catch(e){}
   if(oc)return `<button class="pz-guia-mini" id="pzGuiaVer" title="Mostrar la ayuda">🎬 ¿Cómo animar?</button>`;
@@ -5479,7 +5487,7 @@ VISTAS.pizarra=el=>{
   const [Wc,Hc]=FORMATOS[PZ.formato]||[40,30],nJ=PZ.elementos.filter(e=>e.t==='J').length,zMay=[...PZ.zonas].sort((x,y)=>areaZona(y)-areaZona(x))[0];
   const espTxt=zMay?`${+zMay.w.toFixed(1)} × ${+zMay.h.toFixed(1)} m`:`${Wc} × ${Hc} m`,area=zMay?areaZona(zMay):Wc*Hc,jEn=zMay?PZ.elementos.filter(e=>e.t==='J'&&dentroZona(zMay,...posEn(PZ,e,FR))).length:nJ;
   el.innerHTML=`<div class="pzA ${PZ_FULL?'piz-full':pzEmb()?'pz-emb':''} ${(PZ_FULL||pzEmb()||t1Full())&&PZ_PANEL?'panel-on':''}" id="pizWrap">
-  <div class="pzA-top"><div class="pzA-logo">M</div><div class="pzA-tit"><input type="text" id="pzNombre" value="${esc(PZ.nombre)}" aria-label="Nombre del ejercicio"><div class="pzA-sub">${esc([S.club&&S.club.nombre,(()=>{try{return CATN()}catch(e){return ''}})()].filter(Boolean).join(' · ')||'Pizarra táctica')}</div></div>
+  <div class="pzA-top"><div class="pzA-logo">M</div><div class="pzA-tit"><span class="t55-nom"><input type="text" id="pzNombre" value="${esc(PZ.nombre)}" aria-label="Nombre del ejercicio" title="Tocá para cambiar el nombre"><button type="button" class="t55-lapiz" aria-label="Cambiar el nombre" title="Cambiar el nombre">✎</button></span><div class="pzA-sub">${esc([S.club&&S.club.nombre,(()=>{try{return CATN()}catch(e){return ''}})()].filter(Boolean).join(' · ')||'Pizarra táctica')}</div></div>
     <div class="pzA-acc">${PZ_SESION?'<button class="pa y" id="pzVolverS">✓ Guardar tarea y volver a la sesión</button>':''}${PZ_PARTIDO?'<button class="pa y" id="pzVolverP">← Guardar y volver al partido</button>':''}${PZ_FULL?`<button class="pa" id="pzSalirFull" title="Salir de la pizarra amplia (Esc)">${ic('x')} Salir</button>`:''}${PZ_FULL||pzEmb()||t1Full()?`<button class="pa ${PZ_PANEL?'y':''}" id="pzPanel" title="Mostrar u ocultar la consigna, las medidas y la ficha">${ic('panel')} Panel</button>`:''}<button class="pa" id="pzPres">${ic('play')} Presentar</button><button class="pa" id="pzVid">${ic('video')} Video</button><button class="pa" id="pzPng">${ic('bajar')} Exportar</button>${PZ_FULL||pzEmb()||t1Full()?'<button class="pa" id="pzMasB" title="Más opciones de la pizarra">⋯ Opciones</button>':''}<span class="pzA-sec" id="pzSec"><button class="pa" id="pzNueva">Nueva</button><button class="pa" id="pzPlant">Plantillas</button><button class="pa" id="pzShare">${ic('compartir')} Compartir</button><button class="pa" id="pzTarea" ${puedeEditar()?'':'hidden'}>${ic('tarea')} Guardar como tarea</button><button class="pa" id="pzFotos" title="Mostrar u ocultar las fotos del plantel">${ic('foto')} ${PZ.sinFotos?'Sin fotos':'Fotos'}</button><button class="pa" id="pzVers" title="Volver a una versión guardada antes">${ic('reloj')} Versiones</button><button class="pa" id="pzAtajos" title="Atajos del teclado">⌨️ Atajos</button></span><button class="pa pz-mis-b" id="pzMisB" title="Mis pizarras" aria-label="Mis pizarras: ${S.pizarras.length} guardadas">📁<span class="pz-mis-t"> Mis pizarras</span></button>${PZ_SESION||!puedeEditar()?'':'<button class="pa" id="pzTarea2" title="Guardar como tarea en la Biblioteca">'+ic('tarea')+'<span class="pz-tar-t"> Guardar como tarea</span></button>'}${puedeEditar()?`<button class="pa y" id="pzGuardar" title="Guardar (Ctrl+S)">${ic('check')} Guardar</button>`:`<button class="pa" id="pzGuardar" disabled title="Tenés acceso de solo lectura: podés mirar y presentar, los cambios no se guardan">🔒 Solo lectura</button>`}</div></div>
   <div class="pzA-body">
     <div class="pzA-dock">${barraPizarra()}</div>
@@ -5489,7 +5497,7 @@ VISTAS.pizarra=el=>{
       ${guiaAnim()}
       <div class="pzA-tl">${scrubHtml()}
         <button class="pzA-play ${PZ.pasos.length?'':'off'}" id="frPlay" ${PZ.pasos.length?'':'disabled'} title="Reproducir jugada">${animando?'■':'▶'}</button>
-        <div class="pzA-frames">${Array.from({length:PZ.pasos.length+1},(_,i)=>`<button class="pzA-fr ${i===FR?'on':''}" data-fr="${i}" title="Paso ${i+1}${(PZ.notas||[])[i]?': '+esc(PZ.notas[i]):''}"><span>${i+1}</span>${svgPizarra(JSON.parse(JSON.stringify(PZ)),{mini:true,frame:i})}</button>`).join('')}<button class="pzA-add" id="frNuevo" title="Agrega un paso nuevo: después arrastrá a cada figura y la pelota adonde van">＋<small>Paso ${PZ.pasos.length+2}</small></button><button class="pzA-add auto" id="frAuto" title="Si dibujaste flechas, Metodika arma los pasos sola siguiendo las flechas">✨<small>Mover según flechas</small></button><button class="pzA-add ayuda" id="frAyuda" title="¿Cómo animar?">?<small>Cómo animar</small></button></div>
+        <div class="pzA-frames">${Array.from({length:PZ.pasos.length+1},(_,i)=>`<button class="pzA-fr ${i===FR?'on':''}" data-fr="${i}" title="Paso ${i+1}${(PZ.notas||[])[i]?': '+esc(PZ.notas[i]):''}"><span>${i+1}</span>${svgPizarra(JSON.parse(JSON.stringify(PZ)),{mini:true,frame:i})}</button>`).join('')}<button class="pzA-add" id="frNuevo" title="Agrega un paso nuevo: después arrastrá a cada figura y la pelota adonde van">＋<small>Paso ${PZ.pasos.length+2}</small></button><button class="pzA-add t56-rec ${PZ.sinRecorrido?'':'on'}" id="t56Rec" aria-pressed="${PZ.sinRecorrido?'false':'true'}" title="Mostrar u ocultar la línea del recorrido de cada ficha (en pantalla, imagen, video, PDF y link)">${PZ.sinRecorrido?'⤳':'⤳'}<small>Recorrido: ${PZ.sinRecorrido?'no':'sí'}</small></button><button class="pzA-add auto" id="frAuto" title="Si dibujaste flechas, Metodika arma los pasos sola siguiendo las flechas">✨<small>Mover según flechas</small></button><button class="pzA-add ayuda" id="frAyuda" title="¿Cómo animar?">?<small>Cómo animar</small></button></div>
         <div class="pzA-tlc"><button class="pa chico" id="frAnt" ${FR?'':'disabled'} aria-label="Paso anterior">◀</button><b class="num">Paso ${FR+1} de ${PZ.pasos.length+1}</b><button class="pa chico" id="frSig" ${FR<PZ.pasos.length?'':'disabled'} aria-label="Paso siguiente">▶</button>
           <button class="pa chico" id="frQuitar" ${FR>0?'':'disabled title="El paso 1 es la posición inicial: no se quita"'}>Quitar paso</button><button class="pa chico" id="frDup" ${FR>0?'':'disabled'} title="Copia este paso a continuación: sirve para una pausa o para seguir desde acá" aria-label="Duplicar paso">⧉<span class="pa-tx"> Duplicar paso</span></button><button class="pa chico" id="frIzq" ${FR>1?'':'disabled'} aria-label="Mover este paso antes" title="Mover este paso antes">⇠</button><button class="pa chico" id="frDer" ${FR>0&&FR<PZ.pasos.length?'':'disabled'} aria-label="Mover este paso después" title="Mover este paso después">⇢</button><button class="pa chico" id="frCeb" aria-pressed="${PZ_CEB}" ${FR>0?'':'disabled'} title="Muestra en transparencia dónde estaba cada ficha en el paso anterior" aria-label="Ver paso anterior">◐<span class="pa-tx"> Ver paso anterior</span></button><button class="pa chico" id="frBucle" aria-pressed="${PZ_BUCLE}" ${PZ.pasos.length?'':'disabled'} title="Al reproducir, la jugada vuelve a empezar sola" aria-label="Repetir la jugada">🔁<span class="pa-tx"> Repetir</span></button><select id="frVel" aria-label="Velocidad de este paso" title="${FR>0?'Velocidad de este paso':'El paso 1 es la posición inicial'}" ${FR>0?'':'disabled'}>${opts([['1.6','🐢 Este paso lento'],['1','Este paso normal'],['0.6','⚡ Este paso rápido']],String((PZ.pasos[FR-1]||{}).vel||1))}</select><select id="pzVel" aria-label="Velocidad de la animación" ${PZ.pasos.length?'':'disabled'}>${opts([['1.7','🐢 Lenta'],['1','Normal'],['0.6','⚡ Rápida']],String(PZ.vel||1))}</select></div>
       </div>
@@ -5538,8 +5546,8 @@ VISTAS.pizarra=el=>{
   $('#pzCat').onchange=e=>PZ.categoria=e.target.value;
   $('#pzCarpeta').oninput=e=>PZ.carpeta=e.target.value.trim();
   $('#pzFormato').onchange=e=>{if(e.target.value==='__medida'){e.target.value=PZ.formato;canchaAMedida();return}snap();PZ.formato=e.target.value;delete PZ.medida;pintar()};
-  $('#pzLimpiar').onclick=()=>{snap();Object.assign(PZ,{elementos:[],flechas:[],zonas:[],textos:[],pasos:[],lineas:[],trazos:[]});FR=0;SEL=null;MULTI.clear();pintar()};
-  {const l2=$('#pzLimpiar2');if(l2)l2.onclick=()=>confirmar('¿Limpiar la cancha?','Se borra todo lo que hay en la cancha (jugadoras, flechas, zonas, textos y pasos). Si te arrepentís, tocá Deshacer.','Limpiar cancha',()=>{snap();Object.assign(PZ,{elementos:[],flechas:[],zonas:[],textos:[],pasos:[],lineas:[],trazos:[]});FR=0;SEL=null;MULTI.clear();pintar()})}
+  $('#pzLimpiar').onclick=()=>{snap();Object.assign(PZ,{elementos:[],flechas:[],zonas:[],textos:[],pasos:[],lineas:[],trazos:[],notas:[]});delete PZ.bloque;delete PZ.resp;FR=0;SEL=null;MULTI.clear();pintar()};
+  {const l2=$('#pzLimpiar2');if(l2)l2.onclick=()=>confirmar('¿Limpiar la cancha?','Se borra todo lo que hay en la cancha (jugadoras, flechas, zonas, textos y pasos). Si te arrepentís, tocá Deshacer.','Limpiar cancha',()=>{snap();Object.assign(PZ,{elementos:[],flechas:[],zonas:[],textos:[],pasos:[],lineas:[],trazos:[],notas:[]});delete PZ.bloque;delete PZ.resp;FR=0;SEL=null;MULTI.clear();pintar()})}
   {const vs=$('#pzVolverS');if(vs)vs.onclick=()=>{if(!PZ.elementos.length&&!PZ.zonas.length){aviso('Armá la tarea en la cancha antes de guardarla');return}const sid=PZ_SESION.id;pasarATarea(id=>{const ses=S.sesiones.find(x=>x.id===sid),t=tarea(id);PZ_SESION=null;if(ses&&t){ses.tareas=ses.tareas||[];ses.tareas.push({tareaId:id,min:t.duracion||10});guardar()}ir('planificacion');if(ses)setTimeout(()=>{editarSesion(ses);aviso('Tarea sumada a la sesión ✓')},120)})}}
   {const vb=$('#pzVolverP');if(vb)vb.onclick=()=>{const pp=PZ_PARTIDO;tabPartido=pp.tab||'piz';ir('partido',pp.id)}}
   $('#pzNueva').onclick=()=>{resguardarPz();PZ=pizarraNueva(PZ.formato);hist=[];FR=0;SEL=null;pintar()};
@@ -6686,9 +6694,9 @@ function exportarVideoPizarra(){
     <div class="grilla g2" style="gap:12px"><button class="ct" id="vSin" style="padding:16px;text-align:left;font:inherit;color:inherit"><b style="font-size:16px">🎬 Solo la jugada</b><span class="sub" style="display:block;margin-top:4px;font-size:13px">Video sin sonido.</span></button>
     <button class="ct" id="vVoz" style="padding:16px;text-align:left;font:inherit;color:inherit"><b style="font-size:16px">🎙 Con mi voz</b><span class="sub" style="display:block;margin-top:4px;font-size:13px">Hablás mientras ves la jugada y tu explicación queda grabada en el video. Te va a pedir permiso para el micrófono.</span></button></div>
     <div class="etq" style="margin-top:14px">Vista</div><div class="seg" style="margin-top:6px;flex-wrap:wrap">${[['plana','Plana (desde arriba)'],['tv','📺 TV con discos 3D']].map(([k2,t])=>`<button data-vv="${k2}" class="${VVISTA===k2?'activo':''}">${t}</button>`).join('')}</div>
-    <div class="etq" style="margin-top:14px">Formato</div><div class="seg" style="margin-top:6px;flex-wrap:wrap">${[['h','Horizontal 16:9 · presentaciones y cursos'],['cuad','Cuadrado 1:1 · feed'],['vert','Vertical 9:16 · reels e historias'],['cancha','Solo la cancha']].map(([k2,t])=>`<button data-vf="${k2}" class="${VFMT===k2?'activo':''}">${t}</button>`).join('')}</div>
+    <div class="etq" style="margin-top:14px">Formato</div><div class="seg" style="margin-top:6px;flex-wrap:wrap">${[['cancha','Solo la cancha'],['h','Horizontal 16:9 · presentaciones y cursos'],['cuad','Cuadrado 1:1 · feed'],['vert','Vertical 9:16 · reels e historias']].map(([k2,t])=>`<button data-vf="${k2}" class="${VFMT===k2?'activo':''}">${t}</button>`).join('')}</div>
     <div class="t34-exp" style="margin-top:12px"><div class="seg">${[['oscuro','Oscuro · redes'],['claro','Claro · cursos e impresión']].map(([k,t])=>`<button data-vt="${k}" class="${EXP_TEMA===k?'activo':''}">${t}</button>`).join('')}</div><label class="pzA-chk" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="vDatos" ${EXP_DATOS?'checked':''}> <span>Con los datos de la tarea</span></label></div>${calHtml('vid')}
-     <div class="etq" style="margin-top:14px">Efectos</div><div class="t34-exp"><label class="pzA-chk" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="vEst" ${(PZ.fx||{}).estela?'checked':''}> <span>✨ Estelas</span></label><label class="pzA-chk" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="vTray" ${(PZ.fx||{}).tray?'checked':''}> <span>〰 Trayectorias</span></label></div>
+     <div class="etq" style="margin-top:14px">Efectos</div><div class="t34-exp"><label class="pzA-chk" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="vRec" ${PZ.sinRecorrido?'':'checked'}> <span>Mostrar el recorrido</span></label><label class="pzA-chk" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="vEst" ${(PZ.fx||{}).estela?'checked':''}> <span>✨ Estelas</span></label><label class="pzA-chk" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="vTray" ${(PZ.fx||{}).tray?'checked':''}> <span>〰 Trayectorias</span></label></div>
      <p class="sub" style="margin:12px 0 0;font-size:12.5px">Consejo: para explicar con calma, elegí la velocidad 🐢 Lenta antes de grabar.</p>`,{ancho:true,alMontar:m=>{
       $$('[data-vt]',m).forEach(b=>b.onclick=()=>{EXP_TEMA=b.dataset.vt;try{localStorage.setItem('mtk_exp_tema',EXP_TEMA)}catch(e){}$$('[data-vt]',m).forEach(x=>x.classList.toggle('activo',x===b))});
       {const d=$('#vDatos',m);if(d)d.onchange=()=>{EXP_DATOS=d.checked;try{localStorage.setItem('mtk_exp_datos',EXP_DATOS?'1':'0')}catch(e){}}}calBind(m);
@@ -6799,7 +6807,7 @@ async function exportarPng(){
   const sufijo=f=>f==='orig'?'':'-'+({h:'horizontal',c:'cuadrado',v:'vertical'}[f]||f);
   let url=render(fmtImg);
   modal('Imagen del ejercicio',`<div class="seg" style="margin-bottom:12px;flex-wrap:wrap">${FORMATOS_IMG.map(([k,t])=>`<button data-fi="${k}" class="${fmtImg===k?'activo':''}">${t}</button>`).join('')}</div>
-    <div style="background:var(--carta2);border-radius:8px;padding:8px;text-align:center"><img id="fiImg" src="${url}" alt="${esc(pz.nombre)}" style="max-width:100%;max-height:60vh;border-radius:6px"></div>
+    <label class="pzA-chk t56-chk" style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input type="checkbox" id="fiRec" ${pz.sinRecorrido?'':'checked'}> <span>Mostrar el recorrido</span></label><div style="background:var(--carta2);border-radius:8px;padding:8px;text-align:center"><img id="fiImg" src="${url}" alt="${esc(pz.nombre)}" style="max-width:100%;max-height:60vh;border-radius:6px"></div>
     <div class="t34-exp"><div class="seg">${[['oscuro','Oscuro · redes'],['claro','Claro · cursos e impresión']].map(([k,t])=>`<button data-ft="${k}" class="${EXP_TEMA===k?'activo':''}">${t}</button>`).join('')}</div><label class="pzA-chk" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="fiDatos" ${EXP_DATOS?'checked':''}> <span>Con los datos de la tarea</span></label></div>${calHtml('img')}
     <p class="sub" style="margin:12px 0 0">Horizontal para presentaciones, cursos y charlas; cuadrado para el feed; vertical para historias y reels. Llevan el escudo y el nombre del club y la firma de METODIKA. ${pz.pasos.length?'Se exporta el paso que estás viendo. ':''}En el celular también podés mantener apretada la imagen para guardarla.</p>
     <div class="modal-pie" style="flex-wrap:wrap"><button class="btn" id="fiPdf">📄 PDF profesional</button>${pz.pasos.length?'<button class="btn" id="fiGif">🎞 GIF animado</button><button class="btn" id="fiVid">🎬 Video MP4</button>':''}<a class="btn pri" id="fiDesc" href="${url}" download="${nom}${sufijo(fmtImg)}.png">Descargar imagen</a></div>`,{ancho:true,alMontar:m=>{
@@ -7322,9 +7330,9 @@ function sumarASesion(tareaId,recien){
 /* ---------- 3. Compartir la jugada con el plantel (link sin cuenta) ---------- */
 function b64u(b){let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function desB64u(t){const s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}
-async function codificarJugada(pz){
+async function codificarJugada(pz,ta){
   const e0=S.club.pizarraEstilo||{};
-  const d={v:1,n:pz.nombre||'',f:pz.formato,fo:pz.fondo||'',vd:pz.verDist!==false,es:pz.escala||1,e:pz.elementos.filter(e=>e.t!=='IMG').map(({foto,img,...e})=>e),a:pz.flechas,z:pz.zonas,t:pz.textos,p:pz.pasos,l:pz.lineas||[],no:pz.notas||[],ve:pz.vel||1,bq:pz.bloque||null,cam:camisetaClub(),c:S.club.nombre||'',r:RAMA()||'',st:e0.tipo||'',lc:e0.lineas||'',ca:e0.a||'',cb:e0.b||''};
+  const d={v:1,n:pz.nombre||'',f:pz.formato,fo:pz.fondo||'',vd:pz.verDist!==false,es:pz.escala||1,e:pz.elementos.filter(e=>e.t!=='IMG').map(({foto,img,...e})=>e),a:pz.flechas,z:pz.zonas,t:pz.textos,p:pz.pasos,l:pz.lineas||[],no:pz.notas||[],ve:pz.vel||1,sr:pz.sinRecorrido?1:0,bq:pz.bloque||null,cam:camisetaClub(),c:S.club.nombre||'',r:RAMA()||'',st:e0.tipo||'',lc:e0.lineas||'',ca:e0.a||'',cb:e0.b||''};if(ta)d.ta=ta;
   const bytes=new TextEncoder().encode(JSON.stringify(d));
   if(window.CompressionStream){const st=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u(new Uint8Array(await new Response(st).arrayBuffer()))}
   return 'j'+b64u(bytes);
@@ -7341,7 +7349,7 @@ function limpiarJugada(d){
   const sid=v=>String(v==null?'':v).replace(/[^\w-]/g,'').slice(0,40)||'x';
   const str=(v,n)=>v==null?'':String(v).slice(0,n);
   const arr=v=>Array.isArray(v)?v.slice(0,400):[];
-  const pz={id:'compartida',_v:2,nombre:str(d.n,80)||'Jugada',formato:FORMATOS[d.f]?d.f:'11 vs 11',fondo:FONDOS.some(x=>x[0]===d.fo)?d.fo:'',verDist:d.vd!==false,escala:num(d.es,.3,3)||1,categoria:'',carpeta:''};
+  const pz={id:'compartida',_v:2,nombre:str(d.n,80)||'Jugada',formato:FORMATOS[d.f]?d.f:'11 vs 11',fondo:FONDOS.some(x=>x[0]===d.fo)?d.fo:'',verDist:d.vd!==false,escala:num(d.es,.3,3)||1,categoria:'',carpeta:''};if(d.sr===1)pz.sinRecorrido=true;
   pz.elementos=arr(d.e).filter(e=>e&&(e.t==='J'||MATERIALES[e.t])).map(e=>{const o={id:sid(e.id),t:e.t,x:num(e.x),y:num(e.y)};const c=col(e.color);if(c)o.color=c;if(e.n!=null&&e.n!=='')o.n=str(e.n,4);if(e.nombre)o.nombre=str(e.nombre,40);if(e.rot)o.rot=num(e.rot,-360,360);return o});
   pz.flechas=arr(d.a).filter(a=>a&&FLECHAS[a.k]).map(a=>{const o={id:sid(a.id),k:a.k,x1:num(a.x1),y1:num(a.y1),x2:num(a.x2),y2:num(a.y2),fr:Math.round(num(a.fr,0,99))};if(a.cx!=null)o.cx=num(a.cx);if(a.cy!=null)o.cy=num(a.cy);return o});
   pz.zonas=arr(d.z).filter(Boolean).map(z=>{const o={id:sid(z.id),forma:['circ','cuad','poli'].includes(z.forma)?z.forma:'rect',color:col(z.color)||'#FFD400',x:num(z.x),y:num(z.y),w:num(z.w,0,400),h:num(z.h,0,400)};if(o.forma==='poli'){const P=arr(z.pts).slice(0,60).filter(q=>Array.isArray(q)&&q.length===2).map(q=>[num(q[0],0,1),num(q[1],0,1)]);if(P.length>2)o.pts=P;else o.forma='rect'}if(['rayas','cuadros','sombra'].includes(z.rell))o.rell=z.rell;if(['cont','no'].includes(z.borde))o.borde=z.borde;if(z.rotulo)o.rotulo=str(z.rotulo,60);if(z.part!=null&&z.part!==''&&isFinite(+z.part))o.part=Math.round(num(z.part,1,99));if(z.arq===false)o.arq=false;if(z.op!=null&&isFinite(+z.op))o.op=num(z.op,0,1);return o});
@@ -7350,32 +7358,27 @@ function limpiarJugada(d){
   pz.lineas=arr(d.l).filter(Boolean).map(l=>{const o={id:sid(l.id),a:sid(l.a),b:sid(l.b)};const c=col(l.c);if(c)o.c=c;return o});
   pz.notas=arr(d.no).slice(0,61).map(t=>str(t,90));pz.vel=[.6,1,1.7].includes(+d.ve)?+d.ve:1;if(d.bq&&col(d.bq.color))pz.bloque={color:col(d.bq.color)};
   const hx=v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v)?v:undefined;const cam=d.cam&&typeof d.cam==='object'?{t:str(d.cam.t,12),c1:hx(d.cam.c1),c2:hx(d.cam.c2)}:null;
-  return {pz,cam,club:str(d.c,60),rama:['F','M','X'].includes(d.r)?d.r:'',estilo:ESTILOS_CANCHA[d.st]?d.st:'',lineas:col(d.lc)||'',ca:(v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v)?v.toUpperCase():'')(d.ca),cb:(v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v)?v.toUpperCase():'')(d.cb)};
+  return {ta:d.ta&&typeof d.ta==='object'?{ti:str(d.ta.ti,120),tp:str(d.ta.tp,40),es:str(d.ta.es,40),nj:str(d.ta.nj,20),mi:str(d.ta.mi,8),ob:str(d.ta.ob,500),de:str(d.ta.de,1500),co:str(d.ta.co,1000),ma:str(d.ta.ma,300)}:null,pz,cam,club:str(d.c,60),rama:['F','M','X'].includes(d.r)?d.r:'',estilo:ESTILOS_CANCHA[d.st]?d.st:'',lineas:col(d.lc)||'',ca:(v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v)?v.toUpperCase():'')(d.ca),cb:(v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v)?v.toUpperCase():'')(d.cb)};
 }
 async function compartirJugada(){
   const btn=$('#pzShare');if(btn)btn.disabled=true;
   let url;try{url=location.origin+location.pathname+'?'+mtkQS()+'jugada='+await codificarJugada(PZ)}catch(e){console.warn(e);aviso('No se pudo armar el link de la jugada.');if(btn)btn.disabled=false;return}
   if(btn)btn.disabled=false;
   const nombre=($('#pzNombre')&&$('#pzNombre').value.trim())||PZ.nombre||'Jugada';
-  const msj='⚽ '+nombre+(PZ.pasos.length?'\nAbrí el link y tocá “Ver jugada” para verla animada:':'\nMirala acá:')+'\n'+url;
-  modal('Compartir con el plantel',`<p style="margin:0 0 10px">Cualquiera con el link la ve en el celular, <b>sin crear cuenta</b>${PZ.pasos.length?', y puede reproducir la jugada animada':''}.</p>
-    <input type="text" id="cjUrl" value="${esc(url)}" readonly style="width:100%;font-size:13px" aria-label="Link de la jugada">
-    <p class="sub" style="font-size:12.5px;margin:8px 0 0">Se comparte cómo está ahora. Si después la cambiás, mandá un link nuevo. Las fotos de ${J('pl')} no se incluyen.</p>
-    <div class="modal-pie"><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Ver cómo se ve</a><button class="btn" id="cjCopiar">Copiar link</button><button class="btn pri" id="cjWa">📲 Enviar por WhatsApp</button></div>`,{alMontar:m=>{
-      $('#cjCopiar',m).onclick=async()=>{try{await navigator.clipboard.writeText(url);aviso('Link copiado')}catch(e){const i=$('#cjUrl',m);i.select();aviso('Seleccioné el link: copialo con Ctrl+C')}};
-      $('#cjWa',m).onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(msj),'_blank');
-    }});
-}
+  const msj=u=>'⚽ '+nombre+(PZ.pasos.length?'\nAbrí el link y tocá “Ver jugada” para verla animada:':'\nMirala acá:')+'\n'+u;
+  t59Compartir({titulo:'📤 Compartir la jugada',explica:`Cualquiera con el link la ve en el celular, <b>sin crear cuenta</b>${PZ.pasos.length?', y puede reproducir la jugada animada':''}.`,
+    url,texto:msj,pdf:()=>{cerrarModal();exportarPdfPizarra()},ver:true,
+    nota:`Se comparte cómo está ahora. Si después la cambiás, compartí de nuevo. Las fotos de ${J('pl')} no se incluyen.`})}
 /* Página pública de la jugada (sin cuenta) */
 async function paginaJugada(code){
   document.body.classList.add('sin-menu');
   let d;try{if(!/^[zj][A-Za-z0-9_-]{4,}$/.test(code))throw 0;d=await decodificarJugada(code)}catch(e){pantallaCompleta(`${marcaGrande()}<div class="acc-caja"><h1>Link no válido</h1><p class="sub">Pedile a tu cuerpo técnico que te mande el link de nuevo.</p></div>`);return}
   S.club={...S.club,nombre:d.club,escudo:'',rama:d.rama||RAMA(),camiseta:d.cam||S.club.camiseta,pizarraEstilo:{tipo:d.estilo||'cesped',lineas:d.lineas,logo:false,...(d.ca?{a:d.ca}:{}),...(d.cb?{b:d.cb}:{})}};
   const pz=d.pz,N=pz.pasos.length;let fr=0,anim=null;
-  pantallaCompleta(`${marcaGrande()}<div class="panel" style="width:100%;max-width:1100px;text-align:left">${d.club?`<div class="etq">${esc(d.club)}</div>`:''}<h1 style="margin:4px 0 12px">${esc(pz.nombre)}</h1>
+  pantallaCompleta(`${marcaGrande()}<div class="panel" style="width:100%;max-width:1100px;text-align:left">${d.club?`<div class="etq">${esc(d.club)}</div>`:''}<h1 style="margin:4px 0 12px">${esc((d.ta&&d.ta.ti)||pz.nombre)}</h1>${d.ta?t60Chips(d.ta):''}
     <div class="cancha" id="pjC" style="padding:6px"></div>
     ${N?`<div class="pasos" style="margin-top:10px"><button class="btn chico" id="pjAnt" aria-label="Paso anterior">◀</button><b class="num" id="pjPaso"></b><button class="btn chico" id="pjSig" aria-label="Paso siguiente">▶</button><button class="btn chico ama" id="pjPlay" style="margin-left:auto">▶ Ver jugada</button></div>`:''}
-    <p class="sub" style="font-size:12.5px;margin:12px 0 0">Hecho con Metodika · metodika.com.ar</p></div>`);
+    ${d.ta?t60Textos(d.ta):''}<p class="sub" style="font-size:12.5px;margin:12px 0 0">Hecho con Metodika · metodika.com.ar</p></div>`);
   const c=$('#pjC');
   const pint=o=>{c.innerHTML=svgPizarra(pz,{frame:fr,...(o||{})});const p=$('#pjPaso');if(p)p.textContent='Paso '+(fr+1)+' de '+(N+1);const a=$('#pjAnt'),s=$('#pjSig');if(a)a.disabled=!fr;if(s)s.disabled=fr>=N};
   const parar=()=>{if(anim){cancelAnimationFrame(anim);anim=null}const b=$('#pjPlay');if(b)b.textContent='▶ Ver jugada'};
@@ -7891,20 +7894,16 @@ async function datosPublicos(p){
   if(inc.piz)o.pizarras=(p.pizarras||[]).map(id=>S.pizarras.find(z=>z.id===id)).filter(Boolean).slice(0,14).map(z=>JSON.parse(JSON.stringify(z)));
   return o;
 }
-async function compartirPartido(p,btn){
-  if(typeof MODO==='undefined'||MODO!=='nube'){const t=textoCitacion(p);window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');aviso('En el club de ejemplo se comparte solo el texto.');return}
-  const t0=btn.textContent;btn.disabled=true;btn.textContent='Preparando…';
-  try{
-    const datos={...(await datosPublicos(p)),cat:catDeItem('partidos',p),vence:venceEn(p.fecha,7,91)};
-    if(!p.compartido){p.compartido=Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');guardar()}
-    await db.collection('partidos-compartidos').doc(p.compartido).set(datos);
-    const url=location.origin+location.pathname+'?'+mtkQS()+'partido='+p.compartido;
-    window.open('https://wa.me/?text='+encodeURIComponent(textoCitacion(p,url)),'_blank');
-    try{await navigator.clipboard.writeText(url)}catch(e){}
-    aviso('Link listo (también quedó copiado)');
-  }catch(e){console.warn(e);aviso('No se pudo crear el link. Revisá que esté publicada la regla de “partidos-compartidos” en Firebase.')}
-  btn.disabled=false;btn.textContent=t0;
-}
+function compartirPartido(p,btn){
+  const demo=typeof MODO==='undefined'||MODO!=='nube',url=t=>location.origin+location.pathname+'?'+mtkQS()+'partido='+t;
+  const subir=async()=>{const datos={...(await datosPublicos(p)),cat:catDeItem('partidos',p),vence:venceEn(p.fecha,7,91)};if(!p.compartido){p.compartido=Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');guardar()}await db.collection('partidos-compartidos').doc(p.compartido).set(datos);return url(p.compartido)};
+  t59Compartir({titulo:'📤 Compartir la citación',
+    explica:demo?'En el club de ejemplo se manda solo el texto.':'Cualquiera con el link ve la citación <b>sin cuenta</b>. Si la cambiás, al compartir de nuevo el link se actualiza.',
+    url:!demo&&p.compartido?url(p.compartido):'',crear:demo?null:subir,refrescar:demo?null:subir,
+    texto:u=>textoCitacion(p,u),pdf:()=>elegirPDFPartido(p),
+    revocar:demo?null:async()=>{await db.collection('partidos-compartidos').doc(p.compartido).delete();delete p.compartido;guardar()},
+    revTxt:'Quien tenga el link ya no va a poder abrir la citación. Si después hace falta, compartís de nuevo.',
+    error:'No se pudo crear el link. Revisá la conexión y probá de nuevo.',reabrir:()=>compartirPartido(p,btn)})}
 
 /* ================= RPE Y BIENESTAR DESDE EL CELULAR ================= */
 const RPE_TXT=['Reposo','Muy, muy fácil','Fácil','Moderado','Algo duro','Duro','Duro +','Muy duro','Muy duro +','Casi máximo','Máximo'];
@@ -11773,7 +11772,7 @@ function partirTxt(g,t,maxW){const ws=String(t).split(/\s+/),o=[];let l='';ws.fo
 function marcoMarca(g,CW,CH,im,ar,pz,o){const fmt=o.fmt,cl=EXP_TEMA==='claro',FON=cl?'#F4F2EC':'#141412',TX=cl?'#141412':'#FFFFFF',SUB=cl?'#5A564C':'#CFC8B8',AC='#FFD400',LIN=cl?'#D9D4C7':'#2B2A26';
   const u=Math.min(CW,CH),m=Math.round(u*.055),fb=Math.round(u*.075),hz=fmt==='h',vt=fmt==='v'||fmt==='vert';g.fillStyle=FON;g.fillRect(0,0,CW,CH);g.textAlign='left';g.textBaseline='top';
   // franja de color del club arriba
-  let c1=AC;try{const cc=camisetaClub();if(cc&&cc.c1)c1=cc.c1}catch(e){}g.fillStyle=c1;g.fillRect(0,0,CW,Math.round(u*.012));
+  g.fillStyle=AC;g.fillRect(0,0,CW,Math.round(u*.012));
   let y=m+Math.round(u*.01);const esc=o.esc,eh=Math.round(u*(vt?.085:.075));let x0=m;
   if(esc){const r=esc.width/esc.height||1,ew=eh*r;try{g.drawImage(esc,m,y,ew,eh)}catch(e){}x0=m+ew+Math.round(u*.022)}
   const club=((typeof S!=='undefined'&&S.club&&S.club.nombre)||'').toUpperCase();g.fillStyle=cl?'#141412':AC;g.font='700 '+Math.round(u*.03)+'px "Barlow Condensed",Arial';if(club)g.fillText(club,x0,y+(esc?eh*.12:0));
@@ -11807,7 +11806,7 @@ function marcoMarca(g,CW,CH,im,ar,pz,o){const fmt=o.fmt,cl=EXP_TEMA==='claro',FO
   else if(vt){let yy=fy+h+Math.round(u*.045);yy=pasos(yy,m,CW-m*2);if(EXP_DATOS&&info.datos.length){g.fillStyle=SUB;g.font='700 '+Math.round(u*.03)+'px Barlow,Arial';partirTxt(g,datosTxt,CW-m*2).slice(0,2).forEach(l=>{g.fillText(l,m,yy);yy+=Math.round(u*.042)});yy+=Math.round(u*.015)}
     const tx=nota||(EXP_DATOS?info.obj:'');if(tx){g.fillStyle=TX;const nf=Math.round(u*(nota?.058:.045));g.font='700 '+nf+'px Barlow,Arial';partirTxt(g,tx,CW-m*2).slice(0,5).forEach(l=>{g.fillText(l,m,yy);yy+=Math.round(nf*1.22)})}}
   else{let yy=fy+h+Math.round(u*.022);yy=pasos(yy,m,CW-m*2);const tx=nota||(EXP_DATOS?datosTxt:'');if(tx){g.fillStyle=nota?TX:SUB;g.font=(nota?'700 ':'600 ')+Math.round(u*.03)+'px Barlow,Arial';partirTxt(g,tx,CW-m*2).slice(0,2).forEach(l=>{g.fillText(l,m,yy);yy+=Math.round(u*.04)})}}}
-function cartelMarca(g,CW,CH,tit,sub,esc){const cl=EXP_TEMA==='claro',u=Math.min(CW,CH);g.fillStyle=cl?'#F4F2EC':'#141412';g.fillRect(0,0,CW,CH);let c1='#FFD400';try{c1=camisetaClub().c1||c1}catch(e){}g.fillStyle=c1;g.fillRect(0,0,CW,Math.round(u*.012));g.fillStyle='#FFD400';g.fillRect(0,CH-Math.round(u*.02),CW,Math.round(u*.02));
+function cartelMarca(g,CW,CH,tit,sub,esc){const cl=EXP_TEMA==='claro',u=Math.min(CW,CH);g.fillStyle=cl?'#F4F2EC':'#141412';g.fillRect(0,0,CW,CH);g.fillStyle='#FFD400';g.fillRect(0,0,CW,Math.round(u*.012));g.fillStyle='#FFD400';g.fillRect(0,CH-Math.round(u*.02),CW,Math.round(u*.02));
   g.textAlign='center';g.textBaseline='middle';let cy=CH/2;if(esc){const eh=u*.2,r=esc.width/esc.height||1;try{g.drawImage(esc,CW/2-eh*r/2,cy-eh-u*.06,eh*r,eh)}catch(e){}cy+=u*.02}
   g.fillStyle=cl?'#141412':'#fff';let fs=Math.round(u*.075);g.font='800 '+fs+'px "Barlow Condensed",Arial';const ls=partirTxt(g,String(tit).toUpperCase(),CW*.86).slice(0,3);ls.forEach((l,i)=>g.fillText(l,CW/2,cy+i*fs*1.02));
   g.fillStyle=cl?'#5A564C':'#CFC8B8';g.font='600 '+Math.round(u*.032)+'px Barlow,Arial';g.fillText(sub,CW/2,cy+ls.length*fs*1.02+u*.03);g.textAlign='left';g.textBaseline='top'}
@@ -12331,5 +12330,76 @@ function t54Paso(svg,d,rep){
   const g=svg.querySelector('g[data-pzid="'+CSS.escape(String(d.o.id))+'"]');if(!g){t54Full(rep,d);return}
   const [x,y]=posEn(PZ,d.o,FR);g.setAttribute('transform','translate('+((x-d.rx)*10).toFixed(2)+' '+((y-d.ry)*10).toFixed(2)+')');
   if(!d.prog&&performance.now()-d.tFull>=Math.max(90,T54_COSTO*2))d.prog=requestAnimationFrame(()=>{d.prog=0;if(!d.tFull)return;t54Full(rep,d)})}
+
+;/* t55 · nombre del ejercicio visible como editable y tomado de la tarea (ver parche_t55.py) */
+function t55NomDef(n){n=(n||'').trim();return !n||n===pizarraNueva().nombre||n==='Ejercicio'}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.t55-lapiz');if(!b)return;e.preventDefault();const i=document.getElementById('pzNombre');if(i){i.focus();try{i.select()}catch(x){}}});
+document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='pzNombre'&&t55NomDef(e.target.value))setTimeout(()=>{try{e.target.select()}catch(x){}},0)});
+{const s0=sumarASesion;sumarASesion=function(tareaId,recien){try{const t=tarea(tareaId);if(t&&PZ&&t.diagrama===PZ.id&&t55NomDef(PZ.nombre)&&(t.titulo||'').trim()&&!t55NomDef(t.titulo)){PZ.nombre=t.titulo.trim();const i=document.getElementById('pzNombre');if(i)i.value=PZ.nombre;const j=S.pizarras.findIndex(p=>p.id===PZ.id);if(j>=0)S.pizarras[j].nombre=PZ.nombre;guardar()}}catch(e){console.warn(e)}return s0.apply(this,arguments)}}
+
+;/* t56 · recorrido opcional (ver parche_t56.py) */
+function t56Sync(){const b=document.getElementById('t56Rec');if(!b)return;const no=!!PZ.sinRecorrido;b.classList.toggle('on',!no);b.setAttribute('aria-pressed',no?'false':'true');const s=b.querySelector('small');if(s)s.textContent='Recorrido: '+(no?'no':'sí')}
+{const s0=redibujar;redibujar=function(){const r=s0.apply(this,arguments);try{t56Sync()}catch(e){}return r}}
+function t56Poner(no){snap();if(no)PZ.sinRecorrido=true;else delete PZ.sinRecorrido;redibujar();aviso(no?'Recorrido apagado: solo se ve dónde termina cada ficha':'Recorrido prendido: se ve de dónde viene cada ficha')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#t56Rec');if(!b)return;e.preventDefault();t56Poner(!PZ.sinRecorrido)});
+document.addEventListener('change',e=>{const x=e.target;if(!x||!x.id)return;
+  if(x.id==='vRec'){if(!!PZ.sinRecorrido===!x.checked)return;t56Poner(!x.checked)}
+  else if(x.id==='fiRec'){if(!!PZ.sinRecorrido===!x.checked)return;t56Poner(!x.checked);try{cerrarModal()}catch(er){}setTimeout(()=>exportarPng(),60)}});
+
+;/* t58 · el menú «⋯» nunca se sale de la pantalla (ver parche_t58.py) */
+document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.classList.contains('mp-mas')||d.classList.contains('pl-mas'))return;
+  const m=d.querySelector(':scope>.mp-menu');if(!m)return;m.style.left='';m.style.right='';m.style.maxWidth='';if(!d.open)return;
+  const vw=document.documentElement.clientWidth;m.style.maxWidth=(vw-16)+'px';let r=m.getBoundingClientRect();
+  if(r.left<8){m.style.right='auto';m.style.left='0px';r=m.getBoundingClientRect();if(r.right>vw-8)m.style.left=(vw-8-r.width-d.getBoundingClientRect().left)+'px'}
+  else if(r.right>vw-8){m.style.right=(r.right-(vw-8))+'px'}},true);
+
+;/* t59 · ventana única de Compartir (ver parche_t59.py) */
+function t59Compartir(o){
+  let url=o.url||'',dias=o.vence?o.vence[0][0]:0,ocupado=false;
+  const vista=()=>o.texto(url||(o.crear?'(acá va el link)':''));
+  const html=`<p style="margin:0 0 10px">${o.explica}</p>${o.priv?`<div class="ls-priv">${o.priv}</div>`:''}
+    ${url?`<div class="t59-link"><input type="text" readonly id="t59Url" value="${esc(url)}" aria-label="Link para compartir"><button type="button" class="btn chico" id="t59Cop">⧉ Copiar</button></div>`:o.crear&&o.vence?`<p style="margin:12px 0 6px">¿Hasta cuándo se puede ver?</p><div class="seg ls-v" role="group" aria-label="Hasta cuándo">${o.vence.map(([d,t])=>`<button type="button" data-lv="${d}" class="${d===dias?'activo':''}" aria-pressed="${d===dias}">${t}</button>`).join('')}</div>`:''}
+    <div class="t59-acc"><button type="button" class="btn t59-wa" id="t59Wa">WhatsApp</button>${!url&&o.crear?'<button type="button" class="btn" id="t59CopN">⧉ Copiar el link</button>':''}${o.pdf?`<button type="button" class="btn" id="t59Pdf">${o.pdfTxt||'📄 Descargar el PDF'}</button>`:''}${navigator.share?'<button type="button" class="btn" id="t59Mas">⋯ Más apps</button>':''}${o.ver&&url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">👁 Ver cómo se ve</a>`:''}</div>
+    <div class="etq" style="margin:14px 0 6px">Así le llega al plantel</div><div class="t59-prev" id="t59Prev">${esc(vista())}</div>
+    ${o.nota?`<p class="sub" style="font-size:12.5px;margin:8px 0 0">${o.nota}</p>`:''}
+    <div class="modal-pie"><button type="button" class="btn" data-cerrar>Cerrar</button>${url&&o.revocar?'<button type="button" class="btn pj-del" id="t59Rev">Dejar de compartir</button>':''}</div>`;
+  modal(o.titulo,html,{alMontar:m=>{
+    $$('[data-lv]',m).forEach(b=>b.onclick=()=>{dias=+b.dataset.lv;$$('[data-lv]',m).forEach(x=>{x.classList.toggle('activo',x===b);x.setAttribute('aria-pressed',x===b)})});
+    const nuevo=!url;
+    const asegurar=async()=>{if(url){if(o.refrescar)try{await o.refrescar()}catch(e){console.warn(e)}return url}if(!o.crear)return '';url=await o.crear(dias);return url};
+    const reabrir=()=>{if(nuevo&&url&&o.reabrir){cerrarModal();o.reabrir()}};
+    const conBoton=async(b,fn)=>{if(ocupado)return;ocupado=true;const t0=b.textContent;b.disabled=true;if(!url&&o.crear)b.textContent='Preparando…';try{await fn()}finally{ocupado=false;if(b.isConnected){b.disabled=false;b.textContent=t0}}};
+    $('#t59Wa',m).onclick=e=>{const hace=!(url&&!o.refrescar)&&o.crear;
+      if(!hace){window.open('https://wa.me/?text='+encodeURIComponent(o.texto(url)),'_blank');if(url){try{navigator.clipboard.writeText(url).catch(()=>{})}catch(er){}}return}
+      conBoton(e.currentTarget,async()=>{let w=null;try{w=window.open('','_blank')}catch(er){}
+      try{const u=await asegurar();const wa='https://wa.me/?text='+encodeURIComponent(o.texto(u));
+        if(w&&!w.closed){try{w.location.href=wa}catch(er){window.open(wa,'_blank')}}else window.open(wa,'_blank');
+        if(u){try{await navigator.clipboard.writeText(u)}catch(er){}}if(nuevo&&u)aviso('Link listo (también quedó copiado)');reabrir()}
+      catch(er){console.warn(er);try{w&&w.close()}catch(e2){}aviso(o.error||'No se pudo crear el link. Revisá la conexión y probá de nuevo.')}})};
+    const copiar=async()=>{const u=await asegurar();try{await navigator.clipboard.writeText(u);aviso('Link copiado')}catch(er){const i=$('#t59Url',m);if(i){i.select();aviso('Seleccioné el link: copialo')}else aviso('Link listo')}reabrir()};
+    {const c=$('#t59Cop',m);if(c)c.onclick=e=>conBoton(e.currentTarget,()=>copiar().catch(er=>{console.warn(er);aviso(o.error||'No se pudo crear el link. Revisá la conexión y probá de nuevo.')}))}
+    {const c=$('#t59CopN',m);if(c)c.onclick=e=>conBoton(e.currentTarget,()=>copiar().catch(er=>{console.warn(er);aviso(o.error||'No se pudo crear el link. Revisá la conexión y probá de nuevo.')}))}
+    {const p=$('#t59Pdf',m);if(p)p.onclick=()=>o.pdf()}
+    {const x=$('#t59Mas',m);if(x)x.onclick=e=>{if(url&&!o.refrescar){navigator.share({title:o.titulo.replace(/^\S+\s/,''),text:o.texto(url)}).catch(()=>{});return}
+      conBoton(e.currentTarget,async()=>{try{const listo=!!url;const u=await asegurar();if(listo){navigator.share({title:o.titulo.replace(/^\S+\s/,''),text:o.texto(u)}).catch(()=>{aviso('Link listo: tocá «Más apps» otra vez')})}else{aviso('Link listo: tocá «Más apps» otra vez');reabrir()}}catch(er){console.warn(er);aviso(o.error||'No se pudo crear el link. Revisá la conexión y probá de nuevo.')}})}}
+    {const r=$('#t59Rev',m);if(r)r.onclick=()=>confirmar('¿Dejar de compartir?',o.revTxt||'Quien tenga el link ya no lo va a poder abrir.','Dejar de compartir',async()=>{try{await o.revocar();aviso('Listo: el link ya no se abre')}catch(er){console.warn(er);aviso('No se pudo. Revisá la conexión y probá de nuevo.')}})}
+  }});
+}
+
+;/* t60 · compartir una tarea sola (ver parche_t60.py) */
+function t60Chips(a){const c=[a.tp,a.es?('Espacio '+a.es):'',a.nj?(a.nj+' '+J('pl')):'',a.mi?(a.mi+'′'):''].filter(Boolean);return c.length?`<div class="chips" style="margin:0 0 12px">${c.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:''}
+function t60Textos(a){const b=(t,v)=>v?`<h3 style="margin:16px 0 4px">${t}</h3><p style="margin:0;white-space:pre-wrap">${esc(v)}</p>`:'';return `<div style="margin-top:6px">${b('Objetivo',a.ob)}${b('Descripción',a.de)}${b('Consignas',a.co)}${b('Material',a.ma)}</div>`}
+function t60Datos(t){return {ti:t.titulo||'',tp:t.tipo||'',es:t.espacio||'',nj:t.nJug?String(t.nJug):'',mi:t.duracion?String(t.duracion):'',ob:String(t.objetivo||'').slice(0,500),de:String(t.descripcion||'').slice(0,1500),co:String(t.consignas||'').slice(0,1000),ma:String(t.material||'').slice(0,300)}}
+function t60Texto(t,u){const a=t60Datos(t),ch=[a.tp,a.es?('espacio '+a.es):'',a.nj?(a.nj+' '+J('pl')):'',a.mi?(a.mi+'′'):''].filter(Boolean).join(' · ');
+  return `📋 *${G(a.ti||'Tarea')}*`+(ch?'\n'+ch:'')+(a.ob?'\n\n*Objetivo:* '+a.ob:'')+(a.co?'\n*Consignas:* '+a.co:'')+(u?'\n\nVer la tarea con el gráfico: '+u:'')}
+async function compartirTarea(t){
+  const pz=t.diagrama&&S.pizarras.find(p=>p.id===t.diagrama);let url='';
+  if(pz&&(pz.elementos||[]).length){try{const z=pzPublica(pz);z.nombre=t.titulo||z.nombre;url=location.origin+location.pathname+'?'+mtkQS()+'jugada='+await codificarJugada(z,t60Datos(t))}catch(e){console.warn(e)}}
+  t59Compartir({titulo:'📤 Compartir la tarea',
+    explica:url?`Cualquiera con el link ve la tarea en el celular, <b>sin crear cuenta</b>: el gráfico${(pz.pasos||[]).length?' (se puede ver animado)':''} y los textos.`:'Esta tarea no tiene gráfico: se manda el texto. También podés descargar la Ficha PDF y mandarla.',
+    priv:url?`<b>No se comparte:</b> nombres ni fotos de ${J('pl')}.`:'',url,texto:u=>t60Texto(t,u),
+    pdf:()=>{const b=document.createElement('button');b.textContent='';fichaTareaPDF(t,b)},ver:!!url,
+    nota:url?'Se comparte cómo está ahora. Si después la cambiás, compartí de nuevo.':''})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cmpt]');if(!b)return;e.preventDefault();const t=tarea(b.dataset.cmpt);if(t)compartirTarea(t)});
 </script></body>
 </html>
