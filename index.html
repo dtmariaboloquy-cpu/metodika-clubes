@@ -283,6 +283,12 @@ body[data-nav=abajo] .t64-pie{bottom:calc(var(--franja,0px) + 64px + env(safe-ar
 .t69-vac{display:flex;flex-direction:column;gap:10px;align-items:flex-start;color:var(--sub)}
 @media (max-width:900px){.t69-st{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);overflow-x:auto;padding:8px 2px 6px;scroll-snap-type:x mandatory}.t69-d{scroll-snap-align:start}}
 @media (max-width:600px){.t69-k{grid-template-columns:1fr 1fr}.t69-k>:last-child:nth-child(odd){grid-column:1/-1}.t69-ts{grid-template-columns:1fr}.t69-ac .btn{min-height:44px}.t69-dh h3{font-size:19px}}
+
+/* t72 · sin zoom de Safari al tocar un casillero (iPhone/iPad) */
+@media (hover:none) and (pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=button]):not([type=submit]),
+  select,textarea{font-size:16px!important}
+}
 </style>
 <style>.bus-q{display:inline-flex;gap:6px;align-items:center;flex-wrap:nowrap;max-width:100%}.bus-q input{min-width:0;flex:1 1 auto}.bus-q .btn{flex:none;min-height:44px}#pizWrap.rap-off .pz-rapida>button.pr-b.pr-3d{display:inline-flex!important}</style>
 <style>.cancha-box:has(.pz-onb){position:relative}.pz-onb{pointer-events:none;position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:40;width:min(560px,calc(100% - 16px));box-sizing:border-box;margin:0;padding:8px 10px;border-radius:12px;background:rgba(20,20,18,.86);color:#fff;border:1px solid rgba(255,212,0,.55);font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25)}.pz-onb-t{display:flex;align-items:center;gap:8px}.pz-onb-t b{flex:1}.pz-onb-x{border:0;background:transparent;color:inherit;opacity:.8;cursor:pointer;min-width:44px;min-height:36px;font-size:15px}.pz-onb ol{display:flex;gap:6px;list-style:none;margin:6px 0;padding:0;flex-wrap:wrap}.pz-onb li{display:flex;align-items:center;gap:6px;padding:3px 9px 3px 4px;border-radius:999px;background:rgba(255,255,255,.08);opacity:.75}.pz-onb li i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:12px;font-weight:800}.pz-onb li.act{opacity:1;background:rgba(255,212,0,.18);outline:1px solid rgba(255,212,0,.6)}.pz-onb li.act i{background:#FFD400;color:#141412}.pz-onb li.ok{opacity:1}.pz-onb li.ok i{background:#2E9E4F;color:#fff}.pz-onb button{pointer-events:auto}.pz-onb-tx{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pz-onb-tx span{flex:1;min-width:180px}.pz-onb .btn{min-height:40px}.pz-onb.fin{border-color:#2E9E4F}@media (max-width:600px){.pz-onb{font-size:12.5px;padding:6px 8px}.pz-onb ol{margin:4px 0}.pz-onb li span{font-size:12px}}@media (max-height:500px){.pz-onb{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;top:4px;font-size:12px;width:min(520px,calc(100% - 16px))}.pz-onb ol{display:none}.pz-onb-t{order:2}.pz-onb-t b{display:none}.pz-onb.fin .pz-onb-t b{display:inline}.pz-onb.fin .pz-onb-tx{display:none}.pz-onb-tx{flex:1;flex-wrap:nowrap}.pz-onb-tx span{min-width:0}.pz-onb .btn{min-height:36px;padding:4px 10px}.pz-onb-x{min-height:36px}}</style>
@@ -4516,8 +4522,8 @@ function editarSesion(s,microId){
     $('#listaT',m).innerHTML=s.tareas.length?s.tareas.map((t,i)=>{const ta=tarea(t.tareaId),pz=ta&&S.pizarras.find(p=>p.id===ta.diagrama),md=mdDe(($('#sf',m)||{}).value||s.fecha),e=ta&&md?encajaMD(ta,md):0;return `<div class="se-f" draggable="true" data-ord="${i}"><span class="se-h" title="Arrastrá para cambiar el orden">⠿</span><span class="se-g">${pz?svgPizarra(pz,{mini:true}):'<i>'+(i+1)+'</i>'}</span><div class="se-tx"><span class="se-k">Tarea ${i+1}${ta&&ta.contenido?' · '+esc(ta.contenido):''}${e<0?` <b class="se-no" title="No es lo ideal en ${md}">⚠ ${md}</b>`:''}</span><b>${esc(ta?ta.titulo:'Tarea eliminada')}</b><span class="sub">${esc(ta?[ta.tipo,ta.espacio].filter(Boolean).join(' · '):'')}${ta&&histTxt(ta.id)?' · '+histTxt(ta.id):''}</span></div><label class="se-min"><input type="number" min="1" value="${t.min}" data-min="${i}" aria-label="Minutos">′</label><span class="se-acc"><button type="button" class="btn chico" data-cambia="${i}" title="Cambiar por otra tarea">⇄</button><button type="button" class="btn chico fantasma" data-sube="${i}" aria-label="Subir">↑</button><button type="button" class="btn chico fantasma" data-quita="${i}" aria-label="Quitar">✕</button></span></div>`}).join(''):'<div class="vacio" style="padding:14px">Sumá tareas desde la biblioteca o creá una nueva en la pizarra.</div>';
     $$('[data-cambia]',m).forEach(b=>b.onclick=()=>{const k=+b.dataset.cambia,ta=tarea(s.tareas[k].tareaId)||{};elegirTareas(ids=>{const t=tarea(ids[0]);if(!t)return;s.tareas[k]={tareaId:t.id,min:s.tareas[k].min||t.duracion||10};pintarT(m)},m,null,{uno:true,md:mdDe(($('#sf',m)||{}).value||s.fecha),cont:ta.contenido,tipo:ta.tipo,excluir:ta.id})});
     {let dr=null;$$('.se-f',m).forEach(r=>{r.ondragstart=e=>{dr=+r.dataset.ord;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','t');r.classList.add('arr')};r.ondragend=()=>r.classList.remove('arr');r.ondragover=e=>{e.preventDefault();r.classList.add('drop')};r.ondragleave=()=>r.classList.remove('drop');r.ondrop=e=>{e.preventDefault();const to=+r.dataset.ord;if(dr==null||dr===to)return;const [x]=s.tareas.splice(dr,1);s.tareas.splice(to,0,x);dr=null;pintarT(m)}})}
-    $('#totT',m).textContent=durSesion(s)+' min · carga '+(durSesion(s)*s.rpe)+' UA';guiaSes(m);
-    $$('[data-min]',m).forEach(i=>i.oninput=()=>{s.tareas[+i.dataset.min].min=+i.value||0;$('#totT',m).textContent=durSesion(s)+' min · carga '+(durSesion(s)*s.rpe)+' UA'});
+    $('#totT',m).textContent=durSesion(s)+' min'+(t68On()?' · carga '+(durSesion(s)*s.rpe)+' UA':'');guiaSes(m);
+    $$('[data-min]',m).forEach(i=>i.oninput=()=>{s.tareas[+i.dataset.min].min=+i.value||0;$('#totT',m).textContent=durSesion(s)+' min'+(t68On()?' · carga '+(durSesion(s)*s.rpe)+' UA':'')});
     $$('[data-quita]',m).forEach(b=>b.onclick=()=>{s.tareas.splice(+b.dataset.quita,1);pintarT(m)});
     $$('[data-sube]',m).forEach(b=>b.onclick=()=>{const i=+b.dataset.sube;if(i>0){[s.tareas[i-1],s.tareas[i]]=[s.tareas[i],s.tareas[i-1]];pintarT(m)}});
   };
@@ -10061,7 +10067,7 @@ function iniciarNube(){
   {const sm=qs.get('semana');if(sm&&/^[a-z0-9]{10,40}$/.test(sm)){paginaSemana(sm);return}}
   {const se=qs.get('sesion');if(se&&/^[a-z0-9]{10,40}$/.test(se)){paginaSesion(se);return}}
   try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
-  window.addEventListener('offline',()=>estadoNube('offline'));window.addEventListener('online',()=>estadoNube('guardado'));
+  window.addEventListener('offline',()=>estadoNube('offline'));window.addEventListener('online',()=>{const pend=!!(sincronizando||tSync||SYNC_FALLO);estadoNube(pend?'guardando':'guardado');if(SYNC_FALLO&&!sincronizando&&MODO==='nube'){clearTimeout(tReintento);tReintento=setTimeout(()=>{if(MODO==='nube')sincronizar()},1500)}});
   pantallaCompleta(`${marcaGrande()}<p class="sub">Cargando…</p>`);
   let primera=true;
   auth.onAuthStateChanged(u=>{
@@ -11077,7 +11083,7 @@ function enviarSugerencia(){
       const reg={tipo:d.tipo,modulo:d.modulo,texto:d.texto.trim().slice(0,3000),pantalla:ruta,dispositivo:disp,fecha:new Date().toISOString(),estado:'nueva',
         club:(S&&S.club&&S.club.nombre)||'',clubId:(typeof CLUB!=='undefined'&&CLUB)||'',email:(typeof USR!=='undefined'&&USR&&USR.email)||'',nombre:(typeof PERFIL!=='undefined'&&PERFIL&&PERFIL.nombre)||''};
       const b=$('#okSug',m);b.disabled=true;b.textContent='Enviando…';
-      if(typeof MODO!=='undefined'&&MODO==='nube'&&USR){try{await db.collection('sugerencias').add({...reg,uid:USR.uid});cerrarModal();aviso('¡Gracias! Tu sugerencia llegó.');return}catch(e){console.warn(e)}}
+      if(typeof MODO!=='undefined'&&MODO==='nube'&&USR){try{const r=await Promise.race([db.collection('sugerencias').add(t70Doc(reg)).then(()=>'ok'),new Promise(ok=>setTimeout(()=>ok(navigator.onLine===false?'cola':'espera'),8000))]);cerrarModal();aviso(r==='ok'?'¡Gracias! Tu sugerencia llegó.':'¡Gracias! Se envía sola cuando vuelva la conexión.');return}catch(e){console.warn(e)}}
       const tit={error:'Error',confuso:'No se entiende',idea:'Idea',otro:'Comentario'}[reg.tipo];
       const cuerpo=`${reg.texto}\n\n— Módulo: ${(MODULOS_SUG.find(x=>x[0]===reg.modulo)||[])[1]}\n— Club: ${reg.club}\n— Dispositivo: ${reg.dispositivo}`;
       location.href='mailto:'+CONTACTO_MAIL+'?subject='+encodeURIComponent('Metodika Clubes · '+tit)+'&body='+encodeURIComponent(cuerpo);
@@ -11085,10 +11091,10 @@ function enviarSugerencia(){
   }});
 }
 let SUG_LISTA=null,SUG_FILTRO='nueva';
-async function cargarSugerencias(){try{const q=await db.collection('sugerencias').orderBy('fecha','desc').limit(300).get();SUG_LISTA=q.docs.map(d=>({id:d.id,...d.data()}))}catch(e){console.warn(e);SUG_LISTA=[]}if(ruta==='ajustes')pintar()}
+async function cargarSugerencias(){try{const q=await db.collection('sugerencias').orderBy('fecha','desc').limit(300).get();SUG_LISTA=q.docs.map(d=>t70Leer({id:d.id,...d.data()}))}catch(e){console.warn(e);SUG_LISTA=[]}if(ruta==='ajustes')pintar()}
 function panelSugerenciasHtml(){
   if(SUG_LISTA===null){cargarSugerencias();return `<div class="panel" style="margin-bottom:16px"><h3>Sugerencias de quienes prueban</h3><div class="sub">Cargando…</div></div>`}
-  const ICS={error:'🐞',confuso:'🤔',idea:'💡',otro:'💬'},nModulo=k=>(MODULOS_SUG.find(x=>x[0]===k)||[,k])[1];
+  const ICS={error:'🐞',confuso:'🤔',idea:'💡',otro:'💬',auto:'⚠️'},nModulo=k=>k==='auto'?'Error automático':(MODULOS_SUG.find(x=>x[0]===k)||[,k||'—'])[1];
   const n={nueva:SUG_LISTA.filter(x=>x.estado!=='resuelta').length,resuelta:SUG_LISTA.filter(x=>x.estado==='resuelta').length};
   const lista=SUG_LISTA.filter(x=>SUG_FILTRO==='todas'||(SUG_FILTRO==='resuelta'?x.estado==='resuelta':x.estado!=='resuelta'));
   return `<div class="panel" style="margin-bottom:16px"><div class="panel-cab"><h3>Sugerencias de quienes prueban <span class="chip ama">${n.nueva} pendientes</span></h3><div class="der" style="display:flex;gap:6px;flex-wrap:wrap">
@@ -12944,5 +12950,48 @@ semanaMicroPro=function(m,ses){
   $$('.t69-t[draggable]',el).forEach(b=>{b.ondragstart=e=>{e.dataTransfer.setData('text/plain',b.dataset.s);e.dataTransfer.effectAllowed='move';b.classList.add('arr')};b.ondragend=()=>b.classList.remove('arr')});
   const sc=$('.t69-st .t69-d.sel',el);if(sc&&sc.parentElement.scrollWidth>sc.parentElement.clientWidth)sc.parentElement.scrollLeft=Math.max(0,sc.offsetLeft-20)}catch(e){}return r}}
 ;(()=>{const N={"Sesiones": ["Sessões", "Sessions"], "Minutos totales": ["Minutos totais", "Total minutes"], "Próximo partido": ["Próximo jogo", "Next match"], "Para armar": ["Para montar", "To build"], "Descanso": ["Descanso", "Rest"], "Sin actividad": ["Sem atividade", "No activity"], "Sin actividad planificada.": ["Sem atividade planejada.", "No activity planned."], "Día de entrenamiento sin sesión todavía.": ["Dia de treino ainda sem sessão.", "Training day with no session yet."], "Esta sesión todavía no tiene tareas.": ["Esta sessão ainda não tem tarefas.", "This session has no drills yet."], "Ver y sumar tareas": ["Ver e adicionar tarefas", "View and add drills"], "Ir al partido →": ["Ir ao jogo →", "Go to match →"], "Todos los días planificados": ["Todos os dias planejados", "Every day planned"], "Sin partidos cargados": ["Sem jogos cadastrados", "No matches added"], "Hoy": ["Hoje", "Today"], "Mañana": ["Amanhã", "Tomorrow"]};for(const k in N)if(!DIC_I18N[k])DIC_I18N[k]=N[k]})();
+
+function t70Doc(reg){
+  const cab='⟦'+[reg.tipo||'otro',reg.modulo||'',reg.dispositivo||''].map(v=>String(v).replace(/[|⟦⟧\n]/g,' ')).join('|')+'⟧\n';
+  return {uid:USR.uid,texto:(cab+(reg.texto||'')).slice(0,3000),nombre:String(reg.nombre||'').slice(0,120),email:String(reg.email||'').slice(0,200),
+    club:String(reg.club||'').slice(0,200),fecha:reg.fecha||new Date().toISOString(),pantalla:String(reg.pantalla||'').slice(0,60)};
+}
+function t70Leer(x){
+  const m=/^⟦([^|⟧]*)\|([^|⟧]*)\|([^⟧]*)⟧\n?/.exec(x.texto||'');
+  if(m){x.tipo=x.tipo||m[1];x.modulo=x.modulo||m[2];x.dispositivo=x.dispositivo||m[3];x.texto=(x.texto||'').slice(m[0].length)}
+  return x;
+}
+const T70={n:0,vistos:new Set(),max:3};
+function t70Mandar(msg,donde){
+  try{
+    if(localStorage.getItem('mtk_t70_off')==='1')return;
+    if(typeof MODO==='undefined'||MODO!=='nube'||typeof USR==='undefined'||!USR||typeof db==='undefined'||!db)return;
+    msg=String(msg||'').slice(0,600);if(!msg)return;
+    if(/ResizeObserver loop|^Script error\.?$|chrome-extension:|moz-extension:|safari-extension:/i.test(msg+' '+(donde||'')))return;
+    const clave=msg.slice(0,160);if(T70.vistos.has(clave)||T70.n>=T70.max)return;
+    T70.vistos.add(clave);T70.n++;
+    const disp=(innerWidth<600?'Celular':innerWidth<1000?'Tablet':'Compu')+' · '+innerWidth+'×'+innerHeight+' · '+(navigator.userAgent.match(/(Android|iPhone|iPad|Windows|Mac OS X|Linux)/)||['?'])[0]+' · '+(navigator.userAgent.match(/(Edg|Firefox|Chrome|Safari)\/[\d.]+/)||['?'])[0];
+    const reg={tipo:'auto',modulo:'auto',dispositivo:disp,texto:msg+(donde?'\n— Dónde: '+String(donde).slice(0,1500):''),
+      pantalla:(typeof ruta!=='undefined'?ruta:''),fecha:new Date().toISOString(),
+      club:(typeof S!=='undefined'&&S&&S.club&&S.club.nombre)||'',email:USR.email||'',nombre:(typeof PERFIL!=='undefined'&&PERFIL&&PERFIL.nombre)||''};
+    db.collection('sugerencias').add(t70Doc(reg)).catch(()=>{});
+  }catch(e){}
+}
+window.addEventListener('error',e=>{if(e&&e.message)t70Mandar(e.message,(e.error&&e.error.stack)||((e.filename||'')+':'+(e.lineno||'')+':'+(e.colno||'')))});
+window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;if(!r)return;const c=r.code||'';if(/permission-denied|unavailable|failed-precondition|cancelled|aborted/.test(c))return;t70Mandar('Promesa rechazada: '+(r.message||String(r)),r.stack||'')});
+
+{const v0=estadoNube;let tLento=null,avisoOff=false;
+ estadoNube=function(t){
+  if(t==='guardando'&&navigator.onLine===false)t='offline';
+  clearTimeout(tLento);
+  v0.call(this,t);
+  const el=$('#estadoNube');
+  if(el)el.title=t==='offline'?'Sin internet: lo que edites queda guardado en este aparato y se sube solo cuando vuelva la conexión.':t==='guardando'?'Subiendo los cambios…':t==='error'?'No se pudo guardar en la nube. Lo editado sigue en este aparato.':'';
+  if(t==='offline'&&!avisoOff&&typeof MODO!=='undefined'&&MODO==='nube'){avisoOff=true;try{aviso('Sin conexión: lo que hagas queda en este aparato y se guarda solo cuando vuelva internet.')}catch(e){}}
+  if(t!=='offline')avisoOff=false;
+  if(t==='guardando')tLento=setTimeout(()=>{const e=$('#estadoNube');if(e&&e.textContent==='Guardando…'){e.textContent='Esperando conexión…';e.title='La conexión está lenta. Lo editado queda en este aparato y se sube solo.'}},20000);
+ }}
+;/* t71 · traducciones de t70/t71 */
+(()=>{const N={"Esperando conexión…": ["Aguardando conexão…", "Waiting for connection…"], "Sin conexión: lo que hagas queda en este aparato y se guarda solo cuando vuelva internet.": ["Sem conexão: o que você fizer fica neste aparelho e é salvo sozinho quando a internet voltar.", "Offline: what you do stays on this device and saves automatically when the internet is back."], "¡Gracias! Se envía sola cuando vuelva la conexión.": ["Obrigado! Será enviada sozinha quando a conexão voltar.", "Thanks! It will be sent automatically when the connection is back."], "Sin internet: lo que edites queda guardado en este aparato y se sube solo cuando vuelva la conexión.": ["Sem internet: o que você editar fica salvo neste aparelho e é enviado sozinho quando a conexão voltar.", "No internet: your edits are kept on this device and upload automatically when the connection is back."], "La conexión está lenta. Lo editado queda en este aparato y se sube solo.": ["A conexão está lenta. O que foi editado fica neste aparelho e é enviado sozinho.", "The connection is slow. Your edits stay on this device and upload automatically."], "Error automático": ["Erro automático", "Automatic error"]};for(const k in N)if(!DIC_I18N[k])DIC_I18N[k]=N[k]})();
 </script></body>
 </html>
