@@ -4459,7 +4459,7 @@ function panelTemporadaJ(j){
   return `<div class="grilla g3" style="margin-bottom:16px">
     <div class="panel"><h3>Minutos</h3><div class="dato">${pm}%</div><div class="barra" style="margin:10px 0 8px"><i style="width:${Math.min(100,pm)}%"></i></div><div class="sub" style="font-size:13px">${st.min}′ de ${mt}′ del equipo · ${plu(st.pj,'partido','partidos')}</div></div>
     <div class="panel"><h3>Participación</h3>${tot?`<div style="display:flex;height:10px;border-radius:6px;overflow:hidden;margin:6px 0 10px">${[[tit,'#2E9E5B'],[sup,'#4C8DF6'],[nj,'#E0A100'],[nc,'#888']].map(([n,c])=>`<i style="width:${100*n/tot}%;background:${c}"></i>`).join('')}</div>${parte('Titular',tit,'#2E9E5B')}${parte('Entró desde el banco',sup,'#4C8DF6')}${parte('Convocada sin jugar',nj,'#E0A100')}${parte('No convocada',nc,'#888')}`:'<div class="sub">Sin partidos todavía.</div>'}</div>
-    ${arq?`<div class="panel"><h3>Arco</h3><div style="display:flex;gap:18px"><div><div class="dato">${gc}</div><div class="sub" style="font-size:12.5px">goles recibidos</div></div><div><div class="dato">${vallas}</div><div class="sub" style="font-size:12.5px">vallas invictas</div></div></div></div>`:`<div class="panel"><h3>Nota por partido</h3>${nm?`<div class="dato" style="font-size:26px">${nm.toFixed(1).replace('.',',')}</div>`:''}${bar}</div>`}
+    ${arq?`<div class="panel"><h3>Arco</h3><div style="display:flex;gap:18px"><div><div class="dato">${t151ArcoJ(j).gc}</div><div class="sub" style="font-size:12.5px">goles recibidos</div></div><div><div class="dato">${(v=>v==null?'—':v)(t151ArcoJ(j).vallas)}</div><div class="sub" style="font-size:12.5px">vallas invictas</div></div></div></div>`:`<div class="panel"><h3>Nota por partido</h3>${nm?`<div class="dato" style="font-size:26px">${nm.toFixed(1).replace('.',',')}</div>`:''}${bar}</div>`}
   </div>${arq?`<div class="panel" style="margin-bottom:16px"><h3>Nota por partido</h3>${bar}</div>`:''}${(()=>{const m=mapaCalorSVG(j,170);if(!m)return '';const {cnt,tot}=posicionesJug(j);return `<div class="panel" style="margin-bottom:16px"><div class="panel-cab"><h3>Mapa de posiciones</h3><span class="sub" style="margin-left:auto;font-size:12.5px">${Object.keys(cnt).length} ${Object.keys(cnt).length===1?'posición':'posiciones'}</span></div><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div style="border-radius:10px;overflow:hidden;line-height:0">${m}</div><div class="lista" style="flex:1;min-width:180px">${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="fila" style="padding:6px 0"><b style="min-width:44px">${t151Pos(c,1)}</b><span class="barra" style="flex:1;margin:0 10px"><i style="width:${Math.round(100*v/tot)}%"></i></span><span class="sub">${tot>1?Math.round(100*v/tot)+'%':''}</span></div>`).join('')}<p class="sub" style="font-size:12px;margin:8px 0 0">${tot>1?'Según los minutos en cada posición (datos importados).':'Según su posición en el plantel. Con el Excel de la competición importado se arma con los minutos en cada puesto.'}</p></div></div></div>`})()}`;
 }
 let PJ_TAB='res';
@@ -4484,7 +4484,7 @@ function perfilJugador(el,j){
       <div class="pj-pos"><b>#${j.dorsal||'–'}</b> ${esc(puestoTxt(j))} <button class="pj-lapiz" id="editPos" title="Editar perfil" aria-label="Editar perfil"><svg class="t90-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
       <h1 class="pj-nom"><span>${esc(j.nombre)}</span>${esc(j.apellido)}</h1>
       <div class="pj-chips">${chipEstado(j)}<span>${esc(t98Nom(j)||'Sin categoría')}</span>${edad?`<span>${edad} años</span>`:''}${j.pie?`<span>Pie ${esc(j.pie.toLowerCase())}</span>`:''}${j.altura?`<span>${j.altura} cm</span>`:''}</div>
-      <div class="pj-stats">${[['PJ',st.pj],['Min',st.min],...(j.posicion==='Arquera/o'?(()=>{const r=t151ArcoJ(j);return [['Goles recibidos',r.gc],['Vallas invictas',r.vallas]]})():[['Goles',st.gol],['Asist.',st.asis]]),['Asistencia',a.t?a.pct+'%':'—'],['Evaluación',pe!=null?pe.toFixed(1).replace('.',','):'—'],...(()=>{const v=SP().map(x=>x.notasJ&&+x.notasJ[j.id]).filter(n=>n>0),b=t95B(j)&&+t95B(j).nota>0?t95B(j):null,n=v.length+(b?(+b.pj||1):0),s=v.reduce((a,x)=>a+x,0)+(b?(+b.nota)*(+b.pj||1):0);return n?[['Nota en partidos',(s/n).toFixed(1).replace('.',',')]]:[]})()].map(([t,v])=>`<div><b>${v}</b><i>${t}</i></div>`).join('')}</div>
+      <div class="pj-stats">${[['PJ',t152Desc(j).pj?'—':st.pj],['Min',t152Desc(j).min?'—':st.min],...(j.posicion==='Arquera/o'?(()=>{const r=t151ArcoJ(j);return [['Goles recibidos',r.gc],['Vallas invictas',r.vallas==null?'—':r.vallas]]})():[['Goles',st.gol],['Asist.',st.asis]]),['Asistencia',a.t?a.pct+'%':'—'],['Evaluación',pe!=null?pe.toFixed(1).replace('.',','):'—'],...(()=>{const v=SP().map(x=>x.notasJ&&+x.notasJ[j.id]).filter(n=>n>0),b=t95B(j)&&+t95B(j).nota>0?t95B(j):null,n=v.length+(b?(+b.pj||1):0),s=v.reduce((a,x)=>a+x,0)+(b?(+b.nota)*(+b.pj||1):0);return n?[['Nota en partidos',(s/n).toFixed(1).replace('.',',')]]:[]})()].map(([t,v])=>`<div><b>${v}</b><i>${t}</i></div>`).join('')}</div>
       <div class="pj-acc"><button class="btn pri" id="cartaJ">Carta para compartir</button><button class="btn" id="infJ">Informe de temporada</button><button class="btn" id="linkJ">Link para ${RAMA()==='M'?'el jugador':RAMA()==='F'?'la jugadora':'cada ficha'}</button><button class="btn" id="editJ">Editar perfil</button></div>
     </div>
     ${ult?`<div class="pj-radar">${radarEval(ult,promEquipoEval())}<div class="pj-ley"><span><i class="yo"></i>${esc(j.nombre)}</span><span><i class="eq"></i>Promedio plantel</span></div></div>`:''}
@@ -4667,7 +4667,8 @@ async function informeTemporadaPDF(j,opt){opt=opt||{};
   const [foto,esc0]=await Promise.all([fotoCircular(j.foto),escudoPDF(club.escudo)]);
 
   // ---------- datos ----------
-  const jugadosP=SP().filter(p=>p.estado!=='programado').sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  const t152Sin=p=>!!p.importado&&!(p.statsJ&&Object.keys(p.statsJ).length)&&!(p.convocados||[]).length&&!(p.eventos||[]).length,t152N=SP().filter(p=>p.estado!=='programado'&&t152Sin(p)).length,t152B=t152Base(j);
+  const jugadosP=SP().filter(p=>p.estado!=='programado'&&!t152Sin(p)).sort((a,b)=>a.fecha.localeCompare(b.fecha));
   const filas=jugadosP.map(p=>filaPartidoJug(p,j.id));
   const conMin=filas.filter(f=>f.min>0);
   const tot=k=>filas.reduce((a,f)=>a+f[k],0);
@@ -4675,13 +4676,14 @@ async function informeTemporadaPDF(j,opt){opt=opt||{};
   const posConv=filas.filter(f=>f.estado!=='nc').reduce((a,f)=>a+f.posibles,0),posAbs=filas.reduce((a,f)=>a+f.posibles,0);
   const pctMin=posConv?100*st.min/posConv:null,pctAbs=posAbs?100*st.min/posAbs:null;
   const cont={tit:filas.filter(f=>f.estado==='tit').length,sup:filas.filter(f=>f.estado==='sup').length,nc:filas.filter(f=>f.estado==='nc').length};
+  let pctMinB=pctMin,pctAbsB=pctAbs;if(t152B){const b=t152B;st.minDoc=st.min;st.pj+=+b.pj||0;st.min+=+b.min||0;st.gol+=+b.gol||0;st.asis+=+b.asis||0;st.ama+=+b.ama||0;st.roj+=+b.roj||0;st.grec+=+b.gc||0;st.vallas='—';const d=t152Desc(j);if(d.pj)st.pjT='—';if(d.min)st.minT='—';cont.tit+=+b.tit||0;cont.sup+=+b.sup||0;cont.sd=d.pj?t152N:Math.max(0,t152N-(+b.pj||0));pctMinB=null;pctAbsB=null}
   const a=asistJugador(j.id);
   const evs=evalsJugador(j.id),ultEv=evs[evs.length-1],promEv=evs.length?prom(evs.map(e=>promEval(e))):null;
   // plantel
-  const plantel=SJ().map(x=>{const fs=jugadosP.map(p=>filaPartidoJug(p,x.id));const min=fs.reduce((s,f)=>s+f.min,0);const pc=fs.filter(f=>f.estado!=='nc').reduce((s,f)=>s+f.posibles,0);const ev=evalsJugador(x.id);const as=asistJugador(x.id);
-    return {id:x.id,min,pctMin:pc?100*min/pc:null,ev:ev.length?prom(ev.map(e=>promEval(e))):null,ult:ev[ev.length-1]||null,asis:as.t?as.pct:null}});
-  const rankMin=[...plantel].sort((x,y)=>y.min-x.min).findIndex(x=>x.id===j.id)+1,maxMin=Math.max(1,...plantel.map(x=>x.min));
-  const conMinP=plantel.filter(x=>x.min>0),promMin=conMinP.length?prom(conMinP.map(x=>x.min)):null;
+  const plantel=SJ().map(x=>{const fs=jugadosP.map(p=>filaPartidoJug(p,x.id));const t152m=fs.reduce((s,f)=>s+f.min,0),t152b=+((t95B(x)||{}).min)||0,t152x=!!t152Base(x),min=t152m+t152b;const pc=fs.filter(f=>f.estado!=='nc').reduce((s,f)=>s+f.posibles,0);const ev=evalsJugador(x.id);const as=asistJugador(x.id);
+    return {id:x.id,min,minDesc:t152Desc(x).min,pctMin:pc&&!t152x?100*t152m/pc:null,ev:ev.length?prom(ev.map(e=>promEval(e))):null,ult:ev[ev.length-1]||null,asis:as.t?as.pct:null}});
+  const t152K=plantel.filter(x=>!x.minDesc),rankMin=[...t152K].sort((x,y)=>y.min-x.min).findIndex(x=>x.id===j.id)+1,maxMin=Math.max(1,...t152K.map(x=>x.min));
+  const conMinP=plantel.filter(x=>x.min>0&&!x.minDesc),promMin=conMinP.length?prom(conMinP.map(x=>x.min)):null;
   const promPct=conMinP.length?prom(conMinP.map(x=>x.pctMin).filter(v=>v!=null)):null;
   const evP=plantel.filter(x=>x.ev!=null),promEvP=evP.length?prom(evP.map(x=>x.ev)):null;
   const asP=plantel.filter(x=>x.asis!=null),promAsP=asP.length?prom(asP.map(x=>x.asis)):null;
@@ -4717,7 +4719,7 @@ async function informeTemporadaPDF(j,opt){opt=opt||{};
   doc.setFillColor(...C.blanco);doc.circle(W/2,150,30,'F');fotoEn(W/2,150,27.5);doc.setDrawColor(...C.tinta);doc.setLineWidth(.8);doc.circle(W/2,150,27.6,'S');doc.setLineWidth(.2);
   T(22,'bold',C.tinta);doc.text(nombre,W/2,195,{align:'center'});
   T(11.5,'normal',C.gris);doc.text(['#'+dorsal,pos,edad!=null?edad+' años':''].filter(Boolean).join('   ·   '),W/2,204,{align:'center'});
-  const portada=[[st.pj,'Partidos'],[st.min+"'",'Minutos'],esArq?[st.vallas,'Vallas invictas']:[st.gol,'Goles'],[promEv!=null?promEv.toFixed(1):'—','Evaluación'],[a.t?a.pct+'%':'—','Asistencia']];
+  const portada=[[st.pjT||st.pj,'Partidos'],[st.minT||st.min+"'",'Minutos'],esArq?[st.vallas,'Vallas invictas']:[st.gol,'Goles'],[promEv!=null?promEv.toFixed(1):'—','Evaluación'],[a.t?a.pct+'%':'—','Asistencia']];
   {const pw=(W-28-4*4)/5;portada.forEach((d,i)=>{const x=14+i*(pw+4),yy=216;doc.setFillColor(...C.gris2);doc.roundedRect(x,yy,pw,26,2.5,2.5,'F');doc.setFillColor(...C.ama);doc.rect(x+pw/2-6,yy,12,1.1,'F');T(16,'bold',C.tinta);doc.text(String(d[0]),x+pw/2,yy+13,{align:'center'});T(7,'normal',C.gris);doc.text(d[1].toUpperCase(),x+pw/2,yy+20.5,{align:'center',charSpace:.3})})}
   T(8.5,'normal',C.gris);doc.text([club.cuerpoTecnico?'Cuerpo técnico: '+club.cuerpoTecnico:'',hoyTxt].filter(Boolean).join('   ·   '),W/2,262,{align:'center'});
 
@@ -4733,7 +4735,7 @@ async function informeTemporadaPDF(j,opt){opt=opt||{};
   T(8.5,'normal',C.gris);doc.text(j.nacimiento?fl(j.nacimiento):'—',121,y+23);doc.text(j.pie||'—',152,y+23);doc.text(j.altura?j.altura+' cm':'—',175,y+23);
   y+=44;
   y=titulo('Información de partido',y);
-  y=cajas(y,[[st.pj,'Partidos'],...(esArq?[[st.grec,'Goles recibidos'],[st.vallas,'Vallas invictas']]:[[st.gol,'Goles'],[st.asis,'Asist. de gol']]),[st.min,'Minutos'],[st.rec,'Recuperaciones'],[st.ama,'Amarillas'],[st.roj,'Rojas'],[a.t?a.pct+'%':'—','Asist. entrenam.']]);
+  y=cajas(y,[[st.pjT||st.pj,'Partidos'],...(esArq?[[st.grec,'Goles recibidos'],[st.vallas,'Vallas invictas']]:[[st.gol,'Goles'],[st.asis,'Asist. de gol']]),[st.minT||st.min,'Minutos'],[st.rec,'Recuperaciones'],[st.ama,'Amarillas'],[st.roj,'Rojas'],[a.t?a.pct+'%':'—','Asist. entrenam.']]);
   y=titulo('Estadísticas de partidos',y+2);
   if(filas.length){
     card(14,y,W-28,76);T(10,'bold',C.tinta);doc.text('Minutos por partido',W/2,y+8,{align:'center'});
@@ -4743,14 +4745,14 @@ async function informeTemporadaPDF(j,opt){opt=opt||{};
     filas.forEach((f,i)=>{const bx=cx+slot*i+(slot-bw)/2;if(f.min>0){const hh=ch*f.min/maxM;doc.setFillColor(...C.tinta);doc.rect(bx,cy+ch-hh,bw,hh,'F');doc.setFillColor(...C.ama);doc.rect(bx,cy+ch-hh,bw,.9,'F');if(bw>=5){T(5.5,'bold',C.blanco);doc.text(f.min+"'",bx+bw/2,cy+ch-2,{align:'center'})}}else{T(9,'bold',C.gris);doc.text('x',bx+bw/2,cy+ch-1.5,{align:'center'})}
       if(slot>=4.5||i%2===0){T(5.2,'normal',C.gris);doc.text(fc(f.fecha),bx+bw/2,cy+ch+4,{align:'center'});T(5.2,'bold',C.texto);doc.text(r3(f.rival),bx+bw/2,cy+ch+7.5,{align:'center'})}});
     if(conMin.length){const pj=prom(conMin.map(f=>f.min)),yp=cy+ch-ch*pj/maxM;doc.setDrawColor(...C.amaO);doc.setLineWidth(.35);doc.setLineDashPattern([1.2,1],0);doc.line(cx,yp,cx+cw,yp);doc.setLineDashPattern([],0);T(6.5,'bold',C.amaO);doc.text(Math.round(pj)+"' prom.",cx+cw,yp-1.2,{align:'right'})}
-    T(8,'normal',C.gris);doc.text('Minutos totales: '+st.min+'   ·   x = no jugó (no '+conv+' o sin minutos)',W/2,y+72,{align:'center'});
+    T(8,'normal',C.gris);doc.text((st.minT?'Minutos documentados: '+st.minDoc+"'":'Minutos totales: '+st.min)+'   ·   x = no jugó (no '+conv+' o sin minutos)',W/2,y+72,{align:'center'});
     y+=82;
-  }else{T(9,'normal',C.gris);doc.text('Todavía no hay partidos jugados cargados en la app.',14,y+4);y+=12}
+  }else{T(9,'normal',C.gris);if(t152B){const ls=doc.splitTextToSize('Los partidos importados traen solo los totales de la temporada, no el detalle de cada partido. En «Participación», «Sin dato» son partidos de los que no se sabe si jugó o si hubo convocatoria.',W-28);doc.text(ls,14,y+4);y+=8+ls.length*4.2}else{doc.text('Todavía no hay partidos jugados cargados en la app.',14,y+4);y+=12}}
   {const cw3=(W-28-8)/3;
-    const an=[{t:'Participación',seg:[[cont.tit,C.verde],[cont.sup,C.azul],[cont.nc,C.rojo]]},{t:'% minutos jugados',p:pctMin,col:C.azul,sub:'de los minutos en partidos '+conv},{t:'% minutos absolutos',p:pctAbs,col:C.violeta,sub:'de todos los minutos del equipo'}];
-    const totP=cont.tit+cont.sup+cont.nc,pd=n=>totP?Math.round(100*n/totP):0;
+    const an=[{t:'Participación',seg:[[cont.tit,C.verde],[cont.sup,C.azul],[cont.nc,C.rojo],[cont.sd||0,C.gris]]},{t:'% minutos jugados',p:pctMinB,col:C.azul,sub:'de los minutos en partidos '+conv},{t:'% minutos absolutos',p:pctAbsB,col:C.violeta,sub:'de todos los minutos del equipo'}];
+    const totP=cont.tit+cont.sup+cont.nc+(cont.sd||0),pd=n=>totP?Math.round(100*n/totP):0;
     an.forEach((q,i)=>{const x=14+i*(cw3+4);card(x,y,cw3,66);T(10,'bold',C.tinta);doc.text(q.t,x+cw3/2,y+8,{align:'center'});const cxx=x+cw3/2,cyy=y+30;
-      if(q.seg){dona(cxx,cyy,16,10,q.seg);[['Titular',cont.tit,C.verde],['Suplente',cont.sup,C.azul],['No '+conv,cont.nc,C.rojo]].forEach((l,k)=>{const lx=x+4+(k%2)*(cw3/2-2),ly=y+54+Math.floor(k/2)*5.5;doc.setFillColor(...l[2]);doc.circle(lx+1,ly-1,1,'F');T(7,'bold');doc.text(pd(l[1])+'%',lx+3,ly);T(7,'normal',C.gris);doc.text(l[0],lx+4+doc.getTextWidth(pd(l[1])+'% '),ly)})}
+      if(q.seg){dona(cxx,cyy,16,10,q.seg);[['Titular',cont.tit,C.verde],['Suplente',cont.sup,C.azul],['No '+conv,cont.nc,C.rojo]].concat(cont.sd?[['Sin dato',cont.sd,C.gris]]:[]).forEach((l,k)=>{const lx=x+4+(k%2)*(cw3/2-2),ly=y+54+Math.floor(k/2)*5.5;doc.setFillColor(...l[2]);doc.circle(lx+1,ly-1,1,'F');T(7,'bold');doc.text(pd(l[1])+'%',lx+3,ly);T(7,'normal',C.gris);doc.text(l[0],lx+4+doc.getTextWidth(pd(l[1])+'% '),ly)})}
       else{const p=q.p==null?0:Math.max(0,Math.min(100,q.p));dona(cxx,cyy,16,10,[[p,q.col],[100-p,C.claro]]);T(11,'bold',C.tinta);doc.text(q.p==null?'—':q.p.toFixed(1)+'%',cxx,y+54,{align:'center'});T(7,'normal',C.gris);doc.text(q.sub,cxx,y+59.5,{align:'center',maxWidth:cw3-6})}});
   }
 
@@ -4772,8 +4774,8 @@ async function informeTemporadaPDF(j,opt){opt=opt||{};
     });
     y+=67;}
   y=titulo('Comparación con el plantel',y);
-  y=barraComp(y+2,'Minutos jugados (puesto '+rankMin+' de '+SJ().length+' en el plantel)',st.min+"'",100*st.min/maxMin,promMin!=null?100*promMin/maxMin:null,'Prom. plantel '+Math.round(promMin||0)+"'",C.azul);
-  if(pctMin!=null)y=barraComp(y,'Minutos sobre los posibles ('+conv+')',Math.round(pctMin)+'%',pctMin,promPct,'Prom. plantel '+Math.round(promPct||0)+'%',pctMin>=60?C.verde:pctMin>=25?C.azul:C.rojo);
+  if(st.minT){T(9,'normal',C.gris);doc.text('Minutos jugados: el total de la temporada no se conoce (el archivo importado no trae minutos).',14,y+6);y+=12}else y=barraComp(y+2,'Minutos jugados (puesto '+rankMin+' de '+t152K.length+(t152K.length<plantel.length?', solo con total conocido':' en el plantel')+')',st.min+"'",100*st.min/maxMin,promMin!=null?100*promMin/maxMin:null,'Prom. plantel '+Math.round(promMin||0)+"'",C.azul);
+  if(pctMinB!=null)y=barraComp(y,'Minutos sobre los posibles ('+conv+')',Math.round(pctMin)+'%',pctMin,promPct,'Prom. plantel '+Math.round(promPct||0)+'%',pctMin>=60?C.verde:pctMin>=25?C.azul:C.rojo);
   if(promEv!=null)y=barraComp(y,'Evaluación promedio (escala 1 a 10)',promEv.toFixed(1),promEv*10,promEvP!=null?promEvP*10:null,'Prom. plantel '+(promEvP||0).toFixed(1),promEv>=7?C.verde:C.azul);
   if(a.t)y=barraComp(y,'Asistencia a entrenamientos y partidos',a.pct+'%',a.pct,promAsP,'Prom. plantel '+Math.round(promAsP||0)+'%',a.pct>=70?C.verde:a.pct>=40?C.naranja:C.rojo);
   if(a.t){
@@ -13001,10 +13003,12 @@ function t151Pos(c,largo){const x=T151_POS[c];if(!x)return esc(c);if(!largo)retu
 function t151Siglas(t){if(typeof t!=='string'||!t)return t;
   return t.replace(/\b([A-Za-zÑñ])\.([A-Za-zÑñ])\.(?:([A-Za-zÑñ])\.?)?(?:([A-Za-zÑñ])\.?)?(?![A-Za-zÑñ])/g,(m,...g)=>g.slice(0,4).filter(x=>typeof x==='string'&&x).map(x=>x.toUpperCase()+'.').join(''))
    .replace(/\b(Afa|Uai|Fifa|Conmebol|Lcf|Lrf|Cafi|Caba|Fc|Sat)\b/g,m=>m.toUpperCase())}
-function t151ArcoJ(j){const b=t95B(j)||{};let gc=+b.gc||0,vallas=0;
-  [...SP()].filter(p=>p.estado==='finalizado').forEach(p=>{const x=p.statsJ&&p.statsJ[j.id];if(x){if(+x.min>0){const g=+x.gc||0;gc+=g;if(!g&&p.golesC!=null&&p.golesC!==''&&+p.golesC===0)vallas++}return}const conv=(p.convocados||[]).includes(j.id),min=conv?minutosJugados(p,j.id):0;if(!(min>0))return;
-    if((p.eventos||[]).some(e=>e.tipo==='golRival')){const iv=intervalosJug(p,j.id),g=p.eventos.filter(e=>e.tipo==='golRival'&&iv.some(([a,z])=>e.min>a&&e.min<=z)).length;gc+=g;if(!g&&min>=minutoFinal(p)-1)vallas++}else if(p.golesC!=null&&!p.importado){gc+=p.golesC;if(p.golesC===0)vallas++}});
-  return {gc,vallas}}
+function t152Desc(j){const b=t152Base(j)||{};return {pj:!(+b.pj>0)&&+b.min>0,min:!(+b.min>0)&&+b.pj>0}}
+function t152Base(j){const b=t95B(j);return b&&['pj','min','gol','asis','gc','ama','roj','tit','sup'].some(k=>+b[k]>0)?b:null}
+function t151ArcoJ(j){const b=t95B(j)||{};let gc=+b.gc||0,vallas=0,sabe=0;
+  [...SP()].filter(p=>p.estado==='finalizado').forEach(p=>{const x=p.statsJ&&p.statsJ[j.id];if(x){if(+x.min>0){const g=+x.gc||0;gc+=g;if(p.golesC!=null&&p.golesC!==''){sabe++;if(!g&&+p.golesC===0)vallas++}}return}const conv=(p.convocados||[]).includes(j.id),min=conv?minutosJugados(p,j.id):0;if(!(min>0))return;
+    if((p.eventos||[]).some(e=>e.tipo==='golRival')){const iv=intervalosJug(p,j.id),g=p.eventos.filter(e=>e.tipo==='golRival'&&iv.some(([a,z])=>e.min>a&&e.min<=z)).length;gc+=g;sabe++;if(!g&&min>=minutoFinal(p)-1)vallas++}else if(p.golesC!=null&&!p.importado){gc+=p.golesC;sabe++;if(p.golesC===0)vallas++}});
+  return {gc,vallas:t152Base(j)?null:vallas}}
 /* #agenda vieja: se corrige antes de que la app lea la dirección */
 try{if(/^#agenda$/.test(location.hash))history.replaceState(history.state,'','#calendario')}catch(e){}
 VISTAS.agenda=function(el){if(el)el.innerHTML='';try{history.replaceState(history.state,'','#calendario')}catch(e){}setTimeout(()=>ir('calendario'),0)};
