@@ -1139,6 +1139,141 @@ button.t89-card{cursor:pointer}button.t89-card:hover{border-color:#3B82F6}
 .t189-op svg{width:34px;height:22px}
 .t189-no{align-self:center;background:none;border:0;color:rgba(255,255,255,.6);font:500 11.5px inherit;cursor:pointer;padding:2px 6px;text-decoration:underline}
 .t189-no:hover{color:#fff}
+</style>
+<style id="t191-css">
+.t191{--g:16px;display:flex;flex-direction:column;gap:var(--g);font-family:var(--f-t);font-size:15px;--t191a:var(--tinta);--t191sel:var(--tinta)}
+:root[data-theme="dark"] .t191{--t191a:#FFD400;--t191sel:#FFD400}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .t191{--t191a:#FFD400;--t191sel:#FFD400}}
+.t191 .t191-c{background:var(--carta);border:1px solid var(--linea);border-radius:14px;padding:18px;min-width:0;box-shadow:0 1px 2px rgba(17,17,16,.04),0 6px 18px rgba(17,17,16,.04)}
+:root[data-theme="dark"] .t191 .t191-c{box-shadow:none}
+.t191 .t191-k{font-size:11.5px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--sub)}
+.t191 .t191-k.a{color:var(--t191a)}
+.t191 .t191-cb{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.t191 .sub{color:var(--sub)}
+.t191 .btn .t83-ico{margin-right:6px}
+.t191 .btn{min-height:44px}.t191 .btn.chico{min-height:38px}
+/* franja de marca */
+.t191-hero{--tinta:#EEEBE3;--sub:#A7A194;--linea:#34322D;--carta:#1F1E1B;--carta2:#26251F;--t191a:#FFD400;background:#141412;color:#EEEBE3;border-radius:16px;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+:root[data-theme="dark"] .t191-hero{background:#0A0B0D;border:1px solid #232830}
+.t191-hero .btn{color:#EEEBE3;background:#1F1E1B;border-color:#34322D}
+.t191-hero .btn.pri{background:#FFD400;border-color:#FFD400;color:#111}
+.t191-cuenta{display:flex;align-items:baseline;gap:14px;margin-top:6px;flex-wrap:wrap}
+.t191-cuenta .n{font:400 56px/.9 Anton,var(--f-x),Impact,sans-serif;color:#FFD400}
+.t191-cuenta .t{font:400 30px/1 Anton,var(--f-x),Impact,sans-serif;text-transform:uppercase}
+.t191-vs{margin-top:8px;color:#A7A194;font-size:15px}.t191-vs b{color:#EEEBE3}
+.t191-acc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.t191-ic{width:42px;height:42px;padding:0!important;justify-content:center}
+.t191-ic .t83-ico{margin:0!important}
+/* semana */
+.t191-sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
+.t191-dia{border:1px solid var(--linea);border-radius:11px;padding:8px 4px 8px;background:var(--carta2);display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;color:var(--tinta);cursor:pointer;min-width:0;text-align:center}
+.t191-dia:hover{border-color:var(--sub)}
+.t191-dia.sel{border:2px solid var(--t191sel);padding:7px 3px 7px}
+.t191-dia.hoy .mdk{color:var(--t191a)}
+.t191-dia .mdk{font:400 17px/1 Anton,var(--f-x),Impact,sans-serif;letter-spacing:.02em}
+.t191-dia .col{height:110px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid var(--linea);padding:0 18%}
+.t191-dia .pt.t181-mb{display:flex;flex-direction:column-reverse;width:100%;border-radius:6px 6px 2px 2px;overflow:hidden;gap:0}
+.t191-dia .pt.t181-mb i{display:block;width:100%;min-height:3px;border:0;border-radius:0}
+.t191-dia .vac{width:100%;height:4px;border-radius:2px;background:var(--linea)}
+.t191-dia .bp{width:100%;height:100%;border-radius:6px 6px 2px 2px;background:repeating-linear-gradient(135deg,var(--equ,#FF6B2C) 0 7px,color-mix(in srgb,var(--equ,#FF6B2C) 82%,#000) 7px 13px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden}
+.t191-dia .bp b{font:400 16px/1 Anton,var(--f-x),Impact,sans-serif}.t191-dia .bp small{font-size:10px;font-weight:600;line-height:1.1;padding:0 2px;word-break:break-word}
+.t191-dia.par{background:color-mix(in srgb,var(--equ,#FF6B2C) 10%,var(--carta2));border-color:var(--equ,#FF6B2C)}
+.t191-dia.par.sel{border-color:var(--t191sel)}
+.t191-dia .d1{font-size:12px;color:var(--sub);font-weight:600;white-space:nowrap}
+.t191-dia .mm{font-size:12px;font-weight:700}
+.t191-dia .es{display:flex;align-items:center;justify-content:center;gap:5px;font-size:0;min-height:16px}.t191-dia .es .t191-hoyb{font-size:10px}.t191-dia .es .sub{font-size:12px}
+.t191-pista{margin:10px 0 0;font-size:12px;color:var(--sub)}.t191-pista2{display:none;margin:4px 0 0;font-size:11px;line-height:1.2;color:var(--sub);text-align:center}
+.t191-ley{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--sub)}.t191-ley span{display:inline-flex;align-items:center;gap:6px}
+.t191-pt{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.t191-hoyb{background:#FFD400;color:#111;font-weight:700;font-size:11px;letter-spacing:.08em;padding:2px 7px;border-radius:5px}
+.t191-desl{display:none}
+/* principal */
+.t191-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--g);align-items:start}
+.t191-mc{grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr)}.t191-main.solo{grid-template-columns:minmax(0,1fr)}
+.t191-col{display:flex;flex-direction:column;gap:var(--g);min-width:0}
+.t191-tit{font:400 32px/1 Anton,var(--f-x),Impact,sans-serif;text-transform:uppercase;margin-top:6px;overflow-wrap:anywhere}
+.t191-num{font:400 30px/1 Anton,var(--f-x),Impact,sans-serif;color:var(--t191a)}
+.t191-hg{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.t191-pz{position:relative;border-radius:12px;overflow:hidden;align-self:center;max-width:100%;line-height:0}
+.t191-pz svg{display:block;width:auto;max-width:100%;height:clamp(280px,calc(100vh - 480px),460px)}
+.t191-l2{display:none}
+.t191-pzc{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
+.t191-pzc button{background:rgba(0,0,0,.66);color:#fff;border:0;border-radius:9px;padding:7px 12px;font:600 13px var(--f-t);display:flex;gap:6px;align-items:center;cursor:pointer;min-height:36px}
+.t191-pzc .t83-ico{width:15px;height:15px;margin:0}
+.t191-pzb{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(0,0,0,.3)}.t191-pzb i{display:block;height:100%;background:#FFD400;width:0}
+.t191-tas{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.t191-ta{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--linea);border-radius:10px;padding:6px 10px 6px 6px;background:var(--carta2);font:inherit;color:var(--tinta);cursor:pointer;min-width:0}
+.t191-ta.on{border:2px solid var(--t191sel);padding:5px 9px 5px 5px}
+.t191-ta .g{width:50px;height:44px;flex:none;border-radius:6px;overflow:hidden;background:var(--cesped);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.t191-ta .g svg{height:100%;width:auto;display:block}
+.t191-ta span{display:flex;flex-direction:column;min-width:0}
+.t191-ta b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t191-ta small{color:var(--sub);font-size:12px}
+.t191-bts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.t191-vac{padding:34px 18px;text-align:center;color:var(--sub);border:1px dashed var(--linea);border-radius:12px;margin-top:14px}
+.t191-vac .t191-bts{justify-content:center}
+/* avisos */
+.t191-ai{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--linea)}
+.t191-ai .tx{flex:1;min-width:0}.t191-ai .tx b{display:block;font-size:14px;line-height:1.25}.t191-ai .tx small{color:var(--sub);font-size:12.5px}
+.t191-x{width:32px;height:32px;border-radius:8px;border:0;background:none;color:var(--tenue);display:grid;place-items:center;flex:none;cursor:pointer}
+.t191-x:hover{background:var(--carta2);color:var(--tinta)}.t191-x .t83-ico{margin:0}
+.t191-nro{background:color-mix(in srgb,#D0402F 15%,transparent);color:#D0402F;font-weight:700;font-size:12px;border-radius:20px;padding:2px 9px}
+.t191-ok{padding:14px 0 4px;color:var(--sub);display:flex;gap:10px;align-items:center}
+.t191-mas{color:var(--sub);font-size:12.5px;padding-top:8px;border-top:1px solid var(--linea)}
+/* camino */
+.t191-b5{height:6px;background:var(--carta2);border-radius:4px;overflow:hidden;margin-top:10px}.t191-b5 i{display:block;height:100%;background:#FFD400}
+.t191-cam{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.t191-paso{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:20px;border:1px solid var(--linea);font:600 13px var(--f-t);background:var(--carta2);color:var(--tinta);cursor:pointer;min-height:36px}
+.t191-paso .ck{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;flex:none}
+.t191-paso.si .ck{background:#16A34A;color:#fff}.t191-paso.no .ck{border:2px solid var(--tenue)}.t191-paso.no{color:var(--sub)}
+.t191-paso em{font-style:normal;color:var(--sub);font-weight:500}
+/* coordinación */
+.t191-tabs{display:flex;gap:4px;background:var(--carta2);padding:4px;border-radius:11px;border:1px solid var(--linea)}
+.t191-tabs button{padding:8px 16px;border-radius:8px;font:600 14px var(--f-t);color:var(--sub);background:none;border:0;cursor:pointer;min-height:36px}
+.t191-tabs button.on{background:var(--carta);color:var(--tinta)}
+.t191-hero .t191-tabs{background:#26251F;border-color:#34322D}.t191-hero .t191-tabs button.on{background:#3A3832;color:#fff}
+.t191-tw{overflow-x:auto}
+.t191 table{width:100%;border-collapse:separate;border-spacing:0;min-width:620px}.t191 .t191-tw td,.t191 .t191-tw th{text-align:left!important;background:none}.t191 .t191-tw td:last-child{white-space:nowrap}
+.t191 th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);text-align:left;padding:0 6px 10px;font-weight:700}
+.t191 td{padding:12px 6px;border-top:1px solid var(--linea);font-size:14px;vertical-align:middle}
+.t191 td.n b{display:block;font-size:15px}
+.t191 tr.f{cursor:pointer}.t191 tr.f:hover td{background:var(--carta2)}
+.t191-e{white-space:nowrap;display:inline-flex;align-items:center;font-weight:600;padding:5px 10px;border-radius:20px;font-size:13px}
+.t191-e.ok{background:color-mix(in srgb,#16A34A 15%,transparent);color:#15803D}.t191-e.me{background:color-mix(in srgb,#E0A400 18%,transparent);color:#A16207}
+.t191-e.ma{background:color-mix(in srgb,#D0402F 15%,transparent);color:#B91C1C}.t191-e.no{background:var(--carta2);color:var(--sub)}
+:root[data-theme="dark"] .t191-e.ok{color:#4ADE80}:root[data-theme="dark"] .t191-e.me{color:#FBBF24}:root[data-theme="dark"] .t191-e.ma{color:#F87171}
+.t191-k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
+.t191-big{font:400 36px/1 Anton,var(--f-x),Impact,sans-serif;margin-top:8px}
+.t191-cat{display:none;flex-direction:column;gap:12px}
+.t191-ct{text-align:left;font:inherit;color:var(--tinta);cursor:pointer}
+.t191-cg{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:12px}.t191-cg2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.t191-ct{padding:12px 14px!important}
+.t191-pr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--linea)}
+/* ajustes */
+.t191-sw{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--linea)}
+.t191-sw:first-child{border-top:0}.t191-sw small{display:block;color:var(--sub);font-size:13px}
+@media (min-width:1081px){
+ .t191-dd{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);grid-template-areas:"card sem" "card side";grid-template-rows:auto 1fr}
+ .t191-a-sem{grid-area:sem;min-width:0}.t191-a-card{grid-area:card}.t191-a-side{grid-area:side}
+
+ .t191-hg{display:grid;grid-template-columns:auto minmax(190px,1fr);align-items:start}.t191-hg .t191-pz{align-self:start}.t191-hg .t191-tas{grid-template-columns:minmax(0,1fr)}.t191-hg>.t191-vac{grid-column:1/-1}}
+@media (max-width:1080px){.t191-main{grid-template-columns:minmax(0,1fr)}.t191-k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.t191-hero{flex-direction:column;align-items:stretch}.t191-acc{justify-content:flex-start}}
+@media (max-width:640px){
+ .t191{--g:12px}.t191 .t191-c{padding:14px}.t191-hero{padding:18px 16px}
+ .t191-cuenta .n{font-size:42px}.t191-cuenta .t{font-size:20px}.t191-hero{gap:12px;padding:14px 14px}.t191-vs{font-size:14px;margin-top:4px}
+ .t191-acc{flex-wrap:nowrap}.t191-acc .btn:not(.t191-ic){padding:8px 10px;font-size:14px}.t191-l1{display:none}.t191-l2{display:inline}
+ .t191-bts{flex-wrap:nowrap}.t191-bts .btn.pri{flex:1}.t191-bts .btn:not(.pri) span{display:none}.t191-bts .btn:not(.pri){width:48px;padding:0;justify-content:center}.t191-bts .btn:not(.pri) .t83-ico{margin:0}
+ .t191-pz{align-self:stretch}.t191-pz svg{width:100%;height:auto;max-height:none}
+ .t191-dia{min-height:88px}
+ .t191-acc .btn:not(.t191-ic){flex:1 1 auto}
+ .t191-sem{gap:4px;margin-top:4px}.t191-dia{padding:4px 2px 4px}.t191-dia .col{height:44px}.t191-dia{gap:2px}.t191-ley{display:none}.t191-pista{display:none}.t191-pista2{display:block}.t191-dia .mdk{font-size:14px}.t191-dia .mm{display:none}.t191-dia .es{font-size:0}.t191-dia .es .t191-pt{width:9px;height:9px}.t191-dia .t191-hoyb{font-size:9.5px;padding:1px 4px}.t191-dia .bp small{display:none}
+ .t191-semc{padding:6px 10px!important}
+
+ .t191-tit{font-size:22px}.t191-acc [data-t191ay]{display:none}
+ .t191-tas{grid-template-columns:minmax(0,1fr)}
+ .t191-tw{display:none}.t191-cat{display:flex}
+}
+@media (prefers-reduced-motion:reduce){.t191 *{transition:none!important}}
 </style></head>
 <body>
 <title>METODIKA CLUBES</title>
@@ -4036,7 +4171,7 @@ function panelCarga(){
   if(!sem.some(x=>x.v))return '';
   return `<div class="grilla g2" style="margin-bottom:16px"><div class="panel"><div class="panel-cab"><h3>Carga de entrenamiento</h3><span class="chip ${cEq}" style="margin-left:auto" title="${esc(dEq)}">${eq.r!=null?'Relación '+eq.r.toFixed(2).replace('.',',')+' · '+tEq:tEq}</span></div>${barras(sem,{unidad:' UA',color:'var(--bronce)'})}<p class="sub" style="font-size:12.5px;margin:8px 0 0">Carga = RPE × minutos de cada sesión. La relación compara esta semana con el promedio de las últimas 4 (ideal entre 0,8 y 1,3).</p></div>
     <div class="panel"><div class="panel-cab"><h3>Alertas de carga</h3><span class="chip ${alertas.length?'aviso':'ok'}" style="margin-left:auto">${alertas.length?alertas.length+' para mirar':'Sin alertas'}</span></div>
-      ${bienAl.length?`<div style="background:#FFE3DE;border-radius:8px;padding:8px 10px;font-size:13.5px;margin-bottom:10px"><b>Bienestar (últimos días)</b><br>${bienAl.map(x=>''+esc(x.j.nombre+' '+x.j.apellido)+': '+esc(x.a.join(', '))+' <span class="sub">('+fCorta(x.f)+')</span>').join('<br>')}</div>`:''}
+      ${bienAl.length&&tieneSens('salud')?`<div style="background:#FFE3DE;border-radius:8px;padding:8px 10px;font-size:13.5px;margin-bottom:10px"><b>Bienestar (últimos días)</b><br>${bienAl.map(x=>''+esc(x.j.nombre+' '+x.j.apellido)+': '+esc(x.a.join(', '))+' <span class="sub">('+fCorta(x.f)+')</span>').join('<br>')}</div>`:''}
       ${alertas.length?`<div class="lista">${alertas.map(x=>`<div class="fila click" data-jug="${x.j.id}">${avatar(x.j)}<div style="flex:1;min-width:0"><b>${esc(x.j.nombre+' '+x.j.apellido)}</b><div class="sub" style="font-size:13px">${x.r>1.5?'Subió mucho la carga esta semana':'Bajó mucho la carga: cuidado al volver'}</div></div><span class="chip ${x.r>1.5?'mal':'aviso'}">${x.r.toFixed(2).replace('.',',')}</span></div>`).join('')}</div>`:'<div class="vacio">Nadie subió ni bajó la carga de golpe esta semana.</div>'}
       <p class="sub" style="font-size:12.5px;margin:8px 0 0">Se calcula con la asistencia, el RPE de cada sesión y los minutos de partido${SS().some(s=>s.rpeReal)?' (y el RPE que cargan '+J('pl')+')':''}.</p></div></div>`;
 }
@@ -11499,7 +11634,7 @@ function t121EnLesion(){const hoy=iso(HOY),L=[];SS().forEach(x=>{const r=S.asist
 function t124Datos(){
   const t121L=t121EnLesion();
   const hace3=sumarDias(HOY,-3),bien={};[...SS()].filter(s=>s.bienestar&&deIso(s.fecha)>=hace3).sort((a,b)=>b.fecha.localeCompare(a.fecha)).forEach(s=>Object.entries(s.bienestar).forEach(([k,v])=>{if(!bien[k])bien[k]={a:alertasBien(v),f:s.fecha}}));
-  const filas=SJ().map(j=>{const fn=(d0,d1)=>cargaJugadorEntre(j.id,d0,d1),x=acwr(fn);const r=x.cr>0?x.r:null;const est=t121L.has(j.id)?-1:r==null?0:r>1.5?3:(r>1.3||r<.8)?2:1;return {j,...x,r,est,sem:cargaSemanas(fn),b:bien[j.id],mo:monotonia(fn)}})
+  const filas=SJ().map(j=>{const fn=(d0,d1)=>cargaJugadorEntre(j.id,d0,d1),x=acwr(fn);const r=x.cr>0?x.r:null;const est=t121L.has(j.id)?-1:r==null?0:r>1.5?3:(r>1.3||r<.8)?2:1;return {j,...x,r,est,sem:cargaSemanas(fn),b:(tieneSens('salud')?bien[j.id]:undefined),mo:monotonia(fn)}})
     .sort((a,b)=>(a.est===-1)-(b.est===-1)||(b.est===3)-(a.est===3)||((b.b&&b.b.a.length?1:0)-(a.b&&a.b.a.length?1:0))||b.est-a.est||(b.r||0)-(a.r||0));
   const sem0=cargaSemanas(cargaEquipoEntre),k0=Math.max(0,Math.min(5,sem0.findIndex(x=>x)<0?5:sem0.findIndex(x=>x)));
   const semEq=sem0.slice(k0),eq=acwr(cargaEquipoEntre),moEq=monotonia(cargaEquipoEntre);
@@ -11586,7 +11721,7 @@ async function t124XLS(btn){const tx0=btn&&btn.innerHTML;if(btn){btn.disabled=tr
 VISTAS.cargas=el=>{
   const t121L=t121EnLesion(),t121K=(()=>{const k=cargaSemanas(cargaEquipoEntre).findIndex(x=>x);return k>0?k:0})();
   const hace3=sumarDias(HOY,-3),bien={};[...SS()].filter(s=>s.bienestar&&deIso(s.fecha)>=hace3).sort((a,b)=>b.fecha.localeCompare(a.fecha)).forEach(s=>Object.entries(s.bienestar).forEach(([k,v])=>{if(!bien[k])bien[k]={a:alertasBien(v),f:s.fecha}}));
-  const filas=SJ().map(j=>{const fn=(d0,d1)=>cargaJugadorEntre(j.id,d0,d1),x=acwr(fn);const r=x.cr>0?x.r:null;const est=t121L.has(j.id)?-1:r==null?0:r>1.5?3:(r>1.3||r<.8)?2:1;return {j,...x,r,est,sem:cargaSemanas(fn).slice(t121K),b:bien[j.id],mo:monotonia(fn)}})
+  const filas=SJ().map(j=>{const fn=(d0,d1)=>cargaJugadorEntre(j.id,d0,d1),x=acwr(fn);const r=x.cr>0?x.r:null;const est=t121L.has(j.id)?-1:r==null?0:r>1.5?3:(r>1.3||r<.8)?2:1;return {j,...x,r,est,sem:cargaSemanas(fn).slice(t121K),b:(tieneSens('salud')?bien[j.id]:undefined),mo:monotonia(fn)}})
     .sort((a,b)=>(a.est===-1)-(b.est===-1)||(b.est===3)-(a.est===3)||((b.b&&b.b.a.length?1:0)-(a.b&&a.b.a.length?1:0))||b.est-a.est||(b.r||0)-(a.r||0));
   const n=k=>filas.filter(f=>f.est===k).length,nb=filas.filter(f=>f.b&&f.b.a.length).length;
   const eq=acwr(cargaEquipoEntre),[tEq,cEq]=estadoCarga(eq.r),moEq=monotonia(cargaEquipoEntre);
@@ -11603,7 +11738,7 @@ VISTAS.cargas=el=>{
     <div class="cg-k t121-les"><b>${n(-1)}</b><span>Lesión / Kine</span><i>${n(-1)?esc(filas.filter(f=>f.est===-1).map(f=>(f.j.nombre||'')[0]+'. '+f.j.apellido).join(', ')):gRama('Ninguna en este momento','Ninguno en este momento','Nadie en este momento')}</i></div>
   </div>
   <div class="cg-avisos" role="list" aria-label="Otros avisos">
-    <div class="cg-av" role="listitem"><b>${nb}</b><span><strong>Alertas de bienestar</strong>Lo que respondieron en los últimos 3 días (dolor, cansancio, sueño, ánimo)</span></div>
+    <div class="cg-av" role="listitem"><b>${tieneSens('salud')?nb:'—'}</b><span><strong>Alertas de bienestar</strong>Lo que respondieron en los últimos 3 días (dolor, cansancio, sueño, ánimo)</span></div>
     <div class="cg-av" role="listitem"><b>${nMol}</b><span><strong>Con molestia</strong>Estado marcado por el cuerpo técnico en su ficha</span></div>
     <div class="cg-av ${sinRpe?'pend':''}" role="listitem"><b>${sinRpe}</b><span><strong>Sesiones sin RPE</strong>Últimos 7 días: sin RPE la carga de ese día cuenta como 0</span></div>
   </div>
@@ -17550,6 +17685,217 @@ document.addEventListener('pointerup',()=>{const D=T189_D;T189_D=null;if(!D||!t1
     const e=PZ.elementos.find(x=>x.id===id),p0=posEn(PZ,e,FR-1);return Math.hypot(q[0]-p0[0],q[1]-p0[1])>1});
   if(mov)t189Mostrar(mov[0],FR)}catch(e){}},0)});
 document.addEventListener('change',ev=>{if(ev.target&&ev.target.id==='t189Preg'){t189SetPregunta(ev.target.checked);aviso(ev.target.checked?t189T('Listo: al soltar la pelota se pregunta el tipo de pase','Pronto: ao soltar a bola pergunta o tipo de passe','Done: asks the pass type when dropping the ball'):t189T('Listo: no se pregunta más','Pronto: não pergunta mais','Done: won\'t ask again'))}});
+
+;/* t191 · nuevo Inicio «La semana del partido» (ver parteW.py) */
+var T191CK='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+var T191={dia:null,sid:null,i:0,play:null,raf:0,tab:'sem'};
+function t191T(a,b,c){return typeof tr3==='function'?tr3(a,b,c):a}
+function t191Cfg(){let c={};try{c=JSON.parse(localStorage.getItem('mtk_t191_cfg')||'{}')||{}}catch(e){}return {av:c.av!==false,anim:c.anim!==false}}
+function t191SetCfg(k,v){const c=t191Cfg();c[k]=v;try{localStorage.setItem('mtk_t191_cfg',JSON.stringify(c))}catch(e){}}
+function t191KOc(){return 'mtk_t191_oc_'+((typeof CLUB!=='undefined'&&CLUB)||'local')+'_'+(typeof catAct==='function'?catAct():'')}
+function t191Oc(){try{return JSON.parse(localStorage.getItem(t191KOc())||'{}')||{}}catch(e){return {}}}
+function t191Cerrar(id){const o=t191Oc();o[id]=iso(HOY);try{localStorage.setItem(t191KOc(),JSON.stringify(o))}catch(e){}}
+function t191Ocu(o,id){return !!(o[id]&&diasEntre(o[id],iso(HOY))<7)}
+function t191Reabrir(){try{localStorage.removeItem(t191KOc())}catch(e){}}
+function t191Nom(j){return ((j.nombre||'')+' '+(j.apellido||'')).trim()+(j.numero?' ('+j.numero+')':'')}
+function t191DiaN(f){const d=deIso(f);return [t191T('Lunes','Segunda','Monday'),t191T('Martes','Terça','Tuesday'),t191T('Miércoles','Quarta','Wednesday'),t191T('Jueves','Quinta','Thursday'),t191T('Viernes','Sexta','Friday'),t191T('Sábado','Sábado','Saturday'),t191T('Domingo','Domingo','Sunday')][(d.getDay()+6)%7]}
+function t191TitS(s){return String(tituloSes(s)||'').replace(/^MD[+\-]?\d*\s*·\s*/,'')||tituloSes(s)}
+function t191HayA(p){const a=p&&p.aline;return !!(a&&Array.isArray(a.slots)&&a.slots.filter(Boolean).length>=5)}
+function t191Inf(p){const i=p&&p.informe;if(!i)return false;if(i.sistema||(i.fortTags||[]).length||(i.debTags||[]).length)return true;if((i.once||[]).some(o=>o&&(o.nom||o.n)))return true;return Object.entries(i).some(([k,v])=>typeof v==='string'&&v.trim()&&k!=='sistema')}
+function t191Abp(p){return (p&&p.pizarras||[]).map(id=>S.pizarras.find(z=>z.id===id)).filter(z=>z&&z.categoria==='ABP').length}
+function t191Nueva(f){if(typeof t65NuevaSesion==='function')t65NuevaSesion(f);else ir('planificacion')}
+function t191IrP(p,tab){tabPartido=tab;ir('partido',p.id)}
+/* días hábiles sin sesión donde el equipo suele entrenar (entrenó ese día de la semana en las 2 semanas anteriores) */
+function t191DiasSin(dias,p){const hoyI=iso(HOY),lim=p?p.fecha:iso(dias[6]),out=[];
+  dias.forEach(d=>{const f=iso(d),wd=(d.getDay()+6)%7;if(f<hoyI||f>=lim||wd>4)return;if(SS().some(x=>x.fecha===f)||SP().some(x=>x.fecha===f))return;
+    const a=iso(sumarDias(d,-7)),b=iso(sumarDias(d,-14));if(SS().some(x=>x.fecha===a)&&SS().some(x=>x.fecha===b))out.push(f)});return out}
+function t191Avisos(rol,dias,p){const L=[],hoyI=iso(HOY),hace3=iso(sumarDias(HOY,-3)),hace2=iso(sumarDias(HOY,-2)),sal=tieneSens('salud'),pl=RAMA()==='M';
+  const jugs=n=>n===1?J('sg'):J('pl');
+  /* bienestar (solo con permiso de salud) */
+  if(sal){const al=[];SS().filter(s=>s.fecha<=hoyI&&s.fecha>=hace2&&s.bienestar).sort((a,b)=>b.fecha.localeCompare(a.fecha)).forEach(s=>Object.entries(s.bienestar).forEach(([k,v])=>{const j=jugador(k),a=alertasBien(v);if(j&&a.length&&!al.some(x=>x.j.id===k))al.push({j,a,s})}));
+    if(al.length===1)L.push({id:'bien:'+al[0].s.id+':'+al[0].j.id,c:'#D0402F',t:t191Nom(al[0].j)+' · '+al[0].a.join(', '),s:t191T('Lo marcó en el bienestar del ','Marcou no bem-estar de ','Reported in wellness on ')+fFecha(al[0].s.fecha),b:t191T('Ver','Ver','View'),f:()=>verSesion(al[0].s.id),o:1});
+    else if(al.length>1)L.push({id:'bien:'+al.map(x=>x.j.id).sort().join(','),c:'#D0402F',t:al.length+' '+jugs(2)+' '+t191T('con alertas en el bienestar','com alertas no bem-estar','with wellness alerts'),s:al.slice(0,3).map(x=>t191Nom(x.j)).join(', ')+(al.length>3?'…':''),b:t191T('Ver','Ver','View'),f:()=>verSesion(al[0].s.id),o:1})}
+  /* no disponibles */
+  const nd=SJ().filter(j=>noDisp(j));
+  if(nd.length)L.push({id:'nd:'+nd.map(j=>j.id).sort().join(','),c:'#E0A400',t:nd.length===1?t191Nom(nd[0])+' '+t191T(pl?'no está disponible':'no está disponible','não está disponível','is not available'):nd.length+' '+jugs(2)+' '+t191T(pl?'no disponibles':'no disponibles','indisponíveis','not available'),s:nd.length===1?(sal?estTxt(estadoJ(nd[0]).k):t191T('Mirá su ficha en el plantel','Veja a ficha no elenco','See the squad profile')):nd.slice(0,3).map(t191Nom).join(', ')+(nd.length>3?'…':''),b:t191T('Ver','Ver','View'),f:()=>nd.length===1?ir('plantel',nd[0].id):ir('plantel'),o:rol==='pf'?3:2});
+  /* RPE sin cargar (solo si «Cargas» está encendido) */
+  if(t68On()){SS().filter(s=>s.fecha<hoyI&&s.fecha>=hace3&&S.asistencia['s:'+s.id]).sort((a,b)=>b.fecha.localeCompare(a.fecha)).slice(0,1).forEach(s=>{const reg=S.asistencia['s:'+s.id].reg||{},pres=Object.keys(reg).filter(k=>reg[k]==='P'&&jugador(k)),fal=pres.filter(k=>!(s.rpeReal&&s.rpeReal[k]!=null));
+    if(fal.length)L.push({id:'rpe:'+s.id+':'+fal.slice().sort().join(','),c:'#E0A400',t:fal.length+' '+jugs(fal.length)+' '+t191T('sin RPE del ','sem PSE de ','without RPE for ')+t191DiaN(s.fecha).toLowerCase(),s:fal.slice(0,4).map(k=>t191Nom(jugador(k))).join(', ')+(fal.length>4?'…':''),b:t191T('Cargar','Lançar','Enter'),f:()=>verSesion(s.id),o:rol==='pf'?2:5})})}
+  /* días sin sesión */
+  t191DiasSin(dias,p).forEach(f=>L.push({id:'sin:'+f,c:'#E0A400',t:t191DiaN(f)+' '+deIso(f).getDate()+' '+t191T('sin sesión planificada','sem sessão planejada','with no session planned'),s:(mdDe(f)?mdDe(f)+' · ':'')+t191T('Las dos semanas anteriores hubo entrenamiento ese día','Nas duas semanas anteriores houve treino nesse dia','There was training on this day the two previous weeks'),b:puedeEditar()?t191T('Planificar','Planejar','Plan'):'',f:()=>t191Nueva(f),o:4}));
+  /* partido en 7 días o menos */
+  if(p){const fal=Math.round((deIso(p.fecha)-deIso(hoyI))/864e5);if(fal>=0&&fal<=7){const conv=(p.convocados||[]).length;
+    if(!conv)L.push({id:'conv:'+p.id,c:'#FFD400',t:t191T('Falta armar la convocatoria','Falta montar a convocação','Squad call-up pending'),s:'vs '+(p.rival||'')+' · '+fFecha(p.fecha),b:t191T('Armar','Montar','Set up'),f:()=>t191IrP(p,'previa'),o:6});
+    else if(!t191HayA(p))L.push({id:'ali:'+p.id,c:'#FFD400',t:t191T('Falta armar la alineación','Falta montar a escalação','Line-up pending'),s:conv+' '+t191T(pl?'convocados':'convocadas','convocadas','called up')+' · '+fFecha(p.fecha)+(p.hora?' '+p.hora:''),b:t191T('Armar','Montar','Set up'),f:()=>t191IrP(p,'aline'),o:7});
+    if(!t191Inf(p))L.push({id:'riv:'+p.id,c:'#FFD400',t:t191T('Análisis de ','Análise de ','Scouting of ')+(p.rival||t191T('el rival','o adversário','the opponent'))+' '+t191T('sin cargar','sem carregar','not loaded'),s:t191T('Partido del ','Jogo de ','Match on ')+fFecha(p.fecha),b:t191T('Abrir','Abrir','Open'),f:()=>t191IrP(p,'rival'),o:8})}}
+  return L.sort((a,b)=>a.o-b.o)}
+function t191AvHtml(L,titulo){const oc=t191Oc(),v=L.filter(a=>!t191Ocu(oc,a.id)),ver=v.slice(0,3);
+  return `<div class="t191-c" id="t191Av"><div class="t191-cb" style="margin-bottom:4px"><span class="t191-k">${titulo||t191T('Requiere atención','Requer atenção','Needs attention')}</span>${v.length?`<span class="t191-nro">${v.length}</span>`:''}</div>
+  ${ver.length?ver.map((a,i)=>`<div class="t191-ai"><i class="t191-pt" style="background:${a.c};width:10px;height:10px"></i><div class="tx"><b>${esc(a.t)}</b><small>${esc(a.s||'')}</small></div>${a.b?`<button class="btn chico" data-t191av="${i}">${esc(a.b)}</button>`:''}<button class="t191-x" data-t191x="${esc(a.id)}" title="${t191T('Ocultar este aviso','Ocultar este aviso','Hide this notice')}" aria-label="${t191T('Ocultar este aviso','Ocultar este aviso','Hide this notice')}">${ico83('x')}</button></div>`).join(''):`<div class="t191-ok"><span class="t191-pt" style="background:#16A34A;width:10px;height:10px"></span>${t191T('Nada pendiente por ahora.','Nada pendente por enquanto.','Nothing pending for now.')}</div>`}
+  ${v.length>3?`<div class="t191-mas">${t191T('Al resolver o cerrar uno aparece el siguiente.','Ao resolver ou fechar um, aparece o seguinte.','Resolve or close one to see the next.')}</div>`:''}</div>`}
+function t191Ajustes(){const c=t191Cfg(),sw=(k,t,s,on)=>`<div class="t191-sw"><div><b>${t}</b><small>${s}</small></div><label class="t191-tg"><input type="checkbox" data-t191cfg="${k}" ${on?'checked':''} style="width:22px;height:22px;accent-color:#16A34A;cursor:pointer"></label></div>`;
+  modal(t191T('Ajustes del Inicio','Ajustes do Início','Home settings'),`<div>${sw('av',t191T('Avisos «Requiere atención»','Avisos «Requer atenção»','«Needs attention» notices'),t191T('Si los apagás, el Inicio no los muestra.','Se desligar, o Início não os mostra.','If off, Home does not show them.'),c.av)}${sw('anim',t191T('Animar la pizarra al entrar','Animar a prancheta ao entrar','Animate the board on open'),t191T('Solo en tareas con pasos. Si lo apagás, arranca quieta y la animás con un toque.','Só em tarefas com passos. Se desligar, começa parada e você anima com um toque.','Only tasks with steps. If off, it starts still and you play it with a tap.'),c.anim)}
+  <div class="t191-sw"><div><b>${t191T('Avisos cerrados','Avisos fechados','Closed notices')}</b><small>${t191T('La X oculta un aviso por 7 días (vuelve antes si cambia la situación). Acá los ves de nuevo.','O X oculta um aviso por 7 dias (volta antes se a situação mudar). Aqui volta a vê-los.','The X hides a notice for 7 days (it comes back sooner if things change). Show them again here.')}</small></div><button class="btn chico" id="t191Re">${t191T('Mostrar de nuevo','Mostrar de novo','Show again')}</button></div>
+  ${typeof AYUDA!=='undefined'&&AYUDA.inicio?`<div class="t191-sw"><div><b>${t191T('Cómo se usa el Inicio','Como se usa o Início','How Home works')}</b><small>${t191T('La explicación de cada parte de esta pantalla.','A explicação de cada parte desta tela.','What each part of this screen does.')}</small></div><button class="btn chico" id="t191AyAj">${t191T('Ver','Ver','View')}</button></div>`:''}
+  <p class="sub" style="font-size:13px;margin:10px 0 0">${t191T('Estos ajustes quedan en este dispositivo.','Estes ajustes ficam neste dispositivo.','These settings stay on this device.')}</p></div><div class="modal-pie"><button class="btn pri" data-cerrar>${t191T('Listo','Pronto','Done')}</button></div>`,{alMontar:m=>{
+   $$('[data-t191cfg]',m).forEach(x=>x.onchange=()=>{t191SetCfg(x.dataset.t191cfg,x.checked);if(x.dataset.t191cfg==='anim'){T191.play=null;T191.usr=null;T191.off=0}pintar()});
+   {const a=$('#t191AyAj',m);if(a)a.onclick=()=>{cerrarModal();verAyuda('inicio')}}
+   {const r=$('#t191Re',m);if(r)r.onclick=()=>{t191Reabrir();cerrarModal();pintar();aviso(t191T('Listo: se ven otra vez todos los avisos','Pronto: os avisos voltaram','Done: all notices are back'))}}
+   $$('[data-cerrar]',m).forEach(b=>b.onclick=()=>cerrarModal())}})}
+/* animación de la pizarra del Inicio: usa los mismos pasos y tiempos que el reproductor de la Pizarra */
+function t191Tot(pz){try{return tiemposAnim(pz).reduce((a,b)=>a+b.mov+b.pausa,0)}catch(e){return 0}}
+function t191Cuadro(pz,ms){const N=(pz.pasos||[]).length,tot=t191Tot(pz);try{if(!N||ms<=0)return svgPizarra(pz,{frame:0,mini:true});if(ms>=tot)return svgPizarra(pz,{frame:N,mini:true});const st=estadoAnim(pz,ms);return st.fin?svgPizarra(pz,{frame:N,mini:true}):svgPizarra(pz,{frame:st.seg,over:st.over,mini:true})}catch(e){return svgPizarra(pz,{mini:true})}}
+function t191Btn(el){const b=$('[data-t191play]',el);if(b)b.innerHTML=(T191.play?'<svg class="t83-ico" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>':ico83('play'))+'<span>'+(T191.play?t191T('Pausar','Pausar','Pause'):t191T('Animar','Animar','Play'))+'</span>'}
+function t191Reduce(){return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
+/* animación del Inicio: mismos pasos y tiempos que el reproductor de la Pizarra. Pausar congela el cuadro donde está y Animar sigue desde ahí. */
+function t191Anim(el,pz){cancelAnimationFrame(T191.raf);const box=$('#t191Pz',el);if(!box||!pz||!(pz.pasos||[]).length)return;
+  const tot=t191Tot(pz);if(!tot||!T191.play)return;const ciclo=tot+1500,t0=performance.now()-(T191.off||0);let last=-1;
+  const paso=now=>{if(!document.body.contains(box)||!T191.play)return;if(t191Reduce()){T191.play=false;T191.usr='pausa';t191Btn(el);return}
+    const ms=(now-t0)%ciclo;T191.off=ms;const q=Math.floor(ms/66);if(q!==last){last=q;
+    const h=t191Cuadro(pz,Math.min(ms,tot));const o=box.querySelector('svg');if(o){const d=document.createElement('div');d.innerHTML=h;if(d.firstElementChild)o.replaceWith(d.firstElementChild)}
+    const b=$('#t191PzB',el);if(b)b.style.width=Math.min(100,ms/tot*100)+'%'}
+    T191.raf=requestAnimationFrame(paso)};T191.raf=requestAnimationFrame(paso)}
+function t191Semana(dias,sel,sinD){const hoyI=iso(HOY),nomD=[t191T('Lun','Seg','Mon'),t191T('Mar','Ter','Tue'),t191T('Mié','Qua','Wed'),t191T('Jue','Qui','Thu'),t191T('Vie','Sex','Fri'),t191T('Sáb','Sáb','Sat'),t191T('Dom','Dom','Sun')];
+  const conR=t68On()&&dias.some(d=>SS().some(x=>x.fecha===iso(d)&&+x.rpe>0));
+  const cargas=dias.map(d=>SS().filter(x=>x.fecha===iso(d)).reduce((a,x)=>a+durSesion(x)*(+x.rpe||0),0)),mx=Math.max(1,...cargas),mins=dias.map(d=>SS().filter(x=>x.fecha===iso(d)).reduce((a,x)=>a+durSesion(x),0)),mxm=Math.max(1,...mins);
+  return `<div class="t191-c t191-semc"><div class="t191-cb"><span class="t191-k">${t191T('La semana hacia el partido','A semana até o jogo','The week to the match')}</span></div>
+  <div class="t191-sem" role="list">${dias.map((d,i)=>{const f=iso(d),ses=SS().filter(x=>x.fecha===f).sort((a,b)=>String(a.hora||'').localeCompare(String(b.hora||''))),par=SP().find(x=>x.fecha===f),min=ses.reduce((a,x)=>a+durSesion(x),0),md=par?'MD':mdDe(f)||'';
+    const rp=ses.length?Math.round(ses.reduce((a,x)=>a+(+x.rpe||0)*durSesion(x),0)/Math.max(1,min)):0;
+    let es;if(par)es=`<i class="t191-pt" style="background:var(--equ,#FF6B2C)"></i>${t191T('Partido','Jogo','Match')}${par.hora?' · '+esc(par.hora):''}`;
+    else if(ses.length&&f===hoyI)es=`<span class="t191-hoyb">${t191T('HOY','HOJE','TODAY')}</span>${ses[0].hora?esc(ses[0].hora):''}`;
+    else if(ses.length&&f<hoyI)es=S.asistencia['s:'+ses[0].id]?`<i class="t191-pt" style="background:#16A34A"></i>${t191T('Hecha','Feita','Done')}`:`<i class="t191-pt" style="background:#E0A400"></i>${t191T('Sin asistencia','Sem presença','No attendance')}`;
+    else if(ses.length)es=`<i class="t191-pt" style="background:var(--tenue)"></i>${t191T('Planificada','Planejada','Planned')}`;
+    else if(f===hoyI)es=`<span class="t191-hoyb">${t191T('HOY','HOJE','TODAY')}</span>`;
+    else es=sinD.includes(f)?`<i class="t191-pt" style="background:#D0402F"></i>${t191T('Sin sesión','Sem sessão','No session')}`:`<span class="sub">—</span>`;
+    const alto=par?100:ses.length?Math.max(14,Math.round((conR&&cargas[i]?cargas[i]/mx:min/mxm)*100)):0;
+    const segs=ses.length?(conR&&cargas[i]?`<i style="flex:1;background:${rp>=6?'#D0402F':rp>=4?'#E0A400':'#16A34A'}"></i>`:ses.flatMap(x=>(x.tareas||[]).filter(y=>+y.min>0).map(y=>{const t=tarea(y.tareaId),c=(t&&t.categoria)||'Sin fase';return `<i style="flex:${+y.min};background:${t181Col(c)}" title="${esc(c)} · ${+y.min}′"></i>`})).join('')||`<i style="flex:1;background:var(--sub)"></i>`):'';
+    const tit=par?'vs '+(par.rival||''):ses.length?t191TitS(ses[0])+' · '+min+'′':t191T('Sin sesión','Sem sessão','No session');
+    return `<button class="t191-dia ${f===sel?'sel':''} ${par?'par':''} ${f===hoyI?'hoy':''}" role="listitem" data-t191d="${f}" aria-pressed="${f===sel}" title="${esc(tit)}" aria-label="${esc(nomD[i]+' '+d.getDate()+' · '+(md?md+' · ':'')+tit)}"><span class="mdk">${esc(md)||'&nbsp;'}</span><span class="col">${par?`<span class="bp"><b>VS</b></span>`:ses.length?`<span class="pt t181-mb" style="height:${alto}%">${segs}</span>`:`<span class="vac"></span>`}</span><span class="d1">${nomD[i]} ${d.getDate()}</span><span class="mm">${ses.length?min+'′':par&&par.hora?esc(par.hora):'&nbsp;'}</span><span class="es">${es}</span></button>`}).join('')}</div><p class="t191-pista">${conR?t191T('Altura: carga del día (minutos × RPE) · Color: intensidad','Altura: carga do dia (minutos × PSE) · Cor: intensidade','Height: day load (minutes × RPE) · Colour: intensity'):t191T('Altura: minutos del día · Colores: fases de las tareas, de abajo hacia arriba en el orden de la sesión','Altura: minutos do dia · Cores: fases das tarefas, de baixo para cima na ordem da sessão','Height: minutes of the day · Colours: task phases, bottom to top in session order')}</p><p class="t191-pista2">${conR?t191T('Altura: carga · Color: intensidad','Altura: carga · Cor: intensidade','Height: load · Colour: intensity'):t191T('Altura: minutos · Colores: fases','Altura: minutos · Cores: fases','Height: minutes · Colours: phases')}</p><div class="t191-ley"><span><i class="t191-pt" style="background:#16A34A"></i>${t191T('Hecha','Feita','Done')}</span><span><i class="t191-pt" style="background:var(--tenue)"></i>${t191T('Planificada','Planejada','Planned')}</span>${sinD.length?`<span><i class="t191-pt" style="background:#D0402F"></i>${t191T('Sin sesión','Sem sessão','No session')}</span>`:''}<span><i class="t191-pt" style="background:#E0A400"></i>${t191T('Sin asistencia','Sem presença','No attendance')}</span></div></div>`}
+function t191Card(f,el){const hoyI=iso(HOY),cfg=t191Cfg(),ses=SS().filter(x=>x.fecha===f).sort((a,b)=>String(a.hora||'').localeCompare(String(b.hora||''))),par=SP().find(x=>x.fecha===f),s=ses[0];
+  const et=(a)=>`<div class="t191-k a">${a}</div>`;
+  if(s){const L=(s.tareas||[]).map(x=>({x,t:tarea(x.tareaId)})).filter(o=>o.t);if(T191.sid!==s.id){T191.sid=s.id;T191.i=0;T191.play=null;T191.off=0;T191.usr=null}if(T191.i>=L.length)T191.i=0;
+    const cur=L[T191.i],pz=cur&&S.pizarras.find(z=>z.id===cur.t.diagrama),anima=!!(pz&&(pz.pasos||[]).length),esHoy=f===hoyI,dur=durSesion(s);
+    if(T191.play==null)T191.play=anima&&cfg.anim&&T191.usr!=='pausa'&&!t191Reduce();
+    if(!anima)T191.play=false;
+    return {pz,h:`<div class="t191-c"><div class="t191-cb">${et((esHoy?t191T('Hoy en cancha','Hoje em campo','On the pitch today'):f<hoyI?t191T('Sesión','Sessão','Session'):t191T('Próximo entrenamiento','Próximo treino','Next training'))+' · '+fFecha(f)+(s.hora?' · '+esc(s.hora):''))}<span class="t191-num">${dur}′</span></div>
+    <div class="t191-tit">${esc(t191TitS(s))}</div><div class="sub" style="margin-top:4px">${[String(tituloSes(s)).startsWith(mdDe(f))?'':mdDe(f),s.objetivo?esc(s.objetivo):'',ses.length>1?t191T('Hay '+ses.length+' sesiones este día','Há '+ses.length+' sessões neste dia',ses.length+' sessions this day'):''].filter(Boolean).join(' · ')}</div>
+    <div class="t191-bts" style="margin-top:12px">${esHoy&&puedeEditar()?`<button class="btn pri t64-tomar" data-tasis="${s.id}">${ico83('check')}<span>${t191T('Tomar asistencia','Fazer chamada','Take attendance')}</span></button>`:''}${L.length?`<button class="btn" data-t83mc="${s.id}" title="${t191T('Modo cancha','Modo campo','Pitch mode')}" aria-label="${t191T('Modo cancha','Modo campo','Pitch mode')}">${ico83('play')}<span>${t191T('Modo cancha','Modo campo','Pitch mode')}</span></button>`:''}<button class="btn" data-ses="${s.id}" title="${t191T('Ver sesión','Ver sessão','View session')}" aria-label="${t191T('Ver sesión','Ver sessão','View session')}">${ico83('eye')}<span>${t191T('Ver sesión','Ver sessão','View session')}</span></button></div>
+    <div class="t191-hg">${cur?(pz?`<div class="t191-pz" id="t191Pz">${anima?t191Cuadro(pz,T191.off||0):svgPizarra(pz,{mini:true})}<div class="t191-pzc">${anima?`<button data-t191play></button>`:''}<button data-t191pz="${pz.id}">${ico83('arrow')}<span>${t191T('Abrir en la Pizarra','Abrir na prancheta','Open in Board')}</span></button></div>${anima?`<div class="t191-pzb"><i id="t191PzB" style="width:${Math.min(100,(T191.off||0)/Math.max(1,t191Tot(pz))*100)}%"></i></div>`:''}</div>`:`<div class="t191-vac">${t191T('Esta tarea no tiene gráfico.','Esta tarefa não tem gráfico.','This task has no diagram.')}</div>`):`<div class="t191-vac">${t191T('La sesión todavía no tiene tareas.','A sessão ainda não tem tarefas.','The session has no tasks yet.')}</div>`}
+    ${L.length>1?`<div class="t191-tas">${L.map((o,k)=>{const z=S.pizarras.find(q=>q.id===o.t.diagrama);return `<button class="t191-ta ${k===T191.i?'on':''}" data-t191t="${k}" aria-pressed="${k===T191.i}"><span class="g">${z?svgPizarra(z,{mini:true}):k+1}</span><span><b>${k+1} · ${esc(o.t.titulo||'Tarea')}</b><small>${+o.x.min||0}′</small></span></button>`}).join('')}</div>`:''}</div>
+</div>`}}
+  if(par){const conv=(par.convocados||[]).length;return {h:`<div class="t191-c">${et(t191T('Partido','Jogo','Match')+' · '+fFecha(f)+(par.hora?' · '+esc(par.hora):''))}<div class="t191-tit">vs ${esc(par.rival||'')}</div><div class="sub" style="margin-top:4px">${esc([par.competicion,par.condicion].filter(Boolean).join(' · '))}${conv?' · '+conv+' '+t191T(RAMA()==='M'?'convocados':'convocadas','convocadas','called up'):''}</div>
+    ${t191HayA(par)?(()=>{try{return `<div class="t191-pz">${svgPizarra(pizarraAline(par,false,true),{mini:true})}</div>`}catch(e){return ''}})():`<div class="t191-vac">${conv?t191T('Todavía no armaste la alineación.','Ainda não montou a escalação.','No line-up yet.'):t191T('Todavía no armaste la convocatoria.','Ainda não montou a convocação.','No call-up yet.')}</div>`}
+    <div class="t191-bts"><button class="btn pri" data-par="${par.id}">${ico83('arrow')}<span>${t191T('Ir al partido','Ir ao jogo','Go to match')}</span></button>${conv&&!t191HayA(par)?`<button class="btn" data-t191ali="${par.id}">${t191T('Armar alineación','Montar escalação','Set line-up')}</button>`:''}</div></div>`}}
+  const fut=f>=hoyI;
+  return {h:`<div class="t191-c">${et(t191DiaN(f)+' '+deIso(f).getDate()+(mdDe(f)?' · '+mdDe(f):''))}<div class="t191-tit">${t191T('Sin sesión','Sem sessão','No session')}</div><div class="t191-vac">${fut?t191T('Este día todavía no tiene sesión planificada.','Este dia ainda não tem sessão planejada.','No session planned for this day yet.'):t191T('Este día no hubo sesión.','Neste dia não houve sessão.','There was no session this day.')}${fut&&puedeEditar()?`<div class="t191-bts"><button class="btn pri" data-t191nueva="${f}">${ico83('plus')}<span>${t191T('Planificar','Planejar','Plan')}</span></button><button class="btn" data-t191rap="${f}">${ico83('zap')}<span>${t191T('Sesión rápida','Sessão rápida','Quick session')}</span></button></div>`:''}</div></div>`}}
+function t191Camino(p,sinD){const conv=(p.convocados||[]).length,tot=SJ().length,ab=t191Abp(p),dias=t83Semana(),nS=SS().filter(x=>x.fecha>=iso(dias[0])&&x.fecha<p.fecha).length;
+  const it=[[!sinD.length&&nS>0,t191T('Sesiones','Sessões','Sessions'),nS?nS+' '+t191T('esta semana','nesta semana','this week'):'',()=>ir('planificacion')],[conv>0,t191T('Convocatoria','Convocação','Call-up'),conv?conv+' '+t191T('de','de','of')+' '+tot:'',()=>t191IrP(p,'previa')],[ab>0,'ABP',ab?ab+' '+t191T(ab===1?'jugada':'jugadas',ab===1?'jogada':'jogadas',ab===1?'play':'plays'):'',()=>t191IrP(p,'abp')],[t191HayA(p),t191T('Alineación','Escalação','Line-up'),'',()=>t191IrP(p,'aline')],[t191Inf(p),t191T('Análisis del rival','Análise do adversário','Opponent scouting'),'',()=>t191IrP(p,'rival')]];
+  T191.cam=it.map(x=>x[3]);const h=it.filter(x=>x[0]).length;
+  return `<div class="t191-c"><div class="t191-cb"><span class="t191-k">${t191T('Camino al partido','Caminho até o jogo','Road to the match')}</span><b>${h} ${t191T('de','de','of')} ${it.length}</b></div><div class="t191-b5"><i style="width:${Math.round(h/it.length*100)}%"></i></div>
+  <div class="t191-cam">${it.map((x,i)=>`<button class="t191-paso ${x[0]?'si':'no'}" data-t191cam="${i}"><span class="ck">${x[0]?T191CK:''}</span>${x[1]}${x[2]?` <em>· ${x[2]}</em>`:''}</button>`).join('')}</div></div>`}
+function t191VistaInicio(el){
+  const vacio=t83Vacio(),dias=t83Semana(),hoyI=iso(HOY),rol=miRol(),cfg=t191Cfg();
+  const mcA=SMc().find(m=>m.inicio<=hoyI&&m.fin>=hoyI),p=proximoPartido(),fal=p?Math.round((deIso(p.fecha)-deIso(hoyI))/864e5):null;
+  if(!T191.dia||!dias.some(d=>iso(d)===T191.dia)){const ps=proximaSesion();T191.dia=SS().some(x=>x.fecha===hoyI)?hoyI:(ps&&dias.some(d=>iso(d)===ps.fecha)?ps.fecha:hoyI)}
+  const sinD=t191DiasSin(dias,p);
+  /* franja de marca */
+  const rolN=rol==='pf'?t191T('Preparación física','Preparação física','Fitness'):'';
+  const k=[CATN(),mcA&&mcA.nombre?mcA.nombre:'',rolN].filter(Boolean).map(esc).join(' · ');
+  let cuenta,vs;
+  if(p&&fal>=0){cuenta=fal===0?`<span class="t">${t191T('Hoy es el partido','Hoje é o jogo','Match day')}</span>`:`<span class="n">${fal}</span><span class="t">${fal===1?t191T('día para el partido','dia para o jogo','day to the match'):t191T('días para el partido','dias para o jogo','days to the match')}</span>`;
+    vs=`<b>vs ${esc(p.rival||'')}</b> · ${fFecha(p.fecha)}${p.hora?' · '+esc(p.hora):''}${p.condicion?' · '+esc(p.condicion):''}${p.competicion?' · '+esc(p.competicion):''}`}
+  else{cuenta=`<span class="t">${t191T('Hoy es','Hoje é','Today is')} ${fFecha(hoyI)}</span>`;vs=t191T('No hay partidos programados.','Não há jogos programados.','No matches scheduled.')}
+  const acc=(rol==='pf'&&t68On()?`<button class="btn pri" data-ir="cargas">${t191T('Cargar RPE','Lançar PSE','Enter RPE')}</button>`:'')+(rol!=='pf'&&puedeEditar()?`<button class="btn" data-acc="rapida">${ico83('zap')}<span>${t191T('Sesión rápida','Sessão rápida','Quick session')}</span></button>`:'')+`<button class="btn" id="iniAvisos">${ico83('send')}<span class="t191-l1">${t191T('Avisos al plantel','Avisos ao elenco','Squad notices')}</span><span class="t191-l2">${t191T('Avisos','Avisos','Notices')}</span></button>`+(typeof AYUDA!=='undefined'&&AYUDA.inicio?`<button class="btn t191-ic" data-t191ay title="${t191T('Cómo se usa','Como se usa','How to use')}" aria-label="${t191T('Cómo se usa','Como se usa','How to use')}">${ico83('help')}</button>`:'')+`<button class="btn t191-ic" id="t191Aj" title="${t191T('Ajustes del Inicio','Ajustes do Início','Home settings')}" aria-label="${t191T('Ajustes del Inicio','Ajustes do Início','Home settings')}"><svg class="t83-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button>`;
+  const hero=`<div class="t191-hero"><div style="min-width:0"><div class="t191-k a">${k}</div><div class="t191-cuenta">${cuenta}</div><div class="t191-vs">${vs}</div></div><div class="t191-acc">${acc}</div></div>`;
+  let card;
+  if(vacio&&!SS().length){const ej=S.tareas.find(t=>t.base&&t.diagrama&&S.pizarras.find(z=>z.id===t.diagrama)),pzE=ej&&S.pizarras.find(z=>z.id===ej.diagrama);
+    card={h:`<div class="t191-c"><div class="t191-k a">${t191T('Vista previa','Pré-visualização','Preview')}</div><div class="t191-tit">${t191T('Así vas a ver la tarea de hoy','Assim você verá a tarefa de hoje','This is how today’s task will look')}</div>${pzE?`<div class="t191-pz t83-pz aten" style="opacity:.5">${svgPizarra(pzE,{mini:true})}</div>`:''}<div class="sub">${t191T('Cuando cargues tu primera sesión, acá aparece la pizarra de cada tarea.','Quando carregar a primeira sessão, aqui aparece a prancheta de cada tarefa.','When you add your first session, each task board shows here.')}</div>${puedeEditar()?`<div class="t191-bts"><button class="btn pri" data-ir="planificacion">${ico83('plus')}<span>${t191T('Armá tu primera semana','Monte sua primeira semana','Plan your first week')}</span></button></div>`:''}</div>`}}
+  else card=t191Card(T191.dia,el);
+  const av=cfg.av&&!vacio?t191Avisos(rol,dias,p):null;T191.av=av?av.filter(a=>!t191Ocu(t191Oc(),a.id)).slice(0,3):[];
+  const cam=p&&fal>=0&&fal<=7?t191Camino(p,sinD):'';
+  let guia='';
+  try{if(!S.demo&&!S.club.guiaOculta){const ps=pasosGuia(),h=ps.filter(x=>x[2]).length;if(h<ps.length){
+    if(vacio)guia=`<div class="t191-c t83-guia"><div class="t191-cb"><span class="t191-k">${t191T('Empezá por acá','Comece por aqui','Start here')} · ${h} ${t191T('de','de','of')} ${ps.length}</span><button class="t191-x" id="guiaOcultar" aria-label="${t191T('Cerrar la guía','Fechar o guia','Close guide')}">${ico83('x')}</button></div><div class="t191-b5"><i style="width:${Math.round(100*h/ps.length)}%;background:#16A34A"></i></div>${ps.slice(0,5).map(([kk,tt,ok,r],i)=>`<button class="t83-paso ${ok?'ok':''}" data-guia="${r}"><span class="n">${ok?T191CK:i+1}</span><span style="flex:1">${tt}</span>${ok?'':ico83('arrow')}</button>`).join('')}<div style="margin-top:10px"><button class="btn chico" id="verTour">${ico83('help')}<span>${t191T('Ver tutorial','Ver tutorial','See tutorial')}</span></button></div></div>`;
+    else guia=`<div class="t83-prim"><b>${t191T('Primeros pasos','Primeiros passos','First steps')}</b><span class="t83-sub">${h} ${t191T('de','de','of')} ${ps.length} ${t191T('hechos','feitos','done')}</span><button class="btn chico" data-t83guia>${t191T('Ver pasos','Ver passos','See steps')}</button><button class="btn chico fantasma" id="guiaOcultar">${t191T('Ocultar','Ocultar','Hide')}</button></div>`}}}catch(e){}
+  const der=(av?t191AvHtml(av):'')+cam+(vacio&&guia?guia:'');
+  el.innerHTML=`<div class="t191 t83">${!vacio?guia:''}${hero}<div class="t191-main t191-dd"><div class="t191-a-sem">${t191Semana(dias,T191.dia,sinD)}</div><div class="t191-col t191-a-card">${card.h}</div>${der?`<div class="t191-col t191-a-side">${der}</div>`:''}</div>${t68On()&&typeof panelCarga==='function'?panelCarga():''}${t83Herr()}</div>`;
+  /* eventos */
+  const y0=()=>window.scrollY,re=()=>{const y=y0();pintar();window.scrollTo(0,y)};
+  $$('[data-ir]',el).forEach(b=>b.onclick=()=>ir(b.dataset.ir));
+  $$('[data-ses]',el).forEach(b=>b.onclick=()=>verSesion(b.dataset.ses));
+  $$('[data-par]',el).forEach(b=>b.onclick=()=>{tabPartido='previa';ir('partido',b.dataset.par)});
+  $$('[data-t191ali]',el).forEach(b=>b.onclick=()=>{tabPartido='aline';ir('partido',b.dataset.t191ali)});
+  $$('[data-t191d]',el).forEach(b=>b.onclick=()=>{T191.dia=b.dataset.t191d;T191.i=0;T191.play=null;T191.sid=null;T191.off=0;T191.usr=null;re()});
+  $$('[data-t191t]',el).forEach(b=>b.onclick=()=>{T191.i=+b.dataset.t191t;T191.play=null;T191.off=0;re()});
+  $$('[data-t191play]',el).forEach(b=>b.onclick=()=>{T191.play=!T191.play;T191.usr=T191.play?'anima':'pausa';t191Btn(el);if(T191.play)t191Anim(el,card.pz);else cancelAnimationFrame(T191.raf)});
+  t191Btn(el);
+  $$('[data-t191pz]',el).forEach(b=>b.onclick=()=>ir('pizarra',b.dataset.t191pz));
+  $$('[data-t191nueva]',el).forEach(b=>b.onclick=()=>t191Nueva(b.dataset.t191nueva));
+  $$('[data-t191rap]',el).forEach(b=>b.onclick=()=>sesionRapida(b.dataset.t191rap));
+  $$('[data-t83mc]',el).forEach(b=>b.onclick=()=>modoCancha(b.dataset.t83mc));
+  $$('[data-tasis]',el).forEach(b=>b.onclick=()=>ir('asistencia','s:'+b.dataset.tasis));
+  $$('[data-t191av]',el).forEach(b=>b.onclick=()=>{const a=T191.av[+b.dataset.t191av];if(a&&a.f)a.f()});
+  $$('[data-t191x]',el).forEach(b=>b.onclick=()=>{t191Cerrar(b.dataset.t191x);re();aviso(t191T('Aviso oculto por 7 días. Si la situación cambia, vuelve a aparecer. También lo podés ver en Ajustes del Inicio.','Aviso oculto por 7 dias. Se a situação mudar, volta a aparecer.','Notice hidden for 7 days. It comes back if things change.'))});
+  $$('[data-t191cam]',el).forEach(b=>b.onclick=()=>{const f=T191.cam&&T191.cam[+b.dataset.t191cam];if(f)f()});
+  $$('[data-guia]',el).forEach(b=>b.onclick=()=>ir(b.dataset.guia));
+  $$('[data-herr]',el).forEach(b=>b.onclick=()=>ir(b.dataset.herr));
+  {const e=$('#herrEd',el);if(e)e.onclick=editarHerramientas}
+  {const a=$('#iniAvisos',el);if(a)a.onclick=avisosPlantel}
+  {const a=$('#t191Aj',el);if(a)a.onclick=t191Ajustes}
+  {const a=$('[data-t191ay]',el);if(a)a.onclick=()=>verAyuda('inicio')}
+  {const go=$('#guiaOcultar',el);if(go)go.onclick=()=>{S.club.guiaOculta=true;guardar();pintar()}}
+  {const vg=$('[data-t83guia]',el);if(vg)vg.onclick=()=>modal('Primeros pasos',panelGuia().replace(/margin-bottom:16px;border:2px solid var\(--amarillo\)/,''),{alMontar:x=>{$$('[data-guia]',x).forEach(b=>b.onclick=()=>{cerrarModal();ir(b.dataset.guia)});{const t=$('#verTour',x);if(t)t.onclick=()=>{cerrarModal();iniciarTour()}}{const o=$('#guiaOcultar',x);if(o)o.onclick=()=>{S.club.guiaOculta=true;guardar();cerrarModal();pintar()}}}})}
+  {const vt=$('#verTour',el);if(vt)vt.onclick=()=>iniciarTour()}
+  $$('[data-acc]',el).forEach(b=>b.onclick=()=>({rapida:()=>sesionRapida()}[b.dataset.acc]||(()=>{}))());
+  $$('[data-jug]',el).forEach(b=>{if(!b.onclick)b.onclick=()=>ir('plantel',b.dataset.jug)});
+  if(typeof tourVisto==='function'&&!tourVisto()&&(!navigator.webdriver||window.__forzarTour))setTimeout(()=>{if(ruta==='inicio'&&!$('#capaModal').innerHTML&&!TOUR)iniciarTour()},700);
+  t191Anim(el,card.pz);
+}
+/* Coordinación · todas las categorías */
+function t191Coord(el){const hoyI=iso(HOY),d0=cats()[0].id,cs=cats(),hace30=sumarDias(HOY,-30),dias=t83Semana(),lun=iso(dias[0]),dom=iso(dias[6]);
+  const deC=(arr,c)=>arr.filter(x=>(x.cat||d0)===c.id);
+  const filas=cs.map(c=>{const ses=deC(S.sesiones,c).filter(x=>t95En(x)),par=deC(S.partidos,c).filter(x=>!x.fx&&t95En(x)),jug=S.jugadores.filter(j=>(j.cat||d0)===c.id&&t95EnJ(j));
+    const sem=ses.filter(x=>x.fecha>=lun&&x.fecha<=dom),hoy=ses.filter(x=>x.fecha===hoyI).sort((a,b)=>String(a.hora||'').localeCompare(String(b.hora||'')))[0];
+    const pas=ses.filter(x=>deIso(x.fecha)<HOY&&deIso(x.fecha)>=hace30&&S.asistencia['s:'+x.id]),pc=pas.map(x=>{const r=Object.values(S.asistencia['s:'+x.id].reg||{}).filter(z=>z!=='L');return r.length?r.filter(z=>z==='P').length/r.length:null}).filter(v=>v!=null);
+    const asis=pc.length?Math.round(100*pc.reduce((a,b)=>a+b,0)/pc.length):null;
+    const nd=jug.filter(j=>noDisp(j)).length,prox=par.filter(p=>p.estado!=='finalizado'&&deIso(p.fecha)>=HOY).sort((a,b)=>a.fecha.localeCompare(b.fecha))[0];
+    let rpe=null;if(t68On()){const s7=ses.filter(x=>x.fecha<hoyI&&x.fecha>=iso(sumarDias(HOY,-7))&&S.asistencia['s:'+x.id]);let pr=0,cr=0;s7.forEach(s=>{const reg=S.asistencia['s:'+s.id].reg||{};Object.keys(reg).forEach(k=>{if(reg[k]==='P'){pr++;if(s.rpeReal&&s.rpeReal[k]!=null)cr++}})});rpe=pr?Math.round(100*cr/pr):null}
+    const pe=!prox?['no','—']:Math.round((deIso(prox.fecha)-HOY)/864e5)>7?['no',t191T('Más adelante','Mais adiante','Later')]:!(prox.convocados||[]).length?['ma',t191T('Sin convocatoria','Sem convocação','No call-up')]:!t191HayA(prox)?['me',t191T('Sin alineación','Sem escalação','No line-up')]:['ok',t191T('Lista','Pronta','Ready')];
+    return {c,cols:[[sem.length?'ok':'ma',sem.length+' '+t191T(sem.length===1?'sesión':'sesiones',sem.length===1?'sessão':'sessões',sem.length===1?'session':'sessions')],hoy?[S.asistencia['s:'+hoy.id]?'ok':'me',(hoy.hora||t191T('Hoy','Hoje','Today'))+(S.asistencia['s:'+hoy.id]?' · '+t191T('hecha','feita','done'):'')]:['no',t191T('Sin sesión','Sem sessão','No session')],asis==null?['no','—']:[asis>=80?'ok':asis>=65?'me':'ma',asis+'%'],...(t68On()?[rpe==null?['no','—']:[rpe>=80?'ok':rpe>=60?'me':'ma',rpe+'%']]:[]),!jug.length?['no','—']:[nd?'me':'ok',nd?(jug.length-nd)+' '+t191T('de','de','of')+' '+jug.length:t191T('Todas','Todas','All').replace('Todas',c.rama==='M'?t191T('Todos','Todos','All'):t191T('Todas','Todas','All'))],pe],prox,sem,nd,rpe}});
+  const tit=[t191T('Plan semana','Plano semana','Week plan'),t191T('Hoy','Hoje','Today'),t191T('Asistencia','Presença','Attendance'),...(t68On()?[t191T('RPE cargado','PSE lançada','RPE entered')]:[]),t191T('Disponibles','Disponíveis','Available'),t191T('Partido','Jogo','Match')];
+  const av=[];filas.forEach(F=>{if(!F.sem.length)av.push({id:'csem:'+F.c.id+':'+lun,c:'#D0402F',t:F.c.nombre+': '+t191T('sin sesiones esta semana','sem sessões nesta semana','no sessions this week'),s:t191T('Todavía no hay nada planificado','Ainda não há nada planejado','Nothing planned yet'),b:t191T('Ver','Ver','View'),f:()=>{elegirCat(F.c.id);ir('planificacion')},o:1});
+    if(F.prox&&Math.round((deIso(F.prox.fecha)-HOY)/864e5)<=7&&!(F.prox.convocados||[]).length)av.push({id:'cconv:'+F.prox.id,c:'#E0A400',t:F.c.nombre+': '+t191T('partido sin convocatoria','jogo sem convocação','match without call-up'),s:fFecha(F.prox.fecha)+' vs '+(F.prox.rival||''),b:t191T('Ver','Ver','View'),f:()=>{elegirCat(F.c.id);tabPartido='previa';ir('partido',F.prox.id)},o:2});
+    if(F.rpe!=null&&F.rpe<60)av.push({id:'crpe:'+F.c.id+':'+lun,c:'#E0A400',t:F.c.nombre+': '+t191T('solo','só','only')+' '+F.rpe+'% '+t191T('del RPE cargado','da PSE lançada','RPE entered'),s:t191T('Últimos 7 días','Últimos 7 dias','Last 7 days'),b:t191T('Ver','Ver','View'),f:()=>{elegirCat(F.c.id);ir('cargas')},o:3});
+    if(F.nd)av.push({id:'cnd:'+F.c.id+':'+F.nd,c:'#FFD400',t:F.c.nombre+': '+F.nd+' '+t191T('no disponible'+(F.nd>1?'s':''),'indisponíve'+(F.nd>1?'is':'l'),'not available'),s:t191T('El detalle está en su plantel','O detalhe está no elenco','Details in the squad'),b:t191T('Ver','Ver','View'),f:()=>{elegirCat(F.c.id);ir('plantel')},o:4})});
+  av.sort((a,b)=>a.o-b.o);const cfg=t191Cfg();T191.av=cfg.av?av.filter(a=>!t191Ocu(t191Oc(),a.id)).slice(0,3):[];
+  const ent=filas.filter(F=>F.sem.some(x=>x.fecha===hoyI)).length,fin=filas.filter(F=>F.prox&&F.prox.fecha>hoyI&&F.prox.fecha<=dom).length;
+  const hero=`<div class="t191-hero"><div style="min-width:0"><div class="t191-k a">${esc(S.club.nombre||'')} · ${t191T('Coordinación','Coordenação','Coordination')}</div><div class="t191-cuenta"><span class="t">${fFecha(hoyI)}</span></div><div class="t191-vs"><b>${cs.length} ${t191T('categorías','categorias','categories')}</b> · ${ent} ${ent===1?t191T('entrena hoy','treina hoje','trains today'):t191T('entrenan hoy','treinam hoje','train today')} · ${fin} ${fin===1?t191T('partido el fin de semana','jogo no fim de semana','weekend match'):t191T('partidos el fin de semana','jogos no fim de semana','weekend matches')}</div></div>
+   <div class="t191-acc"><div class="t191-tabs" role="tablist"><button class="${T191.tab==='sem'?'on':''}" data-t191tab="sem" role="tab" aria-selected="${T191.tab==='sem'}">${t191T('Semana','Semana','Week')}</button><button class="${T191.tab==='fin'?'on':''}" data-t191tab="fin" role="tab" aria-selected="${T191.tab==='fin'}">${t191T('Fin de semana','Fim de semana','Weekend')}</button></div><button class="btn t191-ic" id="t191Aj" title="${t191T('Ajustes del Inicio','Ajustes do Início','Home settings')}" aria-label="${t191T('Ajustes del Inicio','Ajustes do Início','Home settings')}"><svg class="t83-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button></div></div>`;
+  let cuerpo;
+  if(T191.tab==='fin'){const pr=[];filas.forEach(F=>{if(F.prox&&F.prox.fecha<=iso(sumarDias(HOY,7)))pr.push(F)});pr.sort((a,b)=>(a.prox.fecha+(a.prox.hora||'')).localeCompare(b.prox.fecha+(b.prox.hora||'')));
+    const ult=filas.map(F=>({F,p:deC(S.partidos,F.c).filter(x=>!x.fx&&t95En(x)&&x.estado==='finalizado').sort((a,b)=>b.fecha.localeCompare(a.fecha))[0]})).filter(x=>x.p&&deIso(x.p.fecha)>=sumarDias(HOY,-9));
+    cuerpo=`<div class="t191-main"><div class="t191-c"><div class="t191-cb"><span class="t191-k">${t191T('Previa de los próximos 7 días','Prévia dos próximos 7 dias','Next 7 days preview')}</span></div>${pr.length?pr.map(F=>`<div class="t191-pr"><div><b>${esc(F.c.nombre)}</b><br><small class="sub">${fFecha(F.prox.fecha)}${F.prox.hora?' · '+esc(F.prox.hora):''} · vs ${esc(F.prox.rival||'')}${F.prox.condicion?' · '+esc(F.prox.condicion):''}</small></div><span class="t191-e ${F.cols[F.cols.length-1][0]}">${esc(F.cols[F.cols.length-1][1])}</span></div>`).join(''):`<div class="t191-ok">${t191T('No hay partidos en los próximos 7 días.','Não há jogos nos próximos 7 dias.','No matches in the next 7 days.')}</div>`}</div>
+    <div class="t191-c"><span class="t191-k">${t191T('Últimos resultados','Últimos resultados','Latest results')}</span>${ult.length?ult.map(x=>{const r=t83Res(x.p);return `<div class="t191-pr"><b>${esc(x.F.c.nombre)}</b><span class="t191-e ${r==='G'?'ok':r==='E'?'me':'ma'}">${r} ${+x.p.golesF||0}-${+x.p.golesC||0} vs ${esc(x.p.rival||'')}</span></div>`}).join(''):`<div class="t191-ok">${t191T('Sin partidos jugados en los últimos días.','Sem jogos nos últimos dias.','No recent matches.')}</div>`}</div></div>`}
+  else{const td=e=>`<td><span class="t191-e ${e[0]}">${esc(e[1])}</span></td>`;
+    const tabla=`<div class="t191-tw"><table><tr><th>${t191T('Categoría','Categoria','Category')}</th>${tit.map(x=>`<th>${x}</th>`).join('')}<th>${t191T('Próximo','Próximo','Next')}</th></tr>${filas.map((F,i)=>`<tr class="f" data-t191cat="${esc(F.c.id)}"><td class="n"><b>${esc(F.c.nombre)}</b></td>${F.cols.map(td).join('')}<td class="sub" style="font-size:13px" title="${F.prox?esc(F.prox.rival||''):''}">${F.prox?fCorta(F.prox.fecha)+' vs '+esc(String(F.prox.rival||'').length>14?String(F.prox.rival).slice(0,13)+'…':(F.prox.rival||'')):'—'}</td></tr>`).join('')}</table></div>`;
+    const tarj=`<div class="t191-cat">${filas.map(F=>`<button class="t191-c t191-ct" data-t191cat="${esc(F.c.id)}"><div class="t191-cb"><b style="font-size:16px">${esc(F.c.nombre)}</b><span class="sub" style="font-size:12.5px;text-align:right">${F.prox?fCorta(F.prox.fecha)+' vs '+esc(F.prox.rival||''):''}</span></div><div class="t191-cg2">${(()=>{const p=F.cols.map((e,i)=>[e,tit[i]]).filter(([e])=>e[0]==='ma'||e[0]==='me');return p.length?p.map(([e,t])=>`<span class="t191-e ${e[0]}">${t}: ${esc(e[1])}</span>`).join(''):`<span class="t191-e ok">${t191T('Todo en orden','Tudo em ordem','All good')}</span>`})()}</div></button>`).join('')}</div>`;
+    const tot=filas.reduce((a,F)=>a+F.sem.length,0),conPlan=filas.filter(F=>F.sem.length).length;
+    cuerpo=`<div class="t191-main t191-mc ${cfg.av?'':'solo'}"><div class="t191-c" style="padding-bottom:10px"><div class="t191-cb" style="margin-bottom:12px"><span class="t191-k">${t191T('Estado de cada categoría','Estado de cada categoria','Each category')}</span><span class="sub" style="font-size:12px">${t191T('Tocá una categoría para entrar','Toque uma categoria para entrar','Tap a category to open it')}</span></div>${tabla}${tarj}</div>${cfg.av?t191AvHtml(av):''}</div>
+    <div class="t191-k4">${[[t191T('Planificación al día','Planejamento em dia','Planning up to date'),conPlan+' '+t191T('de','de','of')+' '+cs.length,t191T('categorías con sesiones esta semana','categorias com sessões nesta semana','categories with sessions this week')],[t191T('Sesiones de la semana','Sessões da semana','Sessions this week'),String(tot),t191T('entre todas las categorías','entre todas as categorias','across categories')],[t191T('Entrenan hoy','Treinam hoje','Training today'),String(ent),t191T('categorías','categorias','categories')],[t191T('Partidos del finde','Jogos do fim de semana','Weekend matches'),String(fin),t191T('hasta el domingo','até domingo','until Sunday')]].map(x=>`<div class="t191-c"><span class="t191-k">${x[0]}</span><div class="t191-big">${x[1]}</div><small class="sub">${x[2]}</small></div>`).join('')}</div>`}
+  el.innerHTML=`<div class="t191 t83">${hero}${cuerpo}</div>`;
+  const re=()=>{const y=window.scrollY;pintar();window.scrollTo(0,y)};
+  $$('[data-t191tab]',el).forEach(b=>b.onclick=()=>{T191.tab=b.dataset.t191tab;re()});
+  $$('[data-t191cat]',el).forEach(b=>b.onclick=()=>{elegirCat(b.dataset.t191cat);ir('inicio')});
+  $$('[data-t191av]',el).forEach(b=>b.onclick=()=>{const a=T191.av[+b.dataset.t191av];if(a&&a.f)a.f()});
+  $$('[data-t191x]',el).forEach(b=>b.onclick=()=>{t191Cerrar(b.dataset.t191x);re();aviso(t191T('Aviso oculto por 7 días. Si la situación cambia, vuelve a aparecer. También lo podés ver en Ajustes del Inicio.','Aviso oculto por 7 dias. Se a situação mudar, volta a aparecer.','Notice hidden for 7 days. It comes back if things change.'))});
+  {const a=$('#t191Aj',el);if(a)a.onclick=t191Ajustes}
+}
+{const v0=VISTAS.inicio;VISTAS.inicio=function(el){cancelAnimationFrame(T191.raf);try{if(typeof catAct==='function'&&catAct()==='todas'){t191Coord(el);window.__t191Err=null;return}const r=t191VistaInicio(el);window.__t191Err=null;return r}catch(e){console.error('t191',e);window.__t191Err=String(e&&e.message||e);return v0.apply(this,arguments)}}}
+try{if(typeof AYUDA!=='undefined')AYUDA.inicio=()=>[t191T('Inicio','Início','Home'),t191T('Tu semana hacia el partido de un vistazo: qué se entrena hoy, qué falta y qué necesita tu atención.','Sua semana até o jogo num relance: o que se treina hoje, o que falta e o que precisa de atenção.','Your week to the match at a glance: today’s training, what is missing and what needs attention.'),[
+ t191T('Arriba ves cuántos días faltan para el partido. Abajo, la semana día por día: tocá un día para ver su sesión.','Em cima vê quantos dias faltam para o jogo. Embaixo, a semana dia a dia: toque um dia para ver a sessão.','At the top, days to the match. Below, the week day by day: tap a day to see its session.'),
+ t191T('En «Hoy en cancha» está la pizarra de cada tarea. Si la tarea tiene pasos, se anima sola; «Modo cancha» la muestra en grande.','Em «Hoje em campo» está a prancheta de cada tarefa. Se a tarefa tem passos, anima sozinha; «Modo campo» mostra em grande.','«On the pitch today» shows each task board. Tasks with steps play by themselves; «Pitch mode» shows them big.'),
+ t191T('«Requiere atención» te avisa lo que falta (bienestar, RPE, convocatoria, alineación, análisis del rival). Cerrá un aviso con la X.','«Requer atenção» avisa o que falta. Feche um aviso com o X.','«Needs attention» lists what is missing. Close a notice with the X.'),
+ t191T('En «Ajustes del Inicio» (el botón de las barritas) apagás los avisos o la animación.','Em «Ajustes do Início» desliga os avisos ou a animação.','In «Home settings» you can turn off notices or the animation.')]]}catch(e){}
 </script><script id="t151b-js">
 {const j0=ICOS_H.J;ICOS_H.J=c=>{if(c!=='club')return j0(c);const {t,c1,c2}=camisetaClub();if(t==='lisa')return j0(c1);const v=t!=='rayas';let r='';for(let i=0;i<7;i++){const a=(4+i*16/7).toFixed(2),b=(16/7+.05).toFixed(2);r+=v?`<rect x="${a}" y="4" width="${b}" height="16" fill="${i%2?c2:c1}"/>`:`<rect x="4" y="${a}" width="16" height="${b}" fill="${i%2?c2:c1}"/>`}const id='t151ic'+(++_idMat);return `<defs><clipPath id="${id}"><circle cx="12" cy="12" r="8"/></clipPath></defs><g clip-path="url(#${id})">${r}</g><circle cx="12" cy="12" r="8" fill="none" stroke="#141412" stroke-width="1"/>`}}
 /* t151: pizarra — modo inicial, aviso de serie, alto fijo de la cancha, barra de arriba */
