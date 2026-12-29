@@ -1274,7 +1274,25 @@ button.t89-card{cursor:pointer}button.t89-card:hover{border-color:#3B82F6}
  .t191-tw{display:none}.t191-cat{display:flex}
 }
 @media (prefers-reduced-motion:reduce){.t191 *{transition:none!important}}
-</style></head>
+</style><style id="t192-css">
+.t192{display:grid;gap:12px}
+.t192 .op{display:flex;gap:14px;align-items:flex-start;text-align:left;border:1.5px solid var(--linea);border-radius:14px;padding:16px;background:var(--carta);color:var(--txt);cursor:pointer;font:inherit;width:100%}
+.t192 .op:hover{border-color:var(--sub)}.t192 .op:focus-visible{outline:2px solid var(--met,#FFD400);outline-offset:2px}
+.t192 .op .ic{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center}
+.t192 .op b{display:block;font-size:16.5px;margin-bottom:4px}.t192 .op small{display:block;color:var(--sub);font-size:14px;line-height:1.45}
+.t192 .op.a{border-color:#2EBD59}.t192 .op.a .ic{background:rgba(46,189,89,.15);color:#2EBD59}.t192 .op.b .ic{background:rgba(208,64,47,.14);color:#D0402F}
+.t192 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:rgba(46,189,89,.15);color:#2EBD59;margin-left:6px;vertical-align:middle}
+.t192 .warn{border:1.5px solid #D0402F;background:rgba(208,64,47,.08);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}.t192 .warn b{color:#D0402F}.t192 .warn ul{margin:6px 0 0;padding-left:18px}
+.t192 .nota{font-size:13.5px;color:var(--sub);line-height:1.5;margin:0}
+.t192 .pa{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--linea);border-radius:12px;padding:12px 14px}
+.t192 .pa .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--linea);color:var(--txt)}
+.t192 .pa.ok .n{background:#2EBD59;color:#fff}.t192 .pa.ok b{color:#2EBD59}
+.t192 .pa .campo{margin-top:8px}.t192 .pa input{width:100%}
+.t192 .falta{font-size:13px;color:#E0A400;margin-top:6px}
+.btn.t192-rojo{background:#D0402F;color:#fff;border-color:#D0402F}.btn.t192-rojo:disabled{opacity:.45;cursor:not-allowed}
+.t192-pan p{margin:0 0 10px;color:var(--sub);font-size:14px}
+</style>
+</head>
 <body>
 <title>METODIKA CLUBES</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12861,7 +12879,7 @@ VISTAS.ajustes=el=>{
     ${nube?`<div class="panel"><h3>Espacio en la nube</h3><p class="sub" style="margin:0 0 12px;font-size:14px">METODIKA usa el plan gratis de la nube: <b>1 GB para todos los clubes juntos</b>. Lo que más ocupa son los videos subidos y las fotos. Los clips marcados con Clip no ocupan casi nada.</p><div id="espRes" style="margin-bottom:12px"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="espCalc">Calcular espacio</button>${typeof esDuenia==='function'&&esDuenia()?'<button class="btn" id="espTodos">Ver todos los clubes</button>':''}</div></div>`:''}
     <div class="panel"><h3>Copia de seguridad</h3><p class="sub" style="margin:0 0 12px;font-size:14px">${nube?'Los datos del club se guardan en la nube y los ve todo el cuerpo técnico. Además, METODIKA hace sola una copia por día en la nube y guarda las últimas 14. Igual podés guardar una copia en tu compu: incluye Videoanálisis y Análisis de rival (los textos y clips marcados, no los videos).':'Los datos se guardan en este dispositivo y navegador. Hacé una copia cada tanto para no perderlos o para pasarlos a otra compu.'}</p>
       ${nube?'<h4 style="margin:4px 0 8px">Copias automáticas</h4><div id="respAuto" style="margin-bottom:14px"><div class="sub" style="font-size:13.5px">Cargando…</div></div><h4 style="margin:4px 0 8px">Copia en tu compu</h4>':''}<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start"><button class="btn" id="desD">Descargar copia</button><button class="btn" id="expD">Copiar mis datos</button>${nube&&!esAdmin()?'':'<label class="btn" for="impF">Restaurar desde archivo</label><input type="file" id="impF" accept=".json,application/json,text/plain" hidden>'}${nube&&!esAdmin()?'':'<button class="btn" id="impT">Pegar copia</button>'}</div></div>
-    ${nube&&!esAdmin()?'':`<div class="panel"><h3>Empezar de nuevo</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${nube?'':'<button class="btn" id="verDemo">Cargar club de ejemplo</button>'}<button class="btn peligro" id="vaciar">Borrar todo y empezar de cero</button></div></div>`}
+    ${nube&&!esAdmin()?'':`<div class="panel t192-pan"><h3>${t191T('Empezar de nuevo','Começar de novo','Start over')}</h3><p>${t191T('Para la temporada que viene o para arrancar de cero.','Para a próxima temporada ou para começar do zero.','For next season or to start from scratch.')}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${nube?'':'<button class="btn" id="verDemo">Cargar club de ejemplo</button>'}<button class="btn" id="t192Op">${t191T('Ver opciones','Ver opções','See options')}</button></div></div>`}
   </div></div>`;
   const addA=()=>{if(!$('#aCont').value.trim()){aviso('Escribí el concepto que querés agregar.');$('#aCont').focus();return}const n=agregarContenido($('#aCont').value);if(n){aviso('Concepto agregado: '+n);pintar()}};
   conectarSugerencias(el);
@@ -12884,7 +12902,7 @@ VISTAS.ajustes=el=>{
   if($('#impF'))$('#impF').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>restaurar(r.result);r.readAsText(f)};
   if($('#impT'))$('#impT').onclick=()=>modal('Pegar copia',`<textarea id="pegD" style="min-height:200px;font-family:monospace;font-size:12px" placeholder="Pegá acá el texto de la copia"></textarea><div class="modal-pie"><button class="btn" data-cerrar>Cancelar</button><button class="btn pri" id="okP">Restaurar</button></div>`,{alMontar:m=>$('#okP',m).onclick=()=>{const v=$('#pegD',m).value;cerrarModal();restaurar(v)}});
   if($('#verDemo'))$('#verDemo').onclick=()=>confirmar('¿Cargar el club de ejemplo?','Reemplaza los datos actuales por el club ficticio.','Cargar ejemplo',()=>{S=crearDemo();guardar();ir('inicio')});
-  if($('#vaciar'))$('#vaciar').onclick=()=>confirmar('¿Borrar todo?','Se eliminan plantel, sesiones, partidos, asistencia y evaluaciones.'+(MODO==='nube'?' Quedan en la Papelera '+PAPEL_DIAS+' días por si te arrepentís.':' Hacé una copia antes si la necesitás.'),'Borrar todo',()=>{(S.jugadores||[]).forEach(x=>cicloBorrarId(x.id));S=clubVacio();guardar();ir('ajustes');aviso('Listo. Empezá cargando los datos del club.')});
+  if($('#t192Op'))$('#t192Op').onclick=()=>t192Elegir();
 };
 function temaActual(){let t='';try{t=localStorage.getItem('metodika_tema')||''}catch(e){}return t||'dark'}
 function aplicarTema(){let t=temaActual();if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}
@@ -17711,6 +17729,7 @@ function t191DiasSin(dias,p){const hoyI=iso(HOY),lim=p?p.fecha:iso(dias[6]),out=
     const a=iso(sumarDias(d,-7)),b=iso(sumarDias(d,-14));if(SS().some(x=>x.fecha===a)&&SS().some(x=>x.fecha===b))out.push(f)});return out}
 function t191Avisos(rol,dias,p){const L=[],hoyI=iso(HOY),hace3=iso(sumarDias(HOY,-3)),hace2=iso(sumarDias(HOY,-2)),sal=tieneSens('salud'),pl=RAMA()==='M';
   const jugs=n=>n===1?J('sg'):J('pl');
+  {const ft=t192Fin(1.5);if(ft)L.push(ft)}
   /* bienestar (solo con permiso de salud) */
   if(sal){const al=[];SS().filter(s=>s.fecha<=hoyI&&s.fecha>=hace2&&s.bienestar).sort((a,b)=>b.fecha.localeCompare(a.fecha)).forEach(s=>Object.entries(s.bienestar).forEach(([k,v])=>{const j=jugador(k),a=alertasBien(v);if(j&&a.length&&!al.some(x=>x.j.id===k))al.push({j,a,s})}));
     if(al.length===1)L.push({id:'bien:'+al[0].s.id+':'+al[0].j.id,c:'#D0402F',t:t191Nom(al[0].j)+' · '+al[0].a.join(', '),s:t191T('Lo marcó en el bienestar del ','Marcou no bem-estar de ','Reported in wellness on ')+fFecha(al[0].s.fecha),b:t191T('Ver','Ver','View'),f:()=>verSesion(al[0].s.id),o:1});
@@ -17867,6 +17886,7 @@ function t191Coord(el){const hoyI=iso(HOY),d0=cats()[0].id,cs=cats(),hace30=suma
     if(F.prox&&Math.round((deIso(F.prox.fecha)-HOY)/864e5)<=7&&!(F.prox.convocados||[]).length)av.push({id:'cconv:'+F.prox.id,c:'#E0A400',t:F.c.nombre+': '+t191T('partido sin convocatoria','jogo sem convocação','match without call-up'),s:fFecha(F.prox.fecha)+' vs '+(F.prox.rival||''),b:t191T('Ver','Ver','View'),f:()=>{elegirCat(F.c.id);tabPartido='previa';ir('partido',F.prox.id)},o:2});
     if(F.rpe!=null&&F.rpe<60)av.push({id:'crpe:'+F.c.id+':'+lun,c:'#E0A400',t:F.c.nombre+': '+t191T('solo','só','only')+' '+F.rpe+'% '+t191T('del RPE cargado','da PSE lançada','RPE entered'),s:t191T('Últimos 7 días','Últimos 7 dias','Last 7 days'),b:t191T('Ver','Ver','View'),f:()=>{elegirCat(F.c.id);ir('cargas')},o:3});
     if(F.nd)av.push({id:'cnd:'+F.c.id+':'+F.nd,c:'#FFD400',t:F.c.nombre+': '+F.nd+' '+t191T('no disponible'+(F.nd>1?'s':''),'indisponíve'+(F.nd>1?'is':'l'),'not available'),s:t191T('El detalle está en su plantel','O detalhe está no elenco','Details in the squad'),b:t191T('Ver','Ver','View'),f:()=>{elegirCat(F.c.id);ir('plantel')},o:4})});
+  {const ft=t192Fin(0);if(ft)av.push(ft)}
   av.sort((a,b)=>a.o-b.o);const cfg=t191Cfg();T191.av=cfg.av?av.filter(a=>!t191Ocu(t191Oc(),a.id)).slice(0,3):[];
   const ent=filas.filter(F=>F.sem.some(x=>x.fecha===hoyI)).length,fin=filas.filter(F=>F.prox&&F.prox.fecha>hoyI&&F.prox.fecha<=dom).length;
   const hero=`<div class="t191-hero"><div style="min-width:0"><div class="t191-k a">${esc(S.club.nombre||'')} · ${t191T('Coordinación','Coordenação','Coordination')}</div><div class="t191-cuenta"><span class="t">${fFecha(hoyI)}</span></div><div class="t191-vs"><b>${cs.length} ${t191T('categorías','categorias','categories')}</b> · ${ent} ${ent===1?t191T('entrena hoy','treina hoje','trains today'):t191T('entrenan hoy','treinam hoje','train today')} · ${fin} ${fin===1?t191T('partido el fin de semana','jogo no fim de semana','weekend match'):t191T('partidos el fin de semana','jogos no fim de semana','weekend matches')}</div></div>
@@ -17936,5 +17956,51 @@ function t151Frame(){const fr=document.querySelector('.analisis-frame');if(!fr||
 addEventListener('resize',()=>{if(typeof ruta!=='undefined'&&ruta==='videoanalisis')t151Frame()});
 function t151Once(tit){const L=[['ARQ',arqTxt()],['DEF','Defensa'],['MED','Mediocampo'],['DEL',gRama('Delantera','Delantera','Delantera')]],g={};tit.forEach(x=>{const k=lineaDe(x.j);(g[k]=g[k]||[]).push(x)});
   return `<div class="sub" style="margin-bottom:8px">Las 11 con más partidos de titular, por línea. Para verla dibujada en la cancha, cargá la alineación en los partidos.</div><div class="t151-on">${[...L,['SIN','Sin puesto']].filter(([k])=>g[k]).map(([k,t])=>`<div class="t151-onl"><small>${esc(t)}</small>${g[k].map(x=>`<span class="t151-onj">${avatar(x.j)}<b>${esc(x.j.apellido||x.j.nombre)}</b><span class="sub">${x.t} PT</span></span>`).join('')}</div>`).join('')}</div>`}
-</script></body>
+</script><script id="t192-js">
+/* v192 · Empezar de nuevo: temporada nueva o borrar todo (con copia y nombre), y aviso de fin de temporada */
+const T192I={cal:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>',
+  tr:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>'};
+function t192Puede(){if(typeof VER_COMO!=='undefined'&&VER_COMO)return false;if(typeof MODO!=='undefined'&&MODO==='nube')return typeof esAdmin==='function'&&esAdmin();return true}
+/* año de la temporada activa: «2026», «Temporada 2026», «2026/27» → 2026 */
+function t192Anio(){const a=t95Act(),n=String((a&&a.nombre)||(S.club&&S.club.temporada)||'');const m=n.match(/(19|20)\d{2}/);return m?{n,y:+m[0]}:null}
+function t192Fin(o){try{if(!S||S.demo||!t192Puede()||(typeof puedeEditar==='function'&&!puedeEditar())||t95SoloVer())return null;
+  const t=t192Anio();if(!t)return null;const Y=HOY.getFullYear(),hoyI=iso(HOY);
+  const quedan=(S.partidos||[]).some(p=>!p.fx&&p.estado!=='finalizado'&&p.fecha>=hoyI&&t95En(p,t95Act()));
+  if(!(t.y<Y||(t.y===Y&&HOY.getMonth()===11&&!quedan)))return null;
+  return {id:'temp:'+t.n,c:'#FFD400',t:t191T('La temporada '+t.n+' terminó. ¿Arrancás '+(t.y+1)+'?','A temporada '+t.n+' terminou. Começa '+(t.y+1)+'?','Season '+t.n+' is over. Starting '+(t.y+1)+'?'),
+    s:t191T('Temporada nueva en el mismo club, o empezar de cero','Temporada nova no mesmo clube, ou começar do zero','New season in the same club, or start from scratch'),b:t191T('Ver opciones','Ver opções','See options'),f:()=>{ir('ajustes');setTimeout(t192Elegir,60)},o}}catch(e){return null}}
+function t192Elegir(){if(!t192Puede()){aviso(t191T('Esto lo hace quien administra el club.','Isso é feito por quem administra o clube.','Only the club admin can do this.'));return}
+  modal(t191T('Empezar de nuevo','Começar de novo','Start over'),`<div class="t192"><p class="nota" style="font-size:15px">${t191T('Elegí cómo querés seguir.','Escolha como quer seguir.','Choose how you want to continue.')}</p>
+  <button type="button" class="op a" id="t192A"><span class="ic">${T192I.cal}</span><span><b>${t191T('Empezar una temporada nueva','Começar uma temporada nova','Start a new season')} <span class="tag">${t191T('Recomendado','Recomendado','Recommended')}</span></b><small>${t191T('Seguís en el mismo club. La temporada actual queda guardada tal cual y la podés ver cuando quieras. La nueva empieza vacía y elegís quiénes siguen. Tu biblioteca de tareas sigue con vos.','Você segue no mesmo clube. A temporada atual fica salva como está e você pode vê-la quando quiser. A nova começa vazia e você escolhe quem continua. Sua biblioteca de tarefas continua com você.','You stay in the same club. The current season is kept as it is and you can see it any time. The new one starts empty and you choose who stays. Your task library stays with you.')}</small></span></button>
+  <button type="button" class="op b" id="t192B"><span class="ic">${T192I.tr}</span><span><b>${t191T('Borrar todo y empezar de cero','Apagar tudo e começar do zero','Delete everything and start from scratch')}</b><small>${t191T('Para cuando cambiás de institución y no querés nada de lo anterior. Se borran el plantel, las sesiones, los partidos, tus tareas y las temporadas.','Para quando você muda de instituição e não quer nada do anterior. São apagados o elenco, as sessões, os jogos, suas tarefas e as temporadas.','For when you move to another club and want nothing from before. The squad, sessions, matches, your tasks and the seasons are deleted.')}</small></span></button></div>`,
+  {alMontar:m=>{$('#t192A',m).onclick=()=>{cerrarModal();t95Cerrar()};$('#t192B',m).onclick=()=>{cerrarModal();t192Borrar()}}})}
+function t192Norm(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
+function t192Propias(){const B=new Set(((typeof BIB26!=='undefined'&&BIB26.tareas)||[]).map(t=>t.id));return (S.tareas||[]).filter(t=>!B.has(t.id)).length}
+async function t192Copia(){const c=sinCiclo(S);try{const mods=await copiaModulos();if(mods.length)c._modulos=mods}catch(e){}
+  const nom=(slugRival(S.club.nombre||'')||'club'),fn='metodika-'+nom+'-'+iso(HOY)+'.json';
+  const b=new Blob([JSON.stringify(c)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return fn}
+function t192Borrar(){if(!t192Puede())return;if(typeof t82Previa==='function'&&t82Previa())return;if(sinPermisoEditar())return;
+  const nube=MODO==='nube',nomC=(S.club.nombre&&S.club.nombre!=='Mi club')?S.club.nombre:'',clave=nomC||t191T('BORRAR','APAGAR','DELETE');
+  const n=(k)=>(S[k]||[]).length,cs=cats().length,tp=t192Propias(),lis=[];
+  const pz=[cs+' '+t191T(cs===1?'categoría':'categorías',cs===1?'categoria':'categorias',cs===1?'category':'categories'),n('jugadores')+' '+J('pl'),n('sesiones')+' '+t191T('sesiones','sessões','sessions'),n('partidos')+' '+t191T('partidos','jogos','matches')];
+  if(tp)pz.push(tp+' '+t191T(tp===1?'tarea propia de la biblioteca':'tareas propias de la biblioteca',tp===1?'tarefa própria da biblioteca':'tarefas próprias da biblioteca',tp===1?'own library task':'own library tasks'));
+  lis.push(pz.slice(0,-1).join(', ')+' '+t191T('y','e','and')+' '+pz[pz.length-1]+'.');
+  lis.push(t191T('También la asistencia, las evaluaciones, las temporadas, el nombre y el escudo del club.','Também a presença, as avaliações, as temporadas, o nome e o escudo do clube.','Also attendance, evaluations, seasons, and the club name and crest.'));
+  if(nube)lis.push(t191T('Tu cuenta, el plan y el código del club siguen igual. Quienes están en el cuerpo técnico siguen en el club: si querés sacar a alguien, hacelo en Ajustes › Equipo.','Sua conta, o plano e o código do clube seguem iguais. Quem está na comissão técnica continua no clube: para tirar alguém, use Ajustes › Equipe.','Your account, plan and club code stay the same. Staff members stay in the club: to remove someone, use Settings › Team.'));
+  const papel=nube?t191T('Lo borrado queda '+PAPEL_DIAS+' días en la Papelera, por si te arrepentís.','O que for apagado fica '+PAPEL_DIAS+' dias na Lixeira, caso você se arrependa.','Deleted items stay '+PAPEL_DIAS+' days in the Trash in case you change your mind.'):t191T('En este dispositivo no hay Papelera: la copia es la única forma de recuperarlo.','Neste dispositivo não há Lixeira: a cópia é a única forma de recuperar.','There is no Trash on this device: the copy is the only way to recover it.');
+  const falta=nube?SENS.filter(x=>x!=='ciclo'&&!tieneSens(x)).map(x=>SENS_NOM[x]):[];
+  modal(t191T('Borrar todo y empezar de cero','Apagar tudo e começar do zero','Delete everything and start from scratch'),`<div class="t192"><div class="warn"><b>${nube?t191T('Esto borra todo el club.','Isto apaga todo o clube.','This deletes the whole club.'):t191T('Esto no se puede deshacer.','Isto não pode ser desfeito.','This cannot be undone.')}</b> ${t191T('Se borra','Apaga-se','Deletes')}${nomC?' <b>'+esc(nomC)+'</b>':''}:<ul>${lis.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>
+  <div class="pa" id="t192P1"><span class="n">1</span><div style="flex:1"><b>${t191T('Descargá una copia','Baixe uma cópia','Download a copy')}</b><div class="nota">${t191T('Obligatorio antes de seguir.','Obrigatório antes de continuar.','Required before continuing.')}</div><div style="margin-top:8px"><button type="button" class="btn chico" id="t192Cp">${T192I.dl}${t191T('Descargar copia','Baixar cópia','Download copy')}</button></div>${falta.length?`<div class="falta">${esc(t191T('La copia sale sin: ','A cópia sai sem: ','The copy will not include: ')+falta.join(', ')+t191T(' (te falta ese permiso).',' (falta essa permissão).',' (you lack that permission).'))}</div>`:''}</div></div>
+  <div class="pa" id="t192P2"><span class="n">2</span><div style="flex:1"><b>${nomC?t191T('Escribí el nombre del club para confirmar','Escreva o nome do clube para confirmar','Type the club name to confirm'):t191T('Escribí '+clave+' para confirmar','Escreva '+clave+' para confirmar','Type '+clave+' to confirm')}</b><label class="campo"><input type="text" id="t192N" data-nosucio autocomplete="off" placeholder="${esc(clave)}" aria-label="${esc(clave)}"></label></div></div>
+  <p class="nota">${esc(papel)}</p>
+  <div class="modal-pie"><button type="button" class="btn fantasma" data-cerrar style="margin-right:auto">${t191T('Cancelar','Cancelar','Cancel')}</button><button type="button" class="btn t192-rojo" id="t192Ok" disabled>${t191T('Borrar todo','Apagar tudo','Delete everything')}</button></div></div>`,
+  {alMontar:m=>{let cp=false;const ok=$('#t192Ok',m),inp=$('#t192N',m);
+    const chk=()=>{ok.disabled=!(cp&&t192Norm(inp.value)===t192Norm(clave))};
+    $('#t192Cp',m).onclick=async()=>{const b=$('#t192Cp',m);b.disabled=true;b.textContent=t191T('Armando la copia…','Montando a cópia…','Preparing the copy…');let fn='';try{fn=await t192Copia()}catch(e){b.disabled=false;b.innerHTML=T192I.dl+t191T('Reintentar','Tentar de novo','Try again');aviso(t191T('No se pudo armar la copia.','Não foi possível montar a cópia.','Could not prepare the copy.'));return}
+      cp=true;$('#t192P1',m).classList.add('ok');b.innerHTML=T192I.dl+esc(t191T('Copia descargada · ','Cópia baixada · ','Copy downloaded · ')+fn);b.disabled=false;chk();inp.focus()};
+    inp.oninput=chk;
+    ok.onclick=()=>{if(ok.disabled)return;cerrarModal();(S.jugadores||[]).forEach(x=>cicloBorrarId(x.id));S=clubVacio();guardar();ir('ajustes');aviso(t191T('Listo. Empezá cargando los datos del club.','Pronto. Comece cadastrando os dados do clube.','Done. Start by entering the club details.'))}}})}
+</script>
+</body>
 </html>
