@@ -1292,6 +1292,17 @@ button.t89-card{cursor:pointer}button.t89-card:hover{border-color:#3B82F6}
 .btn.t192-rojo{background:#D0402F;color:#fff;border-color:#D0402F}.btn.t192-rojo:disabled{opacity:.45;cursor:not-allowed}
 .t192-pan p{margin:0 0 10px;color:var(--sub);font-size:14px}
 </style>
+<style id="t193-css">
+/* 1) crear contenido dentro de la grilla del microciclo: franja a lo ancho debajo del día */
+.mpe-grid>.t193-nv{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;margin:2px 0 8px;padding:10px 12px;border:1.5px solid var(--met,#FFD400);border-radius:12px;background:rgba(255,212,0,.07)}
+.mpe-grid>.t193-nv .tt{grid-column:1/-1;font-size:13.5px;font-weight:700;color:var(--txt)}
+.mpe-grid>.t193-nv input{min-width:0;min-height:42px;font-size:15px}
+.mpe-grid>.t193-nv .btn{min-height:42px}
+@media (max-width:640px){.mpe-grid>.t193-nv{grid-template-columns:1fr 1fr}.mpe-grid>.t193-nv input{grid-column:1/-1}}
+/* 4) cerrar la temporada: el botón siempre a la vista y la lista más baja */
+#capaModal .modal:has(#t95Ok) .t95-js{max-height:min(34vh,320px)}
+#capaModal .modal:has(#t95Ok) .modal-pie{position:sticky;bottom:0;z-index:3;background:var(--carta,#15181d);padding-top:12px;padding-bottom:4px;box-shadow:0 -10px 14px -8px rgba(0,0,0,.35)}
+</style>
 </head>
 <body>
 <title>METODIKA CLUBES</title>
@@ -10269,7 +10280,7 @@ function pantallaAcceso(msg=''){
   const q=id=>$('#'+id);
   if(q('aCrear'))q('aCrear').onclick=()=>{recordarAcceso();modoAcceso='crear';pantallaAcceso()};
   if(q('aEntrar'))q('aEntrar').onclick=()=>{recordarAcceso();modoAcceso='entrar';pantallaAcceso()};
-  if(q('aOlvido'))q('aOlvido').onclick=async()=>{const mail=$('#accMail').value.trim();if(!mail){err('Escribí tu mail arriba y tocá de nuevo “Olvidé mi contraseña”.');return}try{await auth.sendPasswordResetEmail(mail);err('');err('');$('#accErr').style.color='var(--verde)';$('#accErr').textContent='Listo: te mandamos un mail a '+mail+' con un link para crear una contraseña nueva. Si no lo ves en unos minutos, revisá Spam o Correo no deseado.'}catch(x){err(errTxt(x))}};
+  if(q('aOlvido'))q('aOlvido').onclick=async()=>{const mail=$('#accMail').value.trim();if(!mail){err('Escribí tu mail arriba y tocá de nuevo “Olvidé mi contraseña”.');return}try{try{auth.languageCode=t193Lang()}catch(e){}await auth.sendPasswordResetEmail(mail);err('');err('');$('#accErr').style.color='var(--verde)';$('#accErr').textContent='Listo: te mandamos un mail a '+mail+' con un link para crear una contraseña nueva. Si no lo ves en unos minutos, revisá Spam o Correo no deseado.'}catch(x){err(errTxt(x))}};
   q('aDemo').onclick=()=>{MODO='demo';S=crearDemo();S.pizarras.forEach(normalizar);document.body.classList.remove('sin-menu');ir('inicio')};
 }
 
@@ -10283,7 +10294,7 @@ function redAlta(){if(!navigator.onLine)throw errorAlta()}
 function urlVerif(){return location.origin+location.pathname}
 async function mandarVerificacion(u,silencio){const k='mtk_verif_'+u.uid;let t=0;try{t=+localStorage.getItem(k)||0}catch(e){}
   if(Date.now()-t<60000){if(!silencio)throw Object.assign(new Error('espera'),{code:'mtk/espera'});return}
-  try{await u.sendEmailVerification({url:urlVerif()});try{localStorage.setItem(k,String(Date.now()))}catch(e){}}catch(e){if(!silencio)throw e}}
+  try{try{auth.languageCode=t193Lang()}catch(e){}await u.sendEmailVerification({url:urlVerif()});try{localStorage.setItem(k,String(Date.now()))}catch(e){}}catch(e){if(!silencio)throw e}}
 function pantallaVerificar(msg=''){const m=(USR&&USR.email)||'';
   pantallaCompleta(`${marcaGrande()}${pasosAlta(1)}<h1 style="text-align:center">${s02t('Confirmá tu mail','Confirme seu e-mail','Confirm your email')}</h1>
   <p class="sub" style="text-align:center;max-width:480px;margin:6px auto 6px">${s02t('Te mandamos un mail a','Enviamos um e-mail para','We sent an email to')} <b>${esc(m)}</b>.</p>
@@ -11287,7 +11298,7 @@ function copiaSinFotos(){const c=JSON.parse(JSON.stringify(S));c.jugadores=(c.ju
 /* Copias del formato 3: una porción por categoría y por tipo de dato sensible. Cada persona guarda lo que puede
    escribir; solo Administración las abre, y las sensibles solo con ese permiso. */
 async function respaldoDiario3(){
-  if(!puedeEditar()||navigator.onLine===false)return;
+  if(!puedeEditar()||navigator.onLine===false)return;if(!t193CopiaOk())return;
   const hoy=iso(new Date()),dref=db.collection('clubes').doc(CLUB).collection('datos'),uidU=USR.uid,por={};
   const add=(c,s0,k,v)=>{const id='~resp-'+hoy+(c?'#'+c:'')+(s0?'#'+s0:'');(por[id]=por[id]||{cat:c,s:s0,datos:{}}).datos[k]=v};
   KS.forEach(b=>{if(puedeEscribirBin(b))add(binCat(b),binS(b),b,mapaLocal(b))});
@@ -11429,7 +11440,7 @@ function panelEquipoHtml(){
   const sol=esAdmin()&&SOLIC.length?`<div class="panel" style="border-color:var(--amarillo);border-width:2px;margin-bottom:16px"><h3>Pedidos para unirse (${SOLIC.length})</h3><div class="lista">${SOLIC.map(s=>`<div class="fila"><div style="flex:1;min-width:0"><b>${esc(s.nombre||'Sin nombre')}</b><div class="sub" style="font-size:12.5px;overflow-wrap:anywhere">${esc(s.email||'')}</div></div><button class="btn chico pri" data-aprobar="${s.uid}">Aprobar</button><button class="btn chico" data-rechazar="${s.uid}">Rechazar</button></div>`).join('')}</div></div>`:'';
   const ep=estadoPlan(),lim=limitePersonas(),nP=Object.keys(mi).length;
   const planTxt=ep.tipo==='pago'?`<b>Plan ${esc((PLANES[PLAN.tipo]||PLANES.club).n)}</b>${lim?` · ${nP} de ${lim} personas`:' · personas sin límite'}${PLAN.hasta?` · vence el ${fFecha(PLAN.hasta)}`:''}`:ep.tipo==='prueba'?`<b>Prueba gratis</b> · ${ep.quedan===1?'queda 1 día':'quedan '+ep.quedan+' días'}`:'';
-  return `${sol}${planTxt?`<div class="panel" style="margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span>${planTxt}</span><button class="btn chico der" id="verPlan2" style="margin-left:auto">Ver planes</button></div>`:''}${t76Sus()}<div class="panel" style="margin-bottom:16px"><div class="panel-cab"><h3>Cuerpo técnico</h3><div class="der"><span class="chip">${nP}${lim?' / '+lim:''} personas</span></div></div>
+  return `${sol}${planTxt?`<div class="panel" style="margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span>${planTxt}</span><button class="btn chico der" id="verPlan2" style="margin-left:auto">Ver planes</button></div>`:''}${t76Sus()}<div class="panel" style="margin-bottom:16px"><div class="panel-cab"><h3>Cuerpo técnico</h3><div class="der"><span class="chip">${nP}${lim?' / '+lim:''} ${nP===1&&!lim?'persona':'personas'}</span></div></div>
     ${esAdmin()?`<div class="codigo-club"><div><div class="etq">Código del club</div><div class="dato" style="letter-spacing:4px">${esc(CLUBDOC.codigo||'')}</div></div><div class="sub" style="font-size:13.5px;flex:1;min-width:200px">Compartilo con tu cuerpo técnico. Se registran en METODIKA, eligen “Unirme a un club” y escriben este código. Vos aprobás cada pedido.</div><button class="btn chico" id="copCod">Copiar código</button></div>`:`<div class="sub" style="font-size:13.5px">Para sumar a alguien al cuerpo técnico, pedile el código del club a quien lo administra.</div>`}
     <div class="lista" style="margin-top:10px">${filas}</div></div>
     <div class="panel" style="margin-bottom:16px"><h3>Mi cuenta</h3><p style="margin:0 0 10px">${esc((PERFIL&&PERFIL.nombre)||USR.displayName||'')} · <span class="sub">${esc(USR.email)}</span></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cambiarPass">Cambiar contraseña</button><button class="btn" id="cerrarSes">Cerrar sesión</button><a class="btn" id="t76Baja" href="${LEGAL_URL.baja}" target="_blank" rel="noopener noreferrer">Pedir la baja de mi cuenta</a>${!esAdmin()?'<button class="btn peligro" id="salirClub">Salir del club</button>':''}</div></div>`;
@@ -11455,7 +11466,7 @@ function conectarPanelEquipo(el){
       $('#asOk',m).onclick=async()=>{const r=creadora?'admin':$('#asR',m).value,acc={cats:$('#asTodas',m).checked?['*']:$$('[data-ac]:checked',m).map(x=>x.value)};$$('[data-as]',m).forEach(c=>acc[c.dataset.as]=c.checked);
         try{await ref.update({['miembros.'+u]:r,['acceso.'+u]:acc});S.club.equipo={...(S.club.equipo||{}),[u]:{rol:$('#asP',m).value,cats:acc.cats.includes('*')?[]:acc.cats}};if(rolPerm()==='admin')guardar();cerrarModal();aviso('Permisos guardados')}catch(x){aviso(errTxt(x))}}}})});
   $('#cerrarSes',el).onclick=()=>salirSeguro();
-  $('#cambiarPass',el).onclick=async()=>{if(t82Previa())return;try{await auth.sendPasswordResetEmail(USR.email);aviso('Te mandamos un mail a '+USR.email+' para cambiar la contraseña.')}catch(x){aviso(errTxt(x))}};
+  $('#cambiarPass',el).onclick=async()=>{if(t82Previa())return;try{try{auth.languageCode=t193Lang()}catch(e){}await auth.sendPasswordResetEmail(USR.email);aviso('Te mandamos un mail a '+USR.email+' para cambiar la contraseña.')}catch(x){aviso(errTxt(x))}};
   const sc=$('#salirClub',el);if(sc)sc.onclick=()=>t82Previa()||confirmar('¿Salir del club?','Vas a dejar de ver sus datos. Para volver tenés que pedir unirte otra vez. Antes de salir se guarda en la nube lo que falte, y después se borra de esta compu lo guardado de este club (también Videoanálisis y Análisis de rival).','Salir del club',()=>salirDelClubSeguro(ref,FV));
 }
 
@@ -11522,7 +11533,7 @@ setInterval(()=>{if(ACT_BLOQ&&!document.getElementById('capaAct')&&ACT_ULT)capaA
 if(typeof window!=='undefined'){setTimeout(revisarVersion,4000);setInterval(revisarVersion,5*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')revisarVersion()});
   try{const u=new URL(location.href);if(u.searchParams.has('act')){u.searchParams.delete('act');history.replaceState(history.state,'',u.toString())}}catch(e){}}
 function iniciarNube(){
-  firebase.initializeApp(FB_CONFIG);auth=firebase.auth();db=firebase.firestore();if(typeof t87Red==='function')t87Red();
+  firebase.initializeApp(FB_CONFIG);auth=firebase.auth();db=firebase.firestore();try{auth.languageCode=t193Lang()}catch(e){}if(typeof t87Red==='function')t87Red();
   const qs=new URLSearchParams(location.search),conf=qs.get('conf'),pc=qs.get('partido');if(conf&&/^[a-z0-9]{10,40}$/.test(conf)){paginaConfirmar(conf);return}
   {const cj=qs.get('confj');if(cj&&/^[a-z0-9]{10,40}$/.test(cj)){paginaConfirmarJ(cj);return}}
   if(pc&&/^[a-z0-9]{10,40}$/.test(pc)){paginaPartido(pc);return}
@@ -11536,7 +11547,7 @@ function iniciarNube(){
   let primera=true;
   auth.onAuthStateChanged(u=>{
     cortarSubs();clearInterval(tEspera);
-    if(u){if(registrando)return;if(primera||!USR||USR.uid!==u.uid)alEntrar(u)}
+    if(u){if(registrando)return;if(!primera&&USR&&USR.uid!==u.uid){t193CambioCuenta();return}if(primera||!USR||USR.uid!==u.uid)alEntrar(u)}
     else{USR=null;PERFIL=null;CLUB=null;CLUBDOC=null;SOLIC=[];MODO='local';resetSync();try{S=crearDemo();cerrarModal()}catch(e){}pantallaAcceso()}
     primera=false;
   });
@@ -15457,10 +15468,11 @@ document.addEventListener('change',e=>{const sel=e.target;if(!sel||!sel.matches|
   e.stopImmediatePropagation();{const d=[...sel.options].find(o=>o.defaultSelected&&o.value!=='__t65n');sel.value=sel.dataset.prev!==undefined?sel.dataset.prev:(d?d.value:'')}
   const fijar=(v,txt)=>{let o=[...sel.options].find(x=>x.value===v);if(!o){o=document.createElement('option');o.value=v;o.textContent=txt;sel.insertBefore(o,sel.querySelector('option[value="__t65n"]'))}sel.value=v;sel.dataset.prev=v;sel.dispatchEvent(new Event('change',{bubbles:true}))};
   if(tipo==='micro'){const f=(document.querySelector('.modal #sf')||{}).value;const m=t65NuevaSemana(f);sel.dataset.auto='1';fijar(m.id,m.nombre+' ('+fCorta(m.inicio)+')');aviso('Semana creada: '+m.nombre);return}
+  if(t193Ya(sel))return;
   if(sel.nextElementSibling&&sel.nextElementSibling.classList.contains('t65-nv'))return sel.nextElementSibling.querySelector('input').focus();
   const ph={carpeta:'Nombre de la carpeta, ej.: Inicio de juego',cont:'Nuevo contenido, ej.: Transiciones',tipoSem:'Nuevo tipo de semana, ej.: Semana de viaje',tipoTarea:'Nuevo tipo de tarea, ej.: Circuito técnico'}[tipo]||'Nombre';
   const f=document.createElement('div');f.className='t65-nv';f.innerHTML=`<input type="text" placeholder="${ph}" aria-label="${ph}"><button type="button" class="btn chico pri">Crear</button><button type="button" class="btn chico" aria-label="Cancelar">✕</button>`;
-  sel.after(f);const inp=f.querySelector('input');inp.focus();
+  if(!t193Grid(sel,f))sel.after(f);const inp=f.querySelector('input');inp.focus();
   const ok=()=>{const n=inp.value.trim();if(!n){inp.focus();return}
     if(tipo==='cont'){const v=agregarContenido(n);$$('select[data-t65n="cont"]').forEach(s2=>{if(s2!==sel&&![...s2.options].some(o=>o.value===v)){const o=document.createElement('option');o.value=o.textContent=v;s2.insertBefore(o,s2.querySelector('option[value="__t65n"]'))}});f.remove();fijar(v,v)}
     else if(tipo==='carpeta'){f.remove();fijar(n,n)}
@@ -16181,7 +16193,7 @@ VISTAS.temporadas=el=>{const L=t95Ts(),coord=miRol()==='coord',a=t95Act(),v=t95V
   const flecha=(cur,prev,sg)=>{if(cur==null||prev==null||cur===prev||!sg)return '';const up=cur>prev;const bueno=sg>0?up:!up;return `<span class="t95-d ${bueno?'ok':'mal'}">${up?'▲':'▼'} ${Math.abs(cur-prev)}</span>`};
   const comp=ord.length>1?`<div class="t95-tw"><table class="t95-t"><thead><tr><th></th>${ord.map(x=>`<th>${esc(x.t.nombre)}</th>`).join('')}</tr></thead><tbody>${filas.map(([l,f,sg,u])=>`<tr><td>${l}</td>${ord.map((x,i)=>{const val=f(x),pv=i?f(ord[i-1]):null;return `<td><b>${val==null?'—':val+(u||'')}</b>${i?flecha(val,pv,sg):''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'';
   const mov=ord.length>1?ord.slice(1).map((x,i)=>{const p=ord[i];const ids=new Set(p.d.jug.map(j=>j.id)),idn=new Set(x.d.jug.map(j=>j.id));const sig=x.d.jug.filter(j=>ids.has(j.id)),nue=x.d.jug.filter(j=>!ids.has(j.id)),fue=p.d.jug.filter(j=>!idn.has(j.id));const nm=j=>esc(((j.nombre||'')+' '+(j.apellido||'')).trim());
-    return `<div class="t95-mv"><h4>${esc(p.t.nombre)} → ${esc(x.t.nombre)}</h4><div class="t95-mg">${[['Siguen',sig,'ok'],['Nuevas/os',nue,'nue'],['Se fueron',fue,'fue']].map(([t,l,c])=>`<details class="t95-mb ${c}"><summary><b>${l.length}</b><span>${t}</span></summary><div>${l.map(nm).join(' · ')||'—'}</div></details>`).join('')}</div></div>`}).join(''):'';
+    return `<div class="t95-mv"><h4>${esc(p.t.nombre)} → ${esc(x.t.nombre)}</h4><div class="t95-mg">${[['Siguen',sig,'ok'],['Nuevas/os',nue,'nue'],['No siguen',fue,'fue']].map(([t,l,c])=>`<details class="t95-mb ${c}"><summary><b>${l.length}</b><span>${t}</span></summary><div>${l.map(nm).join(' · ')||'—'}</div></details>`).join('')}</div></div>`}).join(''):'';
   el.innerHTML=cabecera('Año contra año','Temporadas','Cada temporada queda guardada. Elegí cuál ver y compará cómo avanza el equipo.',coord&&!t95SoloVer()?`<button class="btn pri" id="t95Ce">Cerrar ${esc(a?a.nombre:(S.club.temporada||'la temporada'))} y empezar la nueva</button>`:'')+
    (cs.length>1?`<div class="t95-cf" role="group" aria-label="Categoría">${[['','Todo el club'],...cs.map(c=>[c.id,c.nombre])].map(([id,n])=>`<button type="button" data-t95cf="${id}" class="${T95CF===id?'on':''}" aria-pressed="${T95CF===id}">${esc(n)}</button>`).join('')}</div>`:'')+
    `<div class="t95-cs">${D.map(card).join('')}</div>`+
@@ -16193,7 +16205,7 @@ VISTAS.temporadas=el=>{const L=t95Ts(),coord=miRol()==='coord',a=t95Act(),v=t95V
 };
 AYUDA.temporadas=()=>['Temporadas','Cada temporada queda guardada aparte, para empezar el año nuevo limpio sin perder nada y comparar cómo avanza el equipo.',['Al terminar el año, la coordinación toca «Cerrar y empezar la nueva»: la temporada queda guardada y la nueva arranca vacía, eligiendo qué pasar (plantel, cuerpo técnico, rivales).','Elegí qué temporada ver: las cerradas se consultan pero no se modifican.','«Comparar temporadas» pone una al lado de la otra: plantel, asistencia, partidos y minutos.']];
 
-Object.assign(DIC_I18N,Object.fromEntries(Object.entries({"Temporadas": ["Temporadas", "Seasons"], "Año contra año": ["Ano contra ano", "Year on year"], "Cada temporada queda guardada. Elegí cuál ver y compará cómo avanza el equipo.": ["Cada temporada fica salva. Escolha qual ver e compare como a equipe evolui.", "Every season is saved. Choose which one to view and compare how the team progresses."], "Actual": ["Atual", "Current"], "Cerrada": ["Encerrada", "Closed"], "Ver esta temporada": ["Ver esta temporada", "View this season"], "Estás viendo esta": ["Você está vendo esta", "You're viewing this one"], "Comparar temporadas": ["Comparar temporadas", "Compare seasons"], "Siguen": ["Continuam", "Staying"], "Nuevas/os": ["Novas/os", "New"], "Se fueron": ["Saíram", "Left"], "Sesiones": ["Sessões", "Sessions"], "Asistencia": ["Presença", "Attendance"], "Minutos de entrenamiento": ["Minutos de treino", "Training minutes"], "Partidos jugados": ["Jogos disputados", "Matches played"], "Ganados": ["Vitórias", "Won"], "Empatados": ["Empates", "Drawn"], "Perdidos": ["Derrotas", "Lost"], "Goles a favor": ["Gols a favor", "Goals for"], "Goles en contra": ["Gols contra", "Goals against"], "Principios trabajados": ["Princípios trabalhados", "Principles worked on"], "Todo el club": ["Todo o clube", "Whole club"], "Es una temporada cerrada: está guardada y se ve solo para consultar.": ["É uma temporada encerrada: está salva e é só para consulta.", "This season is closed: it's saved and view-only."], "Cuando cierres esta temporada vas a poder comparar año contra año": ["Quando encerrar esta temporada, você vai poder comparar ano contra ano", "When you close this season you'll be able to compare year on year"], "¿Quiénes siguen?": ["Quem continua?", "Who's staying?"], "Empieza vacío": ["Começa vazio", "Starts empty"], "Pasa a la temporada nueva": ["Passa para a nova temporada", "Carries over to the new season"], "Cerrar y empezar la nueva": ["Encerrar e começar a nova", "Close and start the new one"], "Nombre de la temporada nueva": ["Nome da nova temporada", "New season name"], "Empieza el": ["Começa em", "Starts on"], "Todas/os": ["Todas/os", "All"], "Ninguna/o": ["Nenhuma/o", "None"], "Cerrar y empezar": ["Encerrar e começar", "Close and start"], "Deshacer": ["Desfazer", "Undo"]}).filter(([k])=>!DIC_I18N[k])));
+Object.assign(DIC_I18N,Object.fromEntries(Object.entries({"Temporadas": ["Temporadas", "Seasons"], "Año contra año": ["Ano contra ano", "Year on year"], "Cada temporada queda guardada. Elegí cuál ver y compará cómo avanza el equipo.": ["Cada temporada fica salva. Escolha qual ver e compare como a equipe evolui.", "Every season is saved. Choose which one to view and compare how the team progresses."], "Actual": ["Atual", "Current"], "Cerrada": ["Encerrada", "Closed"], "Ver esta temporada": ["Ver esta temporada", "View this season"], "Estás viendo esta": ["Você está vendo esta", "You're viewing this one"], "Comparar temporadas": ["Comparar temporadas", "Compare seasons"], "Siguen": ["Continuam", "Staying"], "Nuevas/os": ["Novas/os", "New"], "Se fueron": ["Saíram", "Left"], "No siguen": ["Não continuam", "Not staying"], "Sesiones": ["Sessões", "Sessions"], "Asistencia": ["Presença", "Attendance"], "Minutos de entrenamiento": ["Minutos de treino", "Training minutes"], "Partidos jugados": ["Jogos disputados", "Matches played"], "Ganados": ["Vitórias", "Won"], "Empatados": ["Empates", "Drawn"], "Perdidos": ["Derrotas", "Lost"], "Goles a favor": ["Gols a favor", "Goals for"], "Goles en contra": ["Gols contra", "Goals against"], "Principios trabajados": ["Princípios trabalhados", "Principles worked on"], "Todo el club": ["Todo o clube", "Whole club"], "Es una temporada cerrada: está guardada y se ve solo para consultar.": ["É uma temporada encerrada: está salva e é só para consulta.", "This season is closed: it's saved and view-only."], "Cuando cierres esta temporada vas a poder comparar año contra año": ["Quando encerrar esta temporada, você vai poder comparar ano contra ano", "When you close this season you'll be able to compare year on year"], "¿Quiénes siguen?": ["Quem continua?", "Who's staying?"], "Empieza vacío": ["Começa vazio", "Starts empty"], "Pasa a la temporada nueva": ["Passa para a nova temporada", "Carries over to the new season"], "Cerrar y empezar la nueva": ["Encerrar e começar a nova", "Close and start the new one"], "Nombre de la temporada nueva": ["Nome da nova temporada", "New season name"], "Empieza el": ["Começa em", "Starts on"], "Todas/os": ["Todas/os", "All"], "Ninguna/o": ["Nenhuma/o", "None"], "Cerrar y empezar": ["Encerrar e começar", "Close and start"], "Deshacer": ["Desfazer", "Undo"]}).filter(([k])=>!DIC_I18N[k])));
 
 /* t95 · textos de Temporadas en PT/EN (también los que llevan nombres o números) */
 function t95JW(w,i){const m={jugadoras:['jogadoras','players'],jugadores:['jogadores','players'],'jugadoras/es':['jogadoras/es','players'],Jugadoras:['Jogadoras','Players'],Jugadores:['Jogadores','Players'],'Jugadoras/es':['Jogadoras/es','Players'],jugadora:['jogadora','player'],jugador:['jogador','player'],'jugador/a':['jogador/a','player']};return (m[w]||[w,w])[i]}
@@ -18001,6 +18013,35 @@ function t192Borrar(){if(!t192Puede())return;if(typeof t82Previa==='function'&&t
       cp=true;$('#t192P1',m).classList.add('ok');b.innerHTML=T192I.dl+esc(t191T('Copia descargada · ','Cópia baixada · ','Copy downloaded · ')+fn);b.disabled=false;chk();inp.focus()};
     inp.oninput=chk;
     ok.onclick=()=>{if(ok.disabled)return;cerrarModal();(S.jugadores||[]).forEach(x=>cicloBorrarId(x.id));S=clubVacio();guardar();ir('ajustes');aviso(t191T('Listo. Empezá cargando los datos del club.','Pronto. Comece cadastrando os dados do clube.','Done. Start by entering the club details.'))}}})}
+</script>
+<script id="t193-js">
+/* v193 · arreglos del 30/12 */
+function t193Lang(){try{return ({es:'es',pt:'pt',en:'en'})[IDIOMA]||'es'}catch(e){return 'es'}}
+/* 1) «＋ Crear nuevo…» dentro de la grilla del microciclo: una franja a lo ancho, debajo del día, sin correr casillas */
+function t193Fila(sel){const g=sel.parentElement;if(!g||!g.classList.contains('mpe-grid')||!sel.dataset.pc)return null;const [f,k]=sel.dataset.pc.split('|');return {g,f,k:+k}}
+function t193Ya(sel){const r=t193Fila(sel);if(!r)return false;const ya=r.g.querySelector('.t193-nv[data-para="'+sel.dataset.pc+'"]');if(ya){ya.querySelector('input').focus();return true}
+  r.g.querySelectorAll('.t193-nv').forEach(x=>x.remove());return false}
+function t193Grid(sel,f){const r=t193Fila(sel);if(!r)return false;
+  let a=r.g.querySelector('select[data-pc="'+r.f+'|2"]')||sel;
+  let dia='';{let e=sel.previousElementSibling;while(e&&!e.classList.contains('mpe-dia'))e=e.previousElementSibling;const b=e&&e.querySelector('b');dia=b?b.textContent.trim():'';dia=dia.charAt(0).toUpperCase()+dia.slice(1)}
+  f.classList.add('t193-nv');f.dataset.para=sel.dataset.pc;
+  const tt=document.createElement('div');tt.className='tt';tt.textContent=t191T('Nuevo contenido · Tarea '+(r.k+1)+(dia?' del '+dia:''),'Novo conteúdo · Tarefa '+(r.k+1)+(dia?' de '+dia:''),'New content · Task '+(r.k+1)+(dia?' on '+dia:''));
+  f.prepend(tt);const x=f.querySelector('[aria-label="Cancelar"]');if(x)x.textContent=t191T('Cancelar','Cancelar','Cancel');
+  a.after(f);return true}
+/* 2) si en otra ventana se entra con otra cuenta, esta ventana se recarga limpia: nunca se sube nada cargado con la cuenta anterior */
+function t193CambioCuenta(){if(window.__t193Cambio)return;window.__t193Cambio=true;try{cortarSubs()}catch(e){}try{clearTimeout(tSync);tSync=null}catch(e){}try{MODO='local'}catch(e){}
+  try{datosHechos=false}catch(e){}try{REABRIENDO=true}catch(e){}
+  try{pantallaCompleta(marcaGrande()+'<p class="sub">'+esc(t191T('Se entró con otra cuenta en otra ventana. Actualizando…','Entraram com outra conta em outra janela. Atualizando…','Another account signed in in another window. Updating…'))+'</p>')}catch(e){}
+  setTimeout(()=>location.reload(),300)}
+/* 3b) nunca se sube la ficha del club si en esta ventana no están cargados sus datos (nombre vacío) o si se está cambiando de cuenta */
+{const _peb=puedeEscribirBin;puedeEscribirBin=function(b){try{if(window.__t193Cambio)return false;if(binBase(b)==='club'&&!String((S&&S.club&&S.club.nombre)||'').trim())return false}catch(e){}return _peb.apply(this,arguments)}}
+/* 2b) mientras se cambia de cuenta no corre ninguna sincronización (tampoco la que dispara cerrar o esconder la pestaña) */
+{const _s=sincronizar;sincronizar=function(){if(window.__t193Cambio)return Promise.resolve();return _s.apply(this,arguments)}}
+{const _p=programarSync;programarSync=function(){if(window.__t193Cambio)return;return _p.apply(this,arguments)}}
+/* 2c) abrir un club (otra vez) empieza siempre con la sincronización limpia: nunca se compara lo que se muestra en blanco mientras carga con lo último que vino de la nube */
+{const _a=abrirClub;abrirClub=function(id,rc){if(!rc){try{clearTimeout(tSync);tSync=null}catch(e){}try{resetSync()}catch(e){}}return _a.apply(this,arguments)}}
+/* 3) la copia del día solo con los datos del club ya cargados */
+function t193CopiaOk(){try{if(typeof datosHechos!=='undefined'&&!datosHechos)return false;if(window.__t193Cambio)return false;if(!S||!S.club||!String(S.club.nombre||'').trim())return false;if(!Array.isArray(S.club.categorias)||!S.club.categorias.length)return false;return true}catch(e){return false}}
 </script>
 </body>
 </html>
